@@ -936,7 +936,7 @@ footer .flinks a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px
   <!-- এডমিন লগইন ও ড্যাশবোর্ড -->
   <section id="admin">
     <div class="wrap">
-      <div class="sec-head"><span class="no">এডমিন</span><h2>এডমিন লগইন — সহকারী পরিচালকের জন্য</h2><p class="lead">এই ওয়েবসাইটের এডমিন হলেন সহকারী পরিচালক <strong>হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন</strong>। তাঁর অফিসিয়াল Gmail: <a href="mailto:alimanislamicacademy26@gmail.com"><strong>alimanislamicacademy26@gmail.com</strong></a> — শুধু এই Gmail দিয়েই এডমিন অ্যাকাউন্ট সেটআপ ও লগইন করা যাবে। পাবলিক অংশ থেকে এটি সম্পূর্ণ আলাদা। পাসওয়ার্ড Firebase Console-এ (Authentication → Users) তিনি নিজে সেট করবেন — কোডে বা এই পেজে কোনো পাসওয়ার্ড লেখা নেই। এরপর থেকে সেই Gmail ও পাসওয়ার্ড দিয়েই লগইন করতে হবে।</p></div>
+      <div class="sec-head"><span class="no">এডমিন</span><h2>এডমিন লগইন — সহকারী পরিচালকের জন্য</h2><p class="lead">এই ওয়েবসাইটের এডমিন হলেন সহকারী পরিচালক <strong>হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন</strong>। তাঁর অফিসিয়াল Gmail: <a href="mailto:alimanislamicacademy26@gmail.com"><strong>alimanislamicacademy26@gmail.com</strong></a> — শুধু এই Gmail দিয়েই এডমিন অ্যাকাউন্ট সেটআপ ও লগইন করা যাবে। পাবলিক অংশ থেকে এটি সম্পূর্ণ আলাদা। পাসওয়ার্ড Firebase Console-এ (Authentication → Users) তিনি নিজে সেট করবেন — কোডে বা এই পেজে কোনো পাসওয়ার্ড লেখা নেই। এরপর থেকে সেই Gmail ও পাসওয়ার্ড দিয়ে, অথবা সরাসরি Google দিয়ে (একই Gmail) লগইন করা যাবে।</p></div>
 
       <div class="admin-shell">
         <div class="admin-head"><div><h3>🔐 আল-ঈমান — এডমিন প্যানেল</h3><p>এডমিন: হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন (সহকারী পরিচালক) • alimanislamicacademy26@gmail.com</p></div><span class="badge badge-gold" id="adminStatusBadge">অ্যাকাউন্ট সেট করা হয়নি</span></div>
@@ -969,7 +969,7 @@ footer .flinks a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px
                 <div id="adminSignInView" class="hidden">
                   <span class="badge badge-gold">ধাপ ২ — লগইন • এডমিন: সহকারী পরিচালক</span>
                   <h4 style="margin-top:10px">এডমিন Gmail দিয়ে লগইন করুন</h4>
-                  <p>সহকারী পরিচালক হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন — সেটআপের সময় দেওয়া Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>
+                  <p>সহকারী পরিচালক হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন — Firebase Console-এ সেট করা Gmail ও পাসওয়ার্ড দিয়ে, অথবা সরাসরি Google দিয়ে (একই Gmail) লগইন করুন।</p>
                   <p style="margin-top:8px;font-size:14.5px">লগইন Gmail: <b id="adminEmailHint">alimanislamicacademy26@gmail.com</b></p>
                   <form id="adminLoginForm" style="margin-top:14px;display:grid;gap:12px" novalidate>
                     <div class="field"><label for="adminEmail">Gmail ঠিকানা <span class="req">*</span></label><input id="adminEmail" type="email" autocomplete="username" required value="alimanislamicacademy26@gmail.com" placeholder="alimanislamicacademy26@gmail.com"></div>
@@ -979,6 +979,9 @@ footer .flinks a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px
                     <p id="loginOk" style="color:var(--emerald);font-weight:700;font-size:14.5px;display:none">✅ লগইন সফল হয়েছে — এডমিন ড্যাশবোর্ড খোলা হচ্ছে…</p>
                     <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" class="btn btn-primary">🔓 লগইন করুন</button><a href="#public-dashboard" class="btn btn-ghost">← পাবলিক ড্যাশবোর্ড</a></div>
                   </form>
+                  <div style="margin-top:16px;text-align:center;color:var(--muted);font-size:14.5px;font-weight:700">— অথবা —</div>
+                  <button type="button" class="btn btn-primary" id="googleLoginBtn" style="width:100%;justify-content:center;margin-top:12px">Google দিয়ে লগইন করুন</button>
+                  <p style="margin-top:8px;color:var(--muted);font-size:13.5px;line-height:1.6;text-align:center">Google লগইনে একই Gmail — <b>alimanislamicacademy26@gmail.com</b> — ব্যবহার করতে হবে। অন্য কোনো Gmail দিয়ে লগইন হবে না।</p>
                   <div style="margin-top:14px;display:grid;gap:8px">
                     <button type="button" class="btn btn-ghost" id="changeAccountBtn" style="justify-content:flex-start">↺ নতুন পাসওয়ার্ড দিয়ে আবার সেটআপ করুন</button>
                     <p style="color:var(--muted);font-size:13.5px;line-height:1.6">পাসওয়ার্ড ভুলে গেলে Firebase Console → Authentication → Users থেকে পাসওয়ার্ড রিসেট করুন। এই পেজ থেকে পাসওয়ার্ড বদলানো যায় না — এটাই নিরাপত্তা।</p>
@@ -990,12 +993,12 @@ footer .flinks a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px
                 <p style="margin-top:8px;background:var(--emerald-soft);border:1px solid var(--gold-line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.7;color:var(--ink2)"><b style="color:var(--ink)">নির্ধারিত এডমিন:</b> হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন — সহকারী পরিচালক<br><b style="color:var(--ink)">Gmail:</b> <a href="mailto:alimanislamicacademy26@gmail.com">alimanislamicacademy26@gmail.com</a><br>পাসওয়ার্ড তিনি নিজে সেট করবেন।</p>
                 <ol style="margin:10px 0 0;padding-left:20px;color:var(--ink2);font-size:15px;line-height:1.8">
                   <li><b>প্রথমবার:</b> নির্ধারিত Gmail (alimanislamicacademy26@gmail.com) ও নিজের পছন্দের পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি করুন।</li>
-                  <li><b>এরপর থেকে:</b> একই Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন।</li>
+                  <li><b>এরপর থেকে:</b> একই Gmail ও পাসওয়ার্ড দিয়ে, অথবা সরাসরি Google দিয়ে (একই Gmail) লগইন করুন।</li>
                   <li><b>লগইনের পর:</b> এডমিন ড্যাশবোর্ড, আবেদন তালিকা ও নোটিশ যোগ করার অংশ খুলবে।</li>
                   <li><b>লগআউট:</b> লগআউট করলে প্যানেল আবার লক হয়ে যাবে।</li>
                 </ol>
                 <ul class="checklist" style="margin-top:16px"><li>মোট ভর্তি আবেদনের সংখ্যা ও তালিকা দেখা (Firestore-এ স্থায়ীভাবে জমা পড়া)</li><li>নতুন নোটিশ যোগ করা — পাবলিক নোটিশ বোর্ডে সঙ্গে সঙ্গে দেখা যাবে</li><li>গ্যালারিতে মাদ্রাসার নতুন ছবি যোগ করা — পাবলিক গ্যালারিতে সঙ্গে সঙ্গে দেখা যাবে</li><li>ভর্তি, গ্যালারি ও শিক্ষক অংশের দ্রুত পরিচালনা লিংক</li></ul>
-                <div style="margin-top:16px;background:var(--surface);border:1px dashed var(--gold-line);border-radius:12px;padding:14px"><b>পাবলিক vs এডমিন — পার্থক্য</b><p style="margin-top:6px">🌐 <b>পাবলিক:</b> সবাই দেখতে পারে, লগইন লাগে না।<br>🔐 <b>এডমিন:</b> Gmail ও নিজের সেট করা পাসওয়ার্ড ছাড়া ড্যাশবোর্ড দেখা যাবে না।</p></div>
+                <div style="margin-top:16px;background:var(--surface);border:1px dashed var(--gold-line);border-radius:12px;padding:14px"><b>পাবলিক vs এডমিন — পার্থক্য</b><p style="margin-top:6px">🌐 <b>পাবলিক:</b> সবাই দেখতে পারে, লগইন লাগে না।<br>🔐 <b>এডমিন:</b> Gmail ও নিজের সেট করা পাসওয়ার্ড, অথবা সরাসরি Google লগইন (একই Gmail) ছাড়া ড্যাশবোর্ড দেখা যাবে না।</p></div>
               </div>
             </div>
           </div>
@@ -1207,7 +1210,8 @@ footer .flinks a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px
 
   /* ===== Firebase Admin — আল-ঈমান (Vercel + Firebase সংস্করণ) ===== */
   /* আগের সেশন-ভিত্তিক লগইন (মেমরিতে পাসওয়ার্ড রাখা) সরিয়ে দেওয়া হয়েছে।
-     এখন লগইন শুধু Firebase Authentication (Email/Password) দিয়ে হয়।
+     এখন লগইন Firebase Authentication (Email/Password অথবা Google) দিয়ে হয়।
+     Google লগইনের জন্য Firebase Console-এ Google provider চালু থাকতে হবে।
      এডমিন শুধু একজনই: alimanislamicacademy26@gmail.com — হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন।
      পাসওয়ার্ড কোথাও কোডে লেখা নেই; Firebase Console-এ সেট করতে হয়। */
   var DESIGNATED_ADMIN_NAME='হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন';
@@ -1274,6 +1278,32 @@ footer .flinks a svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px
       showDashboard(); loadAdminData();
     }).catch(function(e){
       err.textContent='❌ লগইন হয়নি: '+(e.code==='auth/wrong-password'||e.code==='auth/invalid-credential' ? 'পাসওয়ার্ড ভুল হয়েছে। Firebase Console-এ সেট করা পাসওয়ার্ডটি দিন।' : e.code==='auth/user-not-found' ? 'এই Gmail-এ Firebase-এ কোনো ইউজার নেই — আগে Console-এ ইউজার বানান।' : e.message);
+      err.style.display='block';
+    });
+  });
+  // Google দিয়ে লগইন (Firebase Console-এ Google provider চালু থাকতে হবে)
+  var googleBtn=document.getElementById('googleLoginBtn');
+  if(googleBtn) googleBtn.addEventListener('click',function(){
+    var err=document.getElementById('loginError'), ok=document.getElementById('loginOk');
+    err.style.display='none'; ok.style.display='none';
+    if(!fbReady){ err.textContent='❌ Firebase কনফিগ এখনো বসানো হয়নি — firebase-config.js দেখুন (README-BN.md ধাপ ২)।'; err.style.display='block'; return; }
+    var provider=new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
+    fbAuth.signInWithPopup(provider).then(function(cred){
+      var u=cred.user;
+      if(!u || u.email!==DESIGNATED_ADMIN_EMAIL){ return fbAuth.signOut().then(function(){ throw new Error('not-admin'); }); }
+      adminAccount={name:DESIGNATED_ADMIN_NAME, email:u.email};
+      ok.style.display='block';
+      showDashboard(); loadAdminData();
+    }).catch(function(e){
+      var msg;
+      if(e.message==='not-admin'){ msg='শুধু নির্ধারিত এডমিন Gmail দিয়েই লগইন করা যাবে: '+DESIGNATED_ADMIN_EMAIL; }
+      else if(e.code==='auth/popup-closed-by-user'){ msg='Google লগইনের পপআপটি বন্ধ হয়ে গেছে — আবার চেষ্টা করুন।'; }
+      else if(e.code==='auth/cancelled-popup-request'){ msg='লগইনের অনুরোধটি বাতিল হয়েছে — আবার চেষ্টা করুন।'; }
+      else if(e.code==='auth/unauthorized-domain'){ msg='এই সাইটের ডোমেইনটি Firebase-এ অনুমোদিত নয় — Firebase Console → Authentication → Settings → Authorized domains-এ সাইটের ডোমেইনটি যোগ করুন।'; }
+      else if(e.code==='auth/account-exists-with-different-credential'){ msg='এই Gmail-টি অন্য পদ্ধতিতে (ইমেইল/পাসওয়ার্ড) নিবন্ধিত আছে — Firebase Console-এ সেই অ্যাকাউন্টটি দেখুন অথবা Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন।'; }
+      else { msg=e.message; }
+      err.textContent='❌ Google লগইন হয়নি: '+msg;
       err.style.display='block';
     });
   });

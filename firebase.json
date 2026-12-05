@@ -1,0 +1,1 @@
+{"firestore":{"indexes":"firestore.indexes.json","rules":"firestore.rules"},"hosting":{"cleanUrls":true,"ignore":["firebase.json","firestore.rules","storage.rules","firestore.indexes.json","seed-data.json","README-BN.md",".env.example","vercel.json","**/.*","**/node_modules/**"],"public":"."},"storage":{"rules":"storage.rules"}}
