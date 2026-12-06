@@ -355,31 +355,35 @@ footer ul a:hover{color:#fff}
 
 /* ===== পৃষ্ঠা খোলার অ্যানিমেশন — সবুজ পর্দা + সোনালি কিনারা ===== */
 @keyframes pageIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-.page-head,.hero,.notice-strip,main section,.dash{animation:pageIn .6s cubic-bezier(.22,1,.36,1) both}
-.page-head,.hero{animation-delay:.15s}
-.notice-strip{animation-delay:.2s}
-main section{animation-delay:.24s}
-main section:nth-of-type(2){animation-delay:.29s}
-main section:nth-of-type(3){animation-delay:.34s}
-main section:nth-of-type(4){animation-delay:.39s}
-main section:nth-of-type(5){animation-delay:.44s}
-.dash{animation-delay:.15s}
-.page-cards a{animation:pageIn .6s cubic-bezier(.22,1,.36,1) backwards}
-.page-cards a:nth-child(1){animation-delay:.12s}
-.page-cards a:nth-child(2){animation-delay:.17s}
-.page-cards a:nth-child(3){animation-delay:.22s}
-.page-cards a:nth-child(4){animation-delay:.27s}
-.page-cards a:nth-child(5){animation-delay:.32s}
-.page-cards a:nth-child(6){animation-delay:.37s}
-.page-cards a:nth-child(7){animation-delay:.42s}
-.page-cards a:nth-child(8){animation-delay:.47s}
+.page-head,.hero,.notice-strip,main section,.dash{animation:pageIn .4s cubic-bezier(.22,1,.36,1) both}
+.page-head,.hero{animation-delay:.08s}
+.notice-strip{animation-delay:.12s}
+main section{animation-delay:.14s}
+main section:nth-of-type(2){animation-delay:.18s}
+main section:nth-of-type(3){animation-delay:.22s}
+main section:nth-of-type(4){animation-delay:.26s}
+main section:nth-of-type(5){animation-delay:.30s}
+.dash{animation-delay:.08s}
+.page-cards a{animation:pageIn .4s cubic-bezier(.22,1,.36,1) backwards}
+.page-cards a:nth-child(1){animation-delay:.08s}
+.page-cards a:nth-child(2){animation-delay:.11s}
+.page-cards a:nth-child(3){animation-delay:.14s}
+.page-cards a:nth-child(4){animation-delay:.17s}
+.page-cards a:nth-child(5){animation-delay:.20s}
+.page-cards a:nth-child(6){animation-delay:.23s}
+.page-cards a:nth-child(7){animation-delay:.26s}
+.page-cards a:nth-child(8){animation-delay:.29s}
 @keyframes curtainOut{from{transform:translateX(0);visibility:visible}to{transform:translateX(-101%);visibility:hidden}}
 @keyframes curtainIn{from{transform:translateX(101%);visibility:visible}to{transform:translateX(0);visibility:visible}}
-.page-curtain{position:fixed;inset:0;z-index:200;background:#064E3B;border-left:4px solid #C49A35;border-right:4px solid #C49A35;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:curtainOut .55s cubic-bezier(.22,1,.36,1) .05s both}
+.page-curtain{position:fixed;inset:0;z-index:200;background:#064E3B;border-left:4px solid #C49A35;border-right:4px solid #C49A35;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:curtainOut .35s cubic-bezier(.22,1,.36,1) .02s both}
 .page-curtain-inner{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:0 20px}
 .page-curtain-inner img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #C49A35;background:#fff}
 .page-curtain-inner p{font-family:"Noto Serif Bengali",serif;font-size:20px;font-weight:700;color:#fdf6d8;line-height:1.5}
-body.page-leaving .page-curtain{animation:curtainIn .38s cubic-bezier(.22,1,.36,1) both}
+body.page-leaving .page-curtain{animation:curtainIn .22s cubic-bezier(.22,1,.36,1) both}
+/* ===== অ্যানিমেশন এড়িয়ে যাওয়া — ক্লিক/ট্যাপ বা কি চাপলে সঙ্গে সঙ্গে পুরো পৃষ্ঠা দেখা যাবে ===== */
+body.skip-anim .page-curtain{display:none!important}
+body.skip-anim .page-head,body.skip-anim .hero,body.skip-anim .notice-strip,body.skip-anim main section,body.skip-anim .dash,body.skip-anim .page-cards a{animation:none!important;opacity:1!important;transform:none!important}
+body.skip-anim .page-cards a.div-card:hover{transform:translateY(-3px)!important}
 @media (prefers-reduced-motion: reduce){.page-head,.hero,.notice-strip,main section,.dash,.page-cards a{animation:none!important}.page-curtain{display:none!important}}
 </style>
 </head>
@@ -1010,6 +1014,14 @@ function loadMyApps(){
 /* ===== পৃষ্ঠা বদলের অ্যানিমেশন — সবুজ পর্দা ডান দিক থেকে ঢেকে, নতুন পৃষ্ঠায় বাম দিকে সরে খুলে যায় ===== */
 (function(){
   var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var navTimer=null;
+  /* ===== অ্যানিমেশন এড়িয়ে যাওয়া — পৃষ্ঠা খোলার সময় যেকোনো ক্লিক/ট্যাপ বা কি চাপলে সঙ্গে সঙ্গে পুরো পৃষ্ঠা দেখা যাবে ===== */
+  function skipAnim(){
+    if(reduceMotion) return;
+    document.body.classList.add('skip-anim');
+  }
+  document.addEventListener('pointerdown',skipAnim,{capture:true,once:true});
+  document.addEventListener('keydown',skipAnim,{capture:true,once:true});
   document.addEventListener('click',function(ev){
     if(ev.defaultPrevented || ev.button!==0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     var a=ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
@@ -1026,9 +1038,13 @@ function loadMyApps(){
     if(url.href.split('#')[0]===window.location.href.split('#')[0]) return;
     if(reduceMotion) return;
     ev.preventDefault();
-    if(document.body.classList.contains('page-leaving')) return;
+    if(document.body.classList.contains('page-leaving')){
+      if(navTimer){ clearTimeout(navTimer); navTimer=null; }
+      window.location.href=url.href;
+      return;
+    }
     document.body.classList.add('page-leaving');
-    setTimeout(function(){ window.location.href=url.href; },380);
+    navTimer=setTimeout(function(){ navTimer=null; window.location.href=url.href; },220);
   });
 })();
 
