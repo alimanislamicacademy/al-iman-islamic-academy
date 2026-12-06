@@ -352,6 +352,23 @@ footer ul a:hover{color:#fff}
   .menu-btn{padding:10px 13px;font-size:14px;min-height:44px}
 }
 .g-item.g-wide img{object-fit:contain;background:#0b4f3a}
+
+/* ===== পৃষ্ঠা খোলার অ্যানিমেশন ===== */
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.page-head,.hero,.notice-strip,main section,.dash{animation:pageIn .5s ease-out both}
+.notice-strip{animation-delay:.06s}
+main section{animation-delay:.1s}
+.page-cards a{animation:pageIn .5s ease-out backwards}
+.page-cards a:nth-child(1){animation-delay:.12s}
+.page-cards a:nth-child(2){animation-delay:.17s}
+.page-cards a:nth-child(3){animation-delay:.22s}
+.page-cards a:nth-child(4){animation-delay:.27s}
+.page-cards a:nth-child(5){animation-delay:.32s}
+.page-cards a:nth-child(6){animation-delay:.37s}
+.page-cards a:nth-child(7){animation-delay:.42s}
+.page-cards a:nth-child(8){animation-delay:.47s}
+body.page-leaving #publicSite,body.page-leaving #dashboardView{opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease}
+@media (prefers-reduced-motion: reduce){.page-head,.hero,.notice-strip,main section,.dash,.page-cards a{animation:none!important}body.page-leaving #publicSite,body.page-leaving #dashboardView{transition:none!important}}
 </style>
 </head>
 <body>
@@ -982,6 +999,32 @@ function loadMyApps(){
     }).join('');
   }).catch(function(){ list.innerHTML='<p style="color:var(--ink2)">আবেদনের অবস্থা দেখা যাচ্ছে না — সহকারী পরিচালকের সঙ্গে যোগাযোগ করুন: ০১৫৪০-৬৫৩২০৬</p>'; });
 }
+
+/* ===== পৃষ্ঠা বদলের অ্যানিমেশন — যাওয়ার সময় ফেড-আউট, আসার সময় ফেড-ইন ===== */
+(function(){
+  var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click',function(ev){
+    if(ev.defaultPrevented || ev.button!==0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a=ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if(!a || (a.target && a.target!=='_self')) return;
+    var href=a.getAttribute('href');
+    if(!href || href.charAt(0)==='#') return;
+    if(/^(tel:|mailto:|javascript:|data:)/i.test(href)) return;
+    var url;
+    try{ url=new URL(href,window.location.href); }catch(e){ return; }
+    if(url.origin!==window.location.origin || url.hash) return;
+    var path=url.pathname.replace(/\/+$/,'');
+    var isPage=/\.html$/i.test(path) || path==='' || /\/[^./]+$/.test(path);
+    if(!isPage) return;
+    if(url.href.split('#')[0]===window.location.href.split('#')[0]) return;
+    if(reduceMotion) return;
+    ev.preventDefault();
+    if(document.body.classList.contains('page-leaving')) return;
+    document.body.classList.add('page-leaving');
+    setTimeout(function(){ window.location.href=url.href; },260);
+  });
+})();
+
 updateActiveOnScroll();
 })();
 </script>
