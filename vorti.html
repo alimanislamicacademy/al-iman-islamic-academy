@@ -72,7 +72,8 @@ p{margin:0}
   .nav-links a.active{background:#C49A35;color:#1e1800}
   .nav-links a.login-btn{background:#C49A35;color:#1e1800;justify-content:center;margin-top:8px;border:1px solid #e9d48a}
   .nav-links a.login-btn:hover{background:#d4ab45;color:#1e1800}
-  footer .wrap{padding-bottom:110px}
+  /* ফুটারের নিচে ২১০px ফাঁকা জায়গা — ভাসমান বোতামগুলোর স্তূপ (viewport-এর নিচ থেকে ১৬–১৯৬px) যাতে ফুটারের লেখা না ঢাকে; 'body' যোগ করা হয়েছে কারণ নিচের footer .wrap নিয়ম (২৬px) একই specificity-তে পরে এসে ১১০px-কে হারিয়ে দিচ্ছিল */
+  body footer .wrap{padding-bottom:210px}
 }
 @media (prefers-reduced-motion: reduce){.nav-links,.nav-links a,.menu-btn{transition:none!important;animation:none!important}}
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
