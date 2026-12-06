@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="আল-ঈমান ইসলামিক একাডেমি — ইসলাম ও আধুনিক শিক্ষার সমন্বয়ে গঠিত একটি শিক্ষা প্রতিষ্ঠান। ভর্তি, শিক্ষক, গ্যালারি, নোটিশ। পলাশপুর, মাটিরাঙ্গা, খাগড়াছড়ি। স্থাপিত: ২০২৬ ইং।">
+<link rel="icon" href="assets/logo.jpg">
+<title>পরিচিতি | আল-ঈমান ইসলামিক একাডেমি</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf8ef; --bg2:#f3ecd9; --surface:#ffffff; --surface2:#f7f1de;
+  --ink:#1c2a22; --ink2:#44544a; --muted:#6b7a6e;
+  --emerald:#0b4f3a; --emerald-deep:#063324; --emerald-soft:#e6efe8;
+  --gold:#b8912f; --gold-soft:#f3e6c2; --gold-line:#d9c27a;
+  --line:#e3dcc4; --shadow:0 10px 30px rgba(6,51,36,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1711; --bg2:#0f2017; --surface:#13241b; --surface2:#172a20;
+    --ink:#eef0e4; --ink2:#c9d2c2; --muted:#9aab9c;
+    --emerald:#7fc7a5; --emerald-deep:#0a2e20; --emerald-soft:#1a3326;
+    --gold:#d9b95c; --gold-soft:#2c2612; --gold-line:#6d5c28;
+    --line:#24382c; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--emerald)}
+h1,h2,h3{font-family:"Noto Serif Bengali",serif;line-height:1.35;margin:0}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.arabic{font-family:"Amiri",serif;direction:rtl}
+.hidden{display:none!important}
+.topbar{background:var(--emerald-deep);color:#f5edd2;text-align:center;padding:9px 16px;font-size:14px;line-height:1.6}
+.topbar a{color:#e9d48a;font-weight:700;text-decoration:none}
+.topbar .sep{opacity:.5;margin:0 8px}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 94%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-height:48px}
+.brand img{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-line);background:#fff}
+.brand b{font-family:"Noto Serif Bengali",serif;font-size:18px;line-height:1.25;display:block}
+.brand small{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center;flex:1;min-width:0}
+.nav-links a{text-decoration:none;color:var(--ink2);font-weight:600;font-size:14.5px;padding:8px 10px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .25s ease,color .25s ease}
+.nav-links a:hover{background:#064E3B;color:#fff}
+.nav-links a.active{background:#C49A35;color:#1e1800;box-shadow:0 4px 14px rgba(196,154,53,.32)}
+.nav-links a.login-btn{background:#064E3B;color:#fff;font-weight:700}
+.nav-links a.login-btn:hover{background:#0b6b50}
+.menu-btn{display:none;border:1px solid #064E3B;background:#064E3B;color:#fff;border-radius:10px;padding:10px 16px;font-family:inherit;font-weight:700;font-size:15px;min-height:44px;cursor:pointer;box-shadow:0 6px 16px rgba(6,78,59,.22)}
+@keyframes navMenuIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes navMenuOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-8px) scale(.985)}}
+@keyframes navLinkIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:980px){
+  .menu-btn{display:inline-flex;align-items:center;gap:6px}
+  .nav-in{position:relative}
+  .nav-links{display:none;position:absolute;left:12px;right:12px;top:calc(100% + 10px);background:#064E3B;border:1px solid rgba(196,154,53,.45);border-radius:18px;padding:10px;box-shadow:0 18px 40px rgba(6,51,36,.38);flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:4px;z-index:60;max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
+  .nav-links.open{display:flex;animation:navMenuIn .34s cubic-bezier(.22,1,.36,1) both}
+  .nav-links.closing{display:flex;animation:navMenuOut .24s ease both}
+  .nav-links a{padding:12px 14px;font-size:16px;color:#fff;border-radius:12px;min-height:50px}
+  .nav-links.open a{animation:navLinkIn .3s ease both}
+  .nav-links.open a:nth-child(2){animation-delay:.03s}.nav-links.open a:nth-child(3){animation-delay:.06s}.nav-links.open a:nth-child(4){animation-delay:.09s}.nav-links.open a:nth-child(5){animation-delay:.12s}.nav-links.open a:nth-child(6){animation-delay:.15s}.nav-links.open a:nth-child(7){animation-delay:.18s}.nav-links.open a:nth-child(8){animation-delay:.21s}.nav-links.open a:nth-child(9){animation-delay:.24s}.nav-links.open a:nth-child(10){animation-delay:.27s}
+  .nav-links a:hover{background:rgba(255,255,255,.13);color:#fff}
+  .nav-links a.active{background:#C49A35;color:#1e1800}
+  .nav-links a.login-btn{background:#C49A35;color:#1e1800;justify-content:center;margin-top:8px;border:1px solid #e9d48a}
+  .nav-links a.login-btn:hover{background:#d4ab45;color:#1e1800}
+}
+@media (prefers-reduced-motion: reduce){.nav-links,.nav-links a,.menu-btn{transition:none!important;animation:none!important}}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+.hero-pattern{position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--gold) 22%, transparent) 1px, transparent 0);background-size:26px 26px;mask-image:linear-gradient(180deg,black,transparent 70%)}
+.hero-in{position:relative;padding:40px 0 0;text-align:center}
+.bismillah{font-family:"Amiri",serif;font-size:clamp(26px,5vw,38px);color:var(--emerald);line-height:1.9}
+.hero-logo{width:118px;height:118px;margin:18px auto 0;border-radius:50%;background:#fff;border:3px solid var(--gold-line);box-shadow:var(--shadow);object-fit:cover;padding:4px}
+@media(max-width:560px){.hero-logo{width:96px;height:96px}}
+.est{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--surface);border:1px solid var(--gold-line);color:var(--emerald);font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px}
+.hero h1{font-size:clamp(38px,7.5vw,64px);font-weight:800;color:var(--emerald-deep);margin-top:16px}
+@media(prefers-color-scheme:dark){.hero h1{color:#e9f2df}}
+.hero .en{letter-spacing:.32em;font-weight:700;font-size:clamp(12px,2.4vw,16px);color:var(--gold);margin-top:8px;text-transform:uppercase}
+.hero .slogan{max-width:720px;margin:18px auto 0;font-size:clamp(18px,3vw,22px);color:var(--ink2);font-weight:500}
+.hero .commit{display:inline-block;margin-top:16px;background:var(--emerald);color:#fdf6d8;font-weight:700;padding:10px 22px;border-radius:999px;font-size:16.5px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:16px;padding:13px 24px;border-radius:12px;min-height:52px;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--emerald);color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-ghost{background:var(--surface);color:var(--emerald);border-color:var(--gold-line)}
+.btn-fb{background:#1877f2;color:#fff}
+.btn-wa{background:#25d366;color:#fff}
+.btn-sm{padding:9px 16px;min-height:44px;font-size:15px}
+.hero-img{margin:34px auto 0;max-width:980px;border-radius:20px 20px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:none;box-shadow:var(--shadow)}
+.hero-img img{width:100%;height:auto;aspect-ratio:16/8.2;object-fit:cover}
+.hero-img figcaption{background:var(--surface);padding:10px 14px;font-size:14px;color:var(--muted);text-align:center;font-weight:600}
+.hero-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:18px 0 26px}
+.hero-meta span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.notice-strip{background:var(--gold);color:#231a00}
+.notice-strip .wrap{display:flex;gap:14px;align-items:center;padding-top:10px;padding-bottom:10px}
+.notice-strip .label{flex:0 0 auto;background:var(--emerald-deep);color:#fdf6d8;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px}
+.notice-strip p{font-weight:600;font-size:15.5px;line-height:1.6}
+.notice-strip a{color:#063324;font-weight:800}
+section{padding:64px 0 8px}
+.sec-head{max-width:820px;margin-bottom:26px}
+.sec-head .no{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 10px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold);font-weight:800;font-family:"Noto Serif Bengali",serif;margin-bottom:12px;font-size:14px}
+.sec-head h2{font-size:clamp(26px,4.5vw,34px);color:var(--emerald-deep)}
+@media(prefers-color-scheme:dark){.sec-head h2{color:#e9f2df}}
+.sec-head p.lead{margin-top:10px;color:var(--ink2);font-size:17.5px}
+.prose{max-width:820px;color:var(--ink2);display:grid;gap:14px;font-size:17px}
+.prose strong{color:var(--ink)}
+.divider{height:1px;background:var(--line);max-width:1120px;margin:56px auto 0}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.goals{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.goals{grid-template-columns:1fr}}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;gap:14px;align-items:flex-start;transition:transform .2s ease,box-shadow .2s ease}
+.goal:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.goal .n{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--emerald);color:#f3e6c2;display:grid;place-items:center;font-family:"Noto Serif Bengali",serif;font-weight:800;font-size:18px}
+.goal p{color:var(--ink2);font-size:16px;line-height:1.7}
+.divisions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.divisions{grid-template-columns:1fr}}
+.div-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);transition:transform .2s ease}
+.div-card:hover{transform:translateY(-3px)}
+.div-card .tag{display:inline-block;background:var(--emerald-soft);color:var(--emerald);font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.div-card h3{font-size:21px;margin:12px 0 8px}
+.div-card p,.div-card li{color:var(--ink2);font-size:15.5px;line-height:1.7}
+.div-card ul{margin:10px 0 0;padding-left:18px}
+.program{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+@media(max-width:860px){.program{grid-template-columns:1fr}}
+.board-note{background:var(--emerald-soft);border:1px solid var(--gold-line);border-radius:var(--radius);padding:20px 22px;color:var(--ink2)}
+.board-note b{color:var(--emerald)}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:480px){.subjects{grid-template-columns:1fr}}
+.subject{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-weight:600;font-size:15.5px;display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.subject::before{content:"◆";color:var(--gold);font-size:11px;margin-top:5px}
+.program-img{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.program-img img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.caption{font-size:13.5px;color:var(--muted);text-align:center;padding:10px 6px 0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.features{grid-template-columns:1fr}}
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .2s ease,box-shadow .2s ease}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.feature .ic{width:46px;height:46px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.feature h3{font-size:18.5px;margin-bottom:6px;color:var(--ink)}
+.feature p{color:var(--ink2);font-size:15.5px;line-height:1.7}
+.quote{background:var(--emerald-deep);color:#f2ecd4;border-radius:22px;padding:38px 30px;text-align:center;position:relative;overflow:hidden}
+.quote .arabic{font-size:24px;color:#e9d48a}
+.quote blockquote{margin:14px auto 0;max-width:760px;font-family:"Noto Serif Bengali",serif;font-size:clamp(20px,3.6vw,27px);line-height:1.7;font-weight:600}
+.quote p{margin-top:14px;color:#cfd8bd;font-size:16px;max-width:760px;margin-left:auto;margin-right:auto}
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.leaders{grid-template-columns:1fr}}
+.leader{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.leader .role{display:inline-block;background:var(--emerald-soft);color:var(--emerald);font-weight:700;font-size:13.5px;padding:5px 14px;border-radius:999px;border:1px solid var(--gold-line)}
+.leader h3{font-size:23px;margin-top:12px}
+.leader p{color:var(--ink2);margin-top:8px;font-size:16px}
+.call-btn{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:var(--emerald);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px;min-height:50px;font-size:16px}
+.admit-banner{background:linear-gradient(135deg,var(--emerald),var(--emerald-deep));color:#fff;border-radius:22px;padding:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.admit-banner h3{color:#fdf6d8;font-size:26px}
+.admit-banner p{color:#d6dec9;margin-top:6px;max-width:620px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step .sn{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;font-family:"Noto Serif Bengali",serif}
+.step h3{font-size:18px;margin:12px 0 6px}
+.step p{color:var(--ink2);font-size:15.5px;line-height:1.65}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.info-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.info-box h3{font-size:19px;margin-bottom:12px}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;color:var(--ink2);font-size:15.5px;line-height:1.65}
+.checklist li::before{content:"✓";flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald);display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:2px}
+.form-shell{background:var(--surface);border:1px solid var(--gold-line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.form-head{background:var(--emerald-deep);color:#fff;padding:24px 26px;text-align:center}
+.form-head .arabic{color:#e9d48a;font-size:20px}
+.form-head h3{color:#fdf6d8;font-size:24px;margin-top:6px}
+.form-head p{color:#d6dec9;font-size:15px}
+form.admission{padding:24px}
+fieldset{border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 18px}
+legend{font-family:"Noto Serif Bengali",serif;font-weight:700;color:var(--emerald);padding:0 10px;font-size:17px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:14.5px;color:var(--ink)}
+.field label .req{color:#c0392b}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--ink);min-height:48px}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--emerald);outline-offset:1px}
+.field small{color:var(--muted);font-size:13.5px}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.form-note{margin-top:14px;background:var(--surface2);border-radius:12px;padding:14px 16px;color:var(--ink2);font-size:14.5px;line-height:1.7}
+.result-box{display:none;margin:0 24px 24px;border:2px dashed var(--gold-line);border-radius:16px;padding:22px;background:var(--bg)}
+.result-box.show{display:block}
+.result-box h3{color:var(--emerald);margin-bottom:10px}
+.result-table{width:100%;border-collapse:collapse;font-size:15.5px}
+.result-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.result-table td:first-child{font-weight:700;width:38%;color:var(--ink2)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}}
+.g-item{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);cursor:pointer;padding:0;text-align:left;font-family:inherit}
+.g-item img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.g-item:hover img{transform:scale(1.03)}
+.g-item figcaption{padding:12px 14px;font-weight:700;font-size:15px;color:var(--ink)}
+.g-item figcaption span{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;place-items:center;padding:18px}
+.lightbox.open{display:grid}
+.lightbox img{max-height:82vh;width:auto;max-width:100%;border-radius:14px}
+.lightbox .cap{color:#fff;text-align:center;margin-top:12px;font-weight:700}
+.lightbox .close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:none;background:#fff;color:#111;font-size:22px;cursor:pointer}
+.teacher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:900px){.teacher-grid{grid-template-columns:1fr}}
+.t-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;transition:transform .2s ease,box-shadow .2s ease}
+.t-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.t-card .avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;background:var(--emerald);color:#f3e6c2;display:grid;place-items:center;font-size:36px;border:3px solid var(--gold-line)}
+.t-card h3{font-size:19px}
+.t-card .sub{color:var(--gold);font-weight:700;font-size:14px}
+.t-card p{color:var(--ink2);font-size:15px;margin-top:8px;line-height:1.65}
+.routine{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:700px){.routine{grid-template-columns:1fr}}
+.r-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.r-item .when{flex:0 0 auto;background:var(--emerald-soft);border:1px solid var(--gold-line);border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;color:var(--emerald);font-size:13.5px;line-height:1.4;min-width:86px}
+.r-item h3{font-size:16.5px}
+.r-item p{color:var(--ink2);font-size:14.5px;line-height:1.6}
+.notice-list{display:grid;gap:14px}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;gap:18px;align-items:flex-start}
+.notice .date{flex:0 0 84px;text-align:center;background:var(--emerald-soft);border:1px solid var(--gold-line);border-radius:14px;padding:10px 6px}
+.notice .date b{display:block;color:var(--emerald);font-size:14.5px;line-height:1.4}
+.notice .date span{display:block;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:4px}
+.notice h3{font-size:19px}
+.notice p{color:var(--ink2);font-size:15.5px;margin-top:6px;line-height:1.7}
+.notice a{font-weight:700}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;font-size:16.5px;color:var(--ink);list-style-position:inside}
+details p{color:var(--ink2);margin-top:10px;font-size:15.5px;line-height:1.7}
+.contact{background:var(--emerald-deep);color:#f2ecd4;border-radius:22px;padding:34px 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.contact h2{color:#fdf6d8;font-size:28px}
+.contact p{color:#d6dec9;margin-top:10px}
+.addr{margin-top:18px;display:grid;gap:10px;color:#e9e2c8;font-size:15.5px;line-height:1.7}
+.addr b{color:#fdf6d8}
+.map-link{display:inline-block;margin-top:18px;color:#e9d48a;font-weight:700}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.social-row a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:12px;min-height:48px;font-size:15.5px}
+.social-row a svg{width:20px;height:20px}
+.contact-card{background:rgba(255,255,255,.08);border:1px solid rgba(233,212,138,.4);border-radius:16px;padding:20px;margin-bottom:14px}
+.contact-card .r{color:#e9d48a;font-weight:700;font-size:13.5px}
+.contact-card .nm{font-family:"Noto Serif Bengali",serif;font-size:20px;font-weight:700;color:#fdf6d8;margin-top:6px}
+.contact-card a{display:inline-block;color:#fdf6d8;font-weight:700;text-decoration:none;margin-top:8px;font-size:17px}
+.contact-card p{color:#d6dec9;font-size:14.5px;margin-top:4px}
+footer{background:var(--emerald-deep);color:#d6dec9;margin-top:64px}
+footer .wrap{padding-top:44px;padding-bottom:26px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+@media(max-width:800px){.footer-grid{grid-template-columns:1fr}}
+.footer-logo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-line);background:#fff;margin-bottom:12px}
+footer h3{color:#fdf6d8;font-size:20px}
+footer .fen{letter-spacing:.2em;font-size:11.5px;color:#e9d48a;font-weight:700;margin-top:6px}
+footer p{font-size:15px;line-height:1.7;margin-top:10px}
+footer ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+footer ul a{color:#e9e2c8;text-decoration:none;font-size:15px}
+footer ul a:hover{color:#fff}
+.dua{text-align:center;border-top:1px solid rgba(233,212,138,.3);margin-top:30px;padding-top:22px;font-size:15px;line-height:1.8}
+.copy{text-align:center;font-size:13.5px;color:#aebfae;margin-top:14px}
+.float-call{position:fixed;right:16px;bottom:16px;z-index:60;display:none;align-items:center;gap:8px;background:var(--emerald);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(6,51,36,.35);font-size:15.5px}
+.float-call.show{display:inline-flex}
+.wa-float{position:fixed;right:16px;bottom:82px;z-index:60;display:none;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:15px}
+.wa-float.show{display:inline-flex}
+.to-top{position:fixed;right:16px;bottom:148px;z-index:60;display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold-line);background:var(--surface);color:var(--emerald);font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+.to-top.show{display:block}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(6,30,20,.72);display:none;place-items:center;padding:18px;overflow-y:auto}
+.modal.open{display:grid}
+.modal-card{background:var(--surface);color:var(--ink);border-radius:20px;max-width:460px;width:100%;padding:28px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.modal-card h3{font-size:23px;color:var(--emerald-deep)}
+@media(prefers-color-scheme:dark){.modal-card h3{color:#e9f2df}}
+.modal-card .sub{color:var(--ink2);font-size:15px;margin-top:8px;line-height:1.7}
+.modal-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:none;background:var(--surface2);color:var(--ink);font-size:18px;cursor:pointer}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:12px;padding:13px 18px;font-family:inherit;font-weight:700;font-size:16px;min-height:52px;cursor:pointer;margin-top:14px}
+.google-btn svg{width:20px;height:20px}
+.divider-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin:18px 0 4px}
+.divider-or::before,.divider-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.err-msg{color:#b91c1c;font-weight:700;font-size:14.5px;display:none;margin-top:10px}
+.ok-msg{color:var(--emerald);font-weight:700;font-size:14.5px;display:none;margin-top:10px}
+.linklike{background:none;border:none;color:var(--emerald);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+.dash{min-height:60vh;padding:48px 0 24px}
+.dash-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.dash-head h2{font-size:28px;color:var(--emerald-deep)}
+@media(prefers-color-scheme:dark){.dash-head h2{color:#e9f2df}}
+.dash-sub{color:var(--ink2);font-size:15.5px}
+.dash-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px;box-shadow:var(--shadow)}
+.dash-card h3{font-size:20px;margin-bottom:6px}
+.dash-card>p{color:var(--ink2);font-size:15px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+@media(max-width:760px){.admin-stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-family:"Noto Serif Bengali",serif;font-size:28px;color:var(--emerald)}
+.stat span{color:var(--muted);font-size:14px;font-weight:600}
+.admin-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.admin-table th,.admin-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.admin-table th{color:var(--ink2);font-size:13.5px}
+.admin-table select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.my-app{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px;background:var(--surface)}
+.my-app b{font-size:17px}
+.my-app .st{display:inline-block;margin-left:8px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold);font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+.my-app p{color:var(--ink2);font-size:14.5px;margin-top:6px}
+@media print{ .nav,.topbar,.float-call,.wa-float,.to-top,.hero-cta,.form-actions{display:none!important} body{background:#fff} }
+
+.page-head{background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line);padding:34px 0 26px}
+.page-head h1{font-size:clamp(30px,5.5vw,44px);color:var(--emerald-deep);margin-top:14px}
+@media(prefers-color-scheme:dark){.page-head h1{color:#e9f2df}}
+.page-head p{color:var(--ink2);margin-top:8px;max-width:760px}
+.page-cards a.div-card{display:block;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="publicSite">
+<div class="topbar">আল-ঈমান ইসলামিক একাডেমি <span class="sep">|</span> পলাশপুর ৪নং ওয়ার্ড, মাটিরাঙ্গা, খাগড়াছড়ি <span class="sep">|</span> <a href="tel:+8801540653206">০১৫৪০-৬৫৩২০৬</a></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="আল-ঈমান ইসলামিক একাডেমির লোগো"><span><b>আল-ঈমান ইসলামিক একাডেমি</b><small>AL-IMAN ISLAMIC ACADEMY</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ মেনু</button>
+    <nav class="nav-links" id="navLinks" aria-label="প্রধান মেনু">
+      <a href="index.html" data-nav="home">হোম</a>
+      <a href="porichiti.html" data-nav="porichiti" class="active" aria-current="page">পরিচিতি</a>
+      <a href="bibhag.html" data-nav="bibhag">বিভাগ</a>
+      <a href="shikkha.html" data-nav="shikkha">শিক্ষা</a>
+      <a href="shikkhok.html" data-nav="shikkhok">শিক্ষক</a>
+      <a href="gallery.html" data-nav="gallery">গ্যালারি</a>
+      <a href="notice.html" data-nav="notice">নোটিশ</a>
+      <a href="vorti.html" data-nav="vorti">ভর্তি</a>
+      <a href="jogajog.html" data-nav="jogajog">যোগাযোগ</a>
+      <a href="#" class="login-btn" id="loginNavBtn">লগইন</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <a class="btn btn-ghost btn-sm" href="index.html">← হোমে ফিরুন</a>
+      <h1>প্রতিষ্ঠানের পরিচিতি</h1>
+      <p>প্রতিষ্ঠানের পরিচয়, ইতিহাস, উদ্দেশ্য ও ভবিষ্যৎ পরিকল্পনা।</p>
+    </div>
+  </div>
+
+<section id="porichiti">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">১</span><h2>প্রতিষ্ঠানের পরিচিতি</h2><p class="lead">আল-ঈমান ইসলামিক একাডেমি একটি আদর্শ, নৈতিক ও যুগোপযোগী শিক্ষাপ্রতিষ্ঠান হিসেবে গড়ে ওঠার প্রত্যয়ে প্রতিষ্ঠিত।</p></div>
+      <div class="prose">
+        <p>পবিত্র কুরআন ও সুন্নাহর আলোকে শিক্ষার্থীদের সুশিক্ষিত, নৈতিকতাসম্পন্ন, আদর্শবান এবং দায়িত্বশীল মানুষ হিসেবে গড়ে তোলাই এ প্রতিষ্ঠানের মূল লক্ষ্য।</p>
+        <p>আমরা বিশ্বাস করি, শিক্ষা কেবল পাঠ্যবইয়ের জ্ঞান অর্জনের নাম নয়; বরং প্রকৃত শিক্ষা মানুষকে সুন্দর চরিত্র, উত্তম আচরণ, মানবিক মূল্যবোধ, শিষ্টাচার ও দায়িত্ববোধে সমৃদ্ধ করে। তাই ইসলামী শিক্ষার পাশাপাশি প্রয়োজনীয় আধুনিক শিক্ষার সমন্বয়ে শিক্ষার্থীদের যোগ্য ও কল্যাণমুখী নাগরিক হিসেবে গড়ে তোলার প্রত্যয়ে আল-ঈমান ইসলামিক একাডেমির পথচলা।</p>
+      </div>
+      <div class="two-col" style="margin-top:24px">
+        <figure class="program-img"><img src="assets/building.jpg" alt="আল-ঈমান ইসলামিক একাডেমির ভবন"><figcaption class="caption">আমাদের মাদ্রাসা ভবন — সবুজ প্রাঙ্গণ ও শান্ত পরিবেশে অবস্থিত প্রতিষ্ঠান ভবন</figcaption></figure>
+        <figure class="program-img"><img src="assets/classroom.jpg" alt="আল-ঈমান ইসলামিক একাডেমির শ্রেণিকক্ষ"><figcaption class="caption">আমাদের শ্রেণিকক্ষ — ব্ল্যাকবোর্ড, মাদুর ও প্রতিটি শিক্ষার্থীর জন্য আলাদা পড়ার টেবিল</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+<section id="itihas">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">২</span><h2>প্রতিষ্ঠার ইতিহাস ও প্রেক্ষাপট</h2></div>
+      <div class="prose">
+        <p>শিক্ষা একটি জাতির উন্নতি, সভ্যতা ও নৈতিক বিকাশের প্রধান ভিত্তি। আর একটি আদর্শ সমাজ বিনির্মাণে দ্বীনি শিক্ষার গুরুত্ব অপরিসীম। শিশুর জীবনের প্রাথমিক পর্যায় থেকেই যদি কুরআন-সুন্নাহর শিক্ষা, উত্তম চরিত্র, শিষ্টাচার ও নৈতিকতার বীজ বপন করা যায়, তবে ভবিষ্যতে সে পরিবার, সমাজ ও দেশের জন্য কল্যাণকর মানুষ হিসেবে গড়ে উঠতে পারে।</p>
+        <p>এই উপলব্ধি ও মহৎ শিক্ষাদর্শকে সামনে রেখে <strong>২০২৬ ইং সালে খাগড়াছড়ি পার্বত্য জেলার মাটিরাঙ্গা পৌরসভার পলাশপুর ৪নং ওয়ার্ডে</strong> প্রতিষ্ঠিত হয় আল-ঈমান ইসলামিক একাডেমি।</p>
+        <p>প্রতিষ্ঠানটির যাত্রার মূল প্রেরণা হলো এমন একটি শিক্ষার পরিবেশ গড়ে তোলা, যেখানে শিশুরা ছোটবেলা থেকেই পবিত্র কুরআন শিক্ষা, ইসলামী আদর্শ, প্রয়োজনীয় সাধারণ জ্ঞান এবং সুন্দর জীবন গঠনের উপযোগী শিক্ষা লাভ করতে পারে। প্রতিষ্ঠার শুরু থেকেই দ্বীনি শিক্ষার প্রতি ভালোবাসা, শিক্ষার্থীদের সার্বিক উন্নয়ন এবং অভিভাবকদের আস্থা অর্জনকে গুরুত্ব দেওয়া হচ্ছে।</p>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+<section id="lokkho">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">৩</span><h2>প্রতিষ্ঠার মূল উদ্দেশ্য ও লক্ষ্য</h2><p class="lead">আল-ঈমান ইসলামিক একাডেমির প্রধান উদ্দেশ্য হলো শিক্ষার্থীদের দ্বীনি ও নৈতিক শিক্ষায় সমৃদ্ধ করার পাশাপাশি প্রয়োজনীয় আধুনিক জ্ঞান ও দক্ষতায় যোগ্য করে গড়ে তোলা।</p></div>
+      <div class="goals">
+        <div class="goal"><span class="n">১</span><p>শিক্ষার্থীদের বিশুদ্ধভাবে পবিত্র কুরআন শিক্ষা প্রদান করা।</p></div>
+        <div class="goal"><span class="n">২</span><p>ইসলামের মৌলিক আকিদা, ইবাদত, মাসআলা-মাসায়েল ও প্রয়োজনীয় দ্বীনি জ্ঞান শিক্ষা দেওয়া।</p></div>
+        <div class="goal"><span class="n">৩</span><p>শিক্ষার্থীদের মধ্যে আল্লাহভীতি, রাসূলুল্লাহ ﷺ-এর আদর্শের প্রতি ভালোবাসা এবং ইসলামী মূল্যবোধ জাগ্রত করা।</p></div>
+        <div class="goal"><span class="n">৪</span><p>উত্তম চরিত্র, শিষ্টাচার, আদব-কায়দা ও মানবিক গুণাবলির বিকাশ ঘটানো।</p></div>
+        <div class="goal"><span class="n">৫</span><p>বাংলা, ইংরেজি, গণিতসহ প্রয়োজনীয় সাধারণ শিক্ষায় শিক্ষার্থীদের দক্ষ করে তোলা।</p></div>
+        <div class="goal"><span class="n">৬</span><p>শিক্ষার্থীদের সুন্দর হাতের লেখা, শুদ্ধ উচ্চারণ, পাঠদক্ষতা ও সৃজনশীল চিন্তাশক্তির উন্নয়ন করা।</p></div>
+        <div class="goal"><span class="n">৭</span><p>দুর্বল শিক্ষার্থীদের প্রতি বিশেষ যত্ন ও প্রয়োজনীয় সহযোগিতা নিশ্চিত করা।</p></div>
+        <div class="goal"><span class="n">৮</span><p>শিক্ষার্থীদের মধ্যে সময়ানুবর্তিতা, পরিচ্ছন্নতা, শৃঙ্খলা ও দায়িত্ববোধ সৃষ্টি করা।</p></div>
+        <div class="goal"><span class="n">৯</span><p>পরিবার, সমাজ ও দেশের কল্যাণে ভূমিকা রাখতে সক্ষম আদর্শ নাগরিক তৈরি করা।</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+<section id="ahban">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">৮</span><h2>অভিভাবক ও সমাজের প্রতি আমাদের আহ্বান</h2></div>
+      <div class="prose">
+        <p>একটি শিশুর সুন্দর ভবিষ্যৎ গঠনে পরিবার, শিক্ষাপ্রতিষ্ঠান ও সমাজ—এই তিনটির সম্মিলিত ভূমিকা অপরিহার্য। অভিভাবকদের সচেতনতা, শিক্ষকদের আন্তরিকতা এবং সমাজের সহযোগিতা একটি শিক্ষাপ্রতিষ্ঠানের অগ্রযাত্রাকে আরও শক্তিশালী করে।</p>
+        <p>তাই আল-ঈমান ইসলামিক একাডেমির সকল অভিভাবক, শুভাকাঙ্ক্ষী, স্থানীয় গণ্যমান্য ব্যক্তিবর্গ, মুরুব্বি ওলামায়ে কেরাম এবং সমাজের সর্বস্তরের মানুষের প্রতি আমাদের আন্তরিক আহ্বান—আপনারা এই শিক্ষাপ্রতিষ্ঠানের কল্যাণ ও উন্নয়নে আন্তরিক সহযোগিতা, পরামর্শ ও দোয়া দিয়ে পাশে থাকবেন।</p>
+        <p>আমরা বিশ্বাস করি, সম্মিলিত প্রচেষ্টা, আন্তরিকতা ও আল্লাহর রহমতের মাধ্যমে একটি সুন্দর শিক্ষাবান্ধব পরিবেশ গড়ে তোলা সম্ভব।</p>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+<section id="porikolpona">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">৯</span><h2>ভবিষ্যৎ পরিকল্পনা ও অঙ্গীকার</h2><p class="lead">আল-ঈমান ইসলামিক একাডেমি ভবিষ্যতে শিক্ষার মানোন্নয়ন, শিক্ষার্থীদের সার্বিক বিকাশ এবং প্রতিষ্ঠানের শিক্ষা কার্যক্রমকে আরও সমৃদ্ধ করার প্রত্যয় নিয়ে এগিয়ে যেতে চায়।</p></div>
+      <div class="info-box"><ul class="checklist"><li>শিক্ষার মান ও পাঠদানের পদ্ধতি আরও উন্নত করা।</li><li>শিক্ষার্থীদের দ্বীনি ও সাধারণ শিক্ষার ভিত্তি মজবুত করা।</li><li>দুর্বল শিক্ষার্থীদের জন্য বিশেষ সহযোগিতা অব্যাহত রাখা।</li><li>নৈতিক ও সাংস্কৃতিক কার্যক্রম আরও সমৃদ্ধ করা।</li><li>শিক্ষার্থীদের মেধা, প্রতিভা ও সৃজনশীলতা বিকাশে সুযোগ তৈরি করা।</li><li>অভিভাবক ও শিক্ষকদের মধ্যে সুন্দর যোগাযোগ ও সমন্বয় বজায় রাখা।</li><li>একটি আদর্শ, সুশৃঙ্খল ও মানসম্মত শিক্ষাপ্রতিষ্ঠান হিসেবে গড়ে ওঠা।</li></ul></div>
+      <p style="margin-top:18px;color:var(--ink2);font-size:17px"><strong>আমাদের অঙ্গীকার</strong> — শিক্ষার্থীদের শুধু পরীক্ষায় উত্তীর্ণ করা নয়; বরং তাদের এমনভাবে গড়ে তোলা, যেন তারা দ্বীন, পরিবার, সমাজ ও দেশের কল্যাণে অবদান রাখতে পারে।</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="assets/logo.jpg" alt="আল-ঈমান ইসলামিক একাডেমির লোগো">
+        <h3>আল-ঈমান ইসলামিক একাডেমি</h3>
+        <div class="fen">AL-IMAN ISLAMIC ACADEMY • EST. 2026</div>
+        <p>ইসলাম ও আধুনিক শিক্ষার সমন্বয়ে গঠিত একটি দ্বীনী শিক্ষা প্রতিষ্ঠান।<br>আদর্শ নাগরিক গড়া প্রতিশ্রুতি আমাদের।</p>
+      </div>
+      <div>
+        <h3>দ্রুত লিংক</h3>
+        <ul>
+          <li><a href="porichiti.html">পরিচিতি</a></li>
+          <li><a href="bibhag.html">বিভাগ</a></li>
+          <li><a href="shikkhok.html">শিক্ষক</a></li>
+          <li><a href="gallery.html">গ্যালারি</a></li>
+          <li><a href="notice.html">নোটিশ</a></li>
+          <li><a href="vorti.html#faq">জিজ্ঞাসা</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>ভর্তি ও যোগাযোগ</h3>
+        <ul>
+          <li><a href="vorti.html">ভর্তি তথ্য</a></li>
+          <li><a href="vorti.html#vorti-form">ভর্তি ফরম</a></li>
+          <li><a href="tel:+8801540653206">০১৫৪০-৬৫৩২০৬</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61581190178576" target="_blank" rel="noopener">ফেসবুক পেজ</a></li>
+          <li><a href="https://wa.me/8801540653206" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="dua">আল্লাহ তাআলা আমাদের এই ক্ষুদ্র প্রচেষ্টাকে কবুল করুন, প্রতিষ্ঠানের উত্তরোত্তর উন্নতি দান করুন এবং একে দ্বীনি ও নৈতিক শিক্ষার খেদমতে কবুল করুন। আমিন।</p>
+    <p class="copy">© ২০২৬ আল-ঈমান ইসলামিক একাডেমি • পলাশপুর ৪নং ওয়ার্ড, মাটিরাঙ্গা পৌরসভা, খাগড়াছড়ি পার্বত্য জেলা</p>
+  </div>
+</footer>
+<a class="wa-float" id="waFloat" href="https://wa.me/8801540653206" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a>
+<a class="float-call" id="floatCall" href="tel:+8801540653206">📞 ভর্তির জন্য কল করুন</a>
+<button class="to-top" id="toTop" aria-label="উপরে যান">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="ছবি বড় করে দেখুন"><button class="close" id="lbClose" aria-label="বন্ধ করুন">✕</button><div><img id="lbImg" alt=""><div class="cap" id="lbCap"></div></div></div>
+</div>
+
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="loginClose" aria-label="বন্ধ করুন">✕</button>
+    <h3 id="loginTitle">লগইন করুন</h3>
+    <p class="sub">আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন, অথবা Google দিয়ে লগইন করুন।</p>
+    <form id="loginForm" style="margin-top:16px;display:grid;gap:12px" novalidate>
+      <div class="field"><label for="loginEmail">ইমেইল ঠিকানা <span class="req">*</span></label><input id="loginEmail" type="email" autocomplete="username" required placeholder="আপনার ইমেইল লিখুন"></div>
+      <div class="field"><label for="loginPass">পাসওয়ার্ড <span class="req">*</span></label><input id="loginPass" type="password" autocomplete="current-password" required placeholder="আপনার পাসওয়ার্ড"></div>
+      <p id="loginError" class="err-msg"></p>
+      <p id="loginOk" class="ok-msg">✅ লগইন সফল হয়েছে…</p>
+      <button type="submit" class="btn btn-primary" style="width:100%">🔓 লগইন করুন</button>
+    </form>
+    <div class="divider-or">অথবা</div>
+    <button type="button" class="google-btn" id="googleLoginBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.1h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.2-2.1 3.7-5.1 3.7-8.6Z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24Z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9Z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5Z"/></svg>Google দিয়ে লগইন করুন</button>
+    <p style="margin-top:16px;text-align:center;font-size:14.5px;color:var(--muted)">পাসওয়ার্ড ভুলে গেছেন? <button type="button" class="linklike" id="forgotPassBtn">পাসওয়ার্ড পুনরায় সেট করুন</button></p>
+  </div>
+</div>
+
+<div id="dashboardView" class="hidden">
+  <div class="topbar">আল-ঈমান ইসলামিক একাডেমি <span class="sep">|</span> <a href="#" id="backToSiteTop">সাইট দেখুন</a></div>
+  <div class="wrap dash">
+    <div id="adminDashboard">
+      <div class="dash-head"><h2>স্বাগতম, <span id="adminWelcomeName">এডমিন</span></h2><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-ghost btn-sm" id="backToSiteAdmin">🌐 সাইট দেখুন</button><button type="button" class="btn btn-ghost btn-sm" id="adminLogoutBtn">🚪 লগআউট করুন</button></div></div>
+      <p class="dash-sub">আপনি এডমিন হিসেবে লগইন করেছেন। লগইন ইমেইল: <b id="adminWelcomeEmail">—</b></p>
+      <div class="admin-stats">
+        <div class="stat"><b id="statApps">০</b><span>মোট ভর্তি আবেদন</span></div>
+        <div class="stat"><b id="statNotices">৪</b><span>মোট নোটিশ</span></div>
+        <div class="stat"><b>৩</b><span>শিক্ষা বিভাগ</span></div>
+        <div class="stat"><b id="statGallery">৮</b><span>গ্যালারি ছবি</span></div>
+      </div>
+      <div class="dash-card">
+        <h3>📥 ভর্তি আবেদনসমূহ</h3>
+        <p id="adminAppsEmpty">এখনো কোনো আবেদন জমা পড়েনি।</p>
+        <div style="overflow-x:auto"><table class="admin-table hidden" id="adminAppsTable"><thead><tr><th>শিক্ষার্থীর নাম</th><th>বিভাগ</th><th>অভিভাবক</th><th>মোবাইল</th><th>অবস্থা</th></tr></thead><tbody id="adminAppsBody"></tbody></table></div>
+      </div>
+      <div class="dash-card">
+        <h3>📢 নতুন নোটিশ যোগ করুন</h3>
+        <form id="adminNoticeForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="noticeTitle">নোটিশের শিরোনাম</label><input id="noticeTitle" required placeholder="যেমন: অভিভাবক সভা আগামী শুক্রবার"></div>
+          <div class="field"><label for="noticeBody">বিস্তারিত</label><textarea id="noticeBody" required placeholder="নোটিশের বিস্তারিত লিখুন"></textarea></div>
+          <div><button type="submit" class="btn btn-primary">➕ নোটিশ প্রকাশ করুন</button> <span id="noticeAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ নোটিশ প্রকাশ হয়েছে!</span></div>
+        </form>
+      </div>
+      <div class="dash-card">
+        <h3>🖼️ গ্যালারিতে নতুন ছবি যোগ করুন</h3>
+        <p>মাদ্রাসার যেকোনো ছবি — ভবন, শ্রেণিকক্ষ, শিক্ষার্থীদের ক্লাস বা অনুষ্ঠানের ছবি — এখান থেকে যোগ করুন।</p>
+        <div style="background:var(--emerald-soft);border:1px solid var(--gold-line);border-radius:12px;padding:12px 14px;margin-top:12px;max-width:720px">
+          <div id="imgbbKeyBox">
+            <div class="field"><label for="imgbbKeyInput">ImgBB চাবি</label><input id="imgbbKeyInput" type="password" autocomplete="off" placeholder="ImgBB চাবিটি এখানে বসান"></div>
+            <div style="margin-top:10px"><button type="button" class="btn btn-primary" id="imgbbKeySaveBtn">সংরক্ষণ করুন</button></div>
+          </div>
+          <p id="imgbbKeySaved" style="display:none;margin:0">✓ ImgBB চাবি সংরক্ষিত আছে <button type="button" class="btn btn-ghost btn-sm" id="imgbbKeyChangeBtn">বদলান</button></p>
+          <p style="margin:8px 0 0;font-size:13.5px;color:var(--ink2)">ফ্রি চাবি পাবেন api.imgbb.com-এ।</p>
+        </div>
+        <form id="adminPhotoForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="photoFile">ছবি বেছে নিন <span class="req">*</span></label><input id="photoFile" type="file" accept="image/*" required></div>
+          <div class="field"><label for="photoTitle">ছবির শিরোনাম <span class="req">*</span></label><input id="photoTitle" required placeholder="যেমন: শ্রেণিকক্ষে কুরআন শিক্ষা"></div>
+          <div class="field"><label for="photoDesc">ছোট বিবরণ</label><input id="photoDesc" placeholder="যেমন: নূরানী বিভাগের ক্লাসের মুহূর্ত"></div>
+          <p id="photoError" class="err-msg"></p>
+          <div><button type="submit" class="btn btn-primary">➕ ছবিটি গ্যালারিতে যোগ করুন</button> <span id="photoAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ ছবি গ্যালারিতে যোগ হয়েছে!</span></div>
+        </form>
+      </div>
+      <div class="dash-card">
+        <h3>👨‍🏫 শিক্ষকদের মাসিক বেতন</h3>
+        <p>শুধু এডমিন দেখতে ও যোগ করতে পারেন।</p>
+        <form id="teacherPrivateForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="tpName">শিক্ষকের নাম</label><input id="tpName" required placeholder="যেমন: হাফেজ মোহাম্মদ আবদুল্লাহ"></div>
+          <div class="field"><label for="tpRole">পদবি</label><input id="tpRole" placeholder="যেমন: নূরানী শিক্ষক"></div>
+          <div class="field"><label for="tpSalary">মাসিক বেতন (টাকা)</label><input id="tpSalary" placeholder="যেমন: ১২০০০"></div>
+          <div class="field"><label for="tpNote">মন্তব্য</label><input id="tpNote" placeholder="ঐচ্ছিক"></div>
+          <div><button type="submit" class="btn btn-primary">➕ বেতনের তথ্য যোগ করুন</button> <span id="tpAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ যোগ হয়েছে!</span></div>
+        </form>
+        <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>নাম</th><th>পদবি</th><th>মাসিক বেতন</th><th>মন্তব্য</th></tr></thead><tbody id="teachersPrivateBody"><tr><td colspan="4">এখনো কোনো তথ্য নেই।</td></tr></tbody></table></div>
+      </div>
+      <div class="dash-card">
+        <h3>🗓️ হাজিরা</h3>
+        <p>শিক্ষক ও শিক্ষার্থীর হাজিরা — শুধু এডমিনের জন্য।</p>
+        <form id="attendanceForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="attName">নাম</label><input id="attName" required placeholder="শিক্ষক বা শিক্ষার্থীর নাম"></div>
+          <div class="field"><label for="attType">ধরন</label><select id="attType"><option>শিক্ষক</option><option>শিক্ষার্থী</option></select></div>
+          <div class="field"><label for="attDate">তারিখ</label><input id="attDate" type="date" required></div>
+          <div class="field"><label for="attStatus">অবস্থা</label><select id="attStatus"><option>উপস্থিত</option><option>অনুপস্থিত</option><option>ছুটি</option></select></div>
+          <div class="field"><label for="attNote">মন্তব্য</label><input id="attNote" placeholder="ঐচ্ছিক"></div>
+          <div><button type="submit" class="btn btn-primary">➕ হাজিরা যোগ করুন</button> <span id="attAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ যোগ হয়েছে!</span></div>
+        </form>
+        <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>নাম</th><th>ধরন</th><th>তারিখ</th><th>অবস্থা</th><th>মন্তব্য</th></tr></thead><tbody id="attendanceBody"><tr><td colspan="5">এখনো কোনো হাজিরা নেই।</td></tr></tbody></table></div>
+      </div>
+      <div class="dash-card">
+        <h3>🖼️ সাইটের ছবি বদলান</h3>
+        <p>logo / banner / building / classroom / class-1 / class-2 / slate-1 / slate-2 — যেকোনো ছবি বদলাতে পারেন।</p>
+        <form id="sitePhotoForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="spSlot">কোন ছবি</label><select id="spSlot"><option value="logo">logo — লোগো</option><option value="banner">banner — ব্যানার</option><option value="building">building — ভবন</option><option value="classroom">classroom — শ্রেণিকক্ষ</option><option value="class-1">class-1 — ক্লাস ১</option><option value="class-2">class-2 — ক্লাস ২</option><option value="slate-1">slate-1 — স্লেট ১</option><option value="slate-2">slate-2 — স্লেট ২</option></select></div>
+          <div class="field"><label for="spFile">নতুন ছবি বেছে নিন</label><input id="spFile" type="file" accept="image/*" required></div>
+          <div class="field"><label for="spTitle">শিরোনাম (ঐচ্ছিক)</label><input id="spTitle" placeholder="ছবির শিরোনাম"></div>
+          <p id="spError" class="err-msg"></p>
+          <div><button type="submit" class="btn btn-primary">➕ ছবিটি বদলে দিন</button> <span id="spAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ ছবি বদলে গেছে!</span></div>
+        </form>
+      </div>
+    </div>
+    <div id="userDashboard" class="hidden">
+      <div class="dash-head"><h2>আসসালামু আলাইকুম, <span id="userWelcomeName">অভিভাবক</span></h2><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-ghost btn-sm" id="backToSiteUser">🌐 সাইট দেখুন</button><button type="button" class="btn btn-ghost btn-sm" id="userLogoutBtn">🚪 লগআউট করুন</button></div></div>
+      <p class="dash-sub">লগইন ইমেইল: <b id="userWelcomeEmail">—</b></p>
+      <div class="dash-card">
+        <h3>📄 আমার আবেদনের অবস্থা</h3>
+        <p>ভর্তি ফরমে আপনার ইমেইলটি দেওয়া থাকলে আপনার আবেদনের অবস্থা এখানে দেখা যাবে।</p>
+        <div id="myAppsList" style="margin-top:10px"><p style="color:var(--ink2)">লোড হচ্ছে…</p></div>
+        <p id="myAppsNote" style="margin-top:12px;color:var(--ink2)">ফরমে ইমেইল দেওয়া না থাকলে আবেদনের অবস্থা জানতে সহকারী পরিচালকের সঙ্গে যোগাযোগ করুন: <a href="tel:+8801540653206"><b>০১৫৪০-৬৫৩২০৬</b></a></p>
+      </div>
+      <div class="dash-card">
+        <h3>📢 নোটিশ বোর্ড</h3>
+        <p>প্রতিষ্ঠানের গুরুত্বপূর্ণ ঘোষণা ও তথ্যসমূহ।</p>
+        <div style="margin-top:12px"><a class="btn btn-primary btn-sm" href="notice.html" id="userNoticesLink">নোটিশ দেখুন</a></div>
+      </div>
+      <div class="dash-card">
+        <h3>🎓 ভর্তি তথ্য</h3>
+        <p>নতুন শিক্ষাবর্ষে ভর্তি চলছে। ভর্তি ফি ও মাসিক বেতন সম্পর্কে জানতে কল করুন: <a href="tel:+8801540653206"><b>০১৫৪০-৬৫৩২০৬</b></a> (সহকারী পরিচালক)।</p>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="vorti.html" id="userApplyLink">ভর্তি আবেদন করুন</a><a class="btn btn-ghost btn-sm" href="https://wa.me/8801540653206" target="_blank" rel="noopener">হোয়াটসঅ্যাপে যোগাযোগ করুন</a></div>
+      </div>
+      <div class="dash-card">
+        <h3>📞 যোগাযোগ</h3>
+        <p>আল-ঈমান ইসলামিক একাডেমি, পলাশপুর ৪নং ওয়ার্ড, মাটিরাঙ্গা পৌরসভা, খাগড়াছড়ি পার্বত্য জেলা।</p>
+        <p style="margin-top:8px">ফোন: <a href="tel:+8801540653206"><b>০১৫৪০-৬৫৩২০৬</b></a> • ইমেইল: <a href="mailto:alimanislamicacademy26@gmail.com">alimanislamicacademy26@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="imgbb-config.js"></script>
+<script>
+(function(){
+'use strict';
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function bnNum(n){ return String(n).replace(/[0-9]/g,function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
+
+/* ===== মোবাইল মেনু ===== */
+var menuBtn=$('menuBtn'), navLinks=$('navLinks'), closeTimer=null;
+function closeMenu(){ if(!navLinks.classList.contains('open')){ navLinks.classList.remove('closing'); return; } if(navLinks.classList.contains('closing')) return; navLinks.classList.add('closing'); menuBtn.setAttribute('aria-expanded','false'); clearTimeout(closeTimer); closeTimer=setTimeout(function(){ navLinks.classList.remove('open'); navLinks.classList.remove('closing'); },230); }
+function openMenu(){ clearTimeout(closeTimer); navLinks.classList.remove('closing'); navLinks.classList.add('open'); menuBtn.setAttribute('aria-expanded','true'); }
+if(menuBtn) menuBtn.addEventListener('click',function(){ if(navLinks.classList.contains('open')) closeMenu(); else openMenu(); });
+var navAnchors=Array.prototype.slice.call(document.querySelectorAll('#navLinks a[data-nav]'));
+navAnchors.forEach(function(a){ a.addEventListener('click',function(){ closeMenu(); }); });
+function setActiveNav(a){ navAnchors.forEach(function(x){ x.classList.remove('active'); x.removeAttribute('aria-current'); }); if(a){ a.classList.add('active'); a.setAttribute('aria-current','page'); } }
+var sectionIds=['home','porichiti','bibhag','shikkha','shikkhok','gallery','notice','vorti','jogajog'];
+function updateActiveOnScroll(){
+  var pos=window.scrollY+140, current=null;
+  sectionIds.forEach(function(id){ var el=$(id); if(el && el.offsetTop<=pos) current=id; });
+  if(!current) return;
+  var a=document.querySelector('#navLinks a[data-nav="'+current+'"]'); if(a) setActiveNav(a);
+}
+window.addEventListener('scroll',function(){
+  updateActiveOnScroll();
+  var top=$('toTop'), fc=$('floatCall'), wa=$('waFloat');
+  if(window.scrollY>600){ if(top) top.classList.add('show'); if(fc) fc.classList.add('show'); if(wa) wa.classList.add('show'); }
+  else { if(top) top.classList.remove('show'); if(fc) fc.classList.remove('show'); if(wa) wa.classList.remove('show'); }
+},{passive:true});
+var toTop=$('toTop'); if(toTop) toTop.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+/* ===== লাইটবক্স ===== */
+var lb=$('lightbox'), lbImg=$('lbImg'), lbCap=$('lbCap');
+function closeLb(){ if(lb) lb.classList.remove('open'); document.body.style.overflow=''; }
+document.addEventListener('click',function(ev){
+  var fig=ev.target.closest ? ev.target.closest('.g-item') : null;
+  if(fig){ var im=fig.querySelector('img'); if(im && lbImg){ lbImg.src=im.src; lbImg.alt=im.alt||''; if(lbCap) lbCap.textContent=fig.getAttribute('data-cap')||''; lb.classList.add('open'); document.body.style.overflow='hidden'; } }
+});
+var lbClose=$('lbClose'); if(lbClose) lbClose.addEventListener('click',closeLb);
+if(lb) lb.addEventListener('click',function(ev){ if(ev.target===lb) closeLb(); });
+document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'){ closeLb(); closeLoginModal(); } });
+
+/* ===== লগইন মডাল ===== */
+var loginModal=$('loginModal');
+function openLoginModal(){ if(loginModal){ loginModal.classList.add('open'); document.body.style.overflow='hidden'; var em=$('loginEmail'); if(em) em.focus(); } }
+function closeLoginModal(){ if(loginModal){ loginModal.classList.remove('open'); document.body.style.overflow=''; } }
+var loginNavBtn=$('loginNavBtn');
+if(loginNavBtn) loginNavBtn.addEventListener('click',function(ev){
+  ev.preventDefault(); closeMenu();
+  if(currentUser){ showDashboardView(); } else { openLoginModal(); }
+});
+var loginClose=$('loginClose'); if(loginClose) loginClose.addEventListener('click',closeLoginModal);
+if(loginModal) loginModal.addEventListener('click',function(ev){ if(ev.target===loginModal) closeLoginModal(); });
+
+/* ===== ভর্তি ফরম — সারাংশ, ডাউনলোড, কপি ===== */
+var form=$('admissionForm'), resultBox=$('resultBox'), resultContent=$('resultContent');
+var lastFormText='';
+function formSummaryText(){
+  var v=function(id){ var el=$(id); return el ? (el.value||'').trim() : ''; };
+  var rows=[['শিক্ষার্থীর নাম (বাংলায়)',v('sNameBn')],['শিক্ষার্থীর নাম (ইংরেজিতে)',v('sNameEn')],['জন্ম তারিখ',v('dob')],['লিঙ্গ',v('gender')],['রক্তের গ্রুপ',v('blood')],['জন্ম নিবন্ধন নম্বর',v('birthReg')],['বিভাগ / শ্রেণি',v('admitClass')],['পূর্বের প্রতিষ্ঠান',v('prevSchool')],['পিতার নাম',v('fatherName')],['পিতার পেশা',v('fatherJob')],['মাতার নাম',v('motherName')],['মাতার পেশা',v('motherJob')],['অভিভাবক',v('guardian')],['অভিভাবকের মোবাইল',v('mobile')],['বিকল্প মোবাইল',v('mobile2')],['অভিভাবকের ইমেইল',v('gEmail')],['NID নম্বর',v('nid')],['বর্তমান ঠিকানা',v('presentAddr')],['স্থায়ী ঠিকানা',v('permanentAddr')],['অভিভাবকের নাম (স্বাক্ষর)',v('signName')],['আবেদনের তারিখ',v('applyDate')]];
+  var html='<table class="result-table"><tbody>'+rows.filter(function(r){ return r[1]; }).map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'; }).join('')+'</tbody></table>';
+  var text='আল-ঈমান ইসলামিক একাডেমি — ভর্তি আবেদন ফরম\n'+rows.filter(function(r){ return r[1]; }).map(function(r){ return r[0]+': '+r[1]; }).join('\n');
+  return {html:html, text:text};
+}
+if(form) form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var err=$('admissionError'); if(err) err.style.display='none';
+  var req=['sNameBn','dob','gender','admitClass','fatherName','motherName','mobile','presentAddr','signName'];
+  for(var i=0;i<req.length;i++){ var el=$(req[i]); if(!el || !el.value.trim()){ if(err){ err.textContent='❌ লাল চিহ্ন (*) দেওয়া ঘরগুলো পূরণ করুন।'; err.style.display='block'; } if(el) el.focus(); return; } }
+  var s=formSummaryText(); lastFormText=s.text;
+  if(resultContent) resultContent.innerHTML=s.html;
+  if(resultBox){ resultBox.classList.add('show'); resultBox.scrollIntoView({behavior:'smooth',block:'center'}); }
+  submitAdmissionToDb();
+});
+var downloadBtn=$('downloadBtn');
+if(downloadBtn) downloadBtn.addEventListener('click',function(){
+  var blob=new Blob([lastFormText],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='vorti-form-al-iman.txt'; document.body.appendChild(a); a.click(); a.remove();
+});
+var copyBtn=$('copyBtn');
+if(copyBtn) copyBtn.addEventListener('click',function(){
+  var done=function(){ copyBtn.textContent='✓ কপি হয়েছে'; setTimeout(function(){ copyBtn.textContent='📋 তথ্য কপি করুন'; },2500); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lastFormText).then(done).catch(function(){ fallbackCopy(); }); }
+  else fallbackCopy();
+  function fallbackCopy(){ var ta=document.createElement('textarea'); ta.value=lastFormText; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} ta.remove(); }
+});
+
+/* ===== অ্যাকাউন্ট ===== */
+var DESIGNATED_ADMIN_NAME='হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন';
+var DESIGNATED_ADMIN_EMAIL='alimanislamicacademy26@gmail.com';
+var fbApp=null, fbAuth=null, fbDb=null, fbReady=false;
+var currentUser=null, adminApps=[], noticeCount=4;
+var publicSite=$('publicSite'), dashboardView=$('dashboardView'), adminDashboard=$('adminDashboard'), userDashboard=$('userDashboard');
+function showPublicView(){
+  if(dashboardView) dashboardView.classList.add('hidden');
+  if(publicSite) publicSite.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showDashboardView(){
+  if(!currentUser){ openLoginModal(); return; }
+  if(publicSite) publicSite.classList.add('hidden');
+  if(dashboardView) dashboardView.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(currentUser.email===DESIGNATED_ADMIN_EMAIL){ showAdminDashboard(); } else { showUserDashboard(); }
+}
+function showAdminDashboard(){
+  if(adminDashboard) adminDashboard.classList.remove('hidden');
+  if(userDashboard) userDashboard.classList.add('hidden');
+  var wn=$('adminWelcomeName'); if(wn) wn.textContent=DESIGNATED_ADMIN_NAME;
+  var we=$('adminWelcomeEmail'); if(we) we.textContent=currentUser.email;
+  loadAdminData();
+}
+function showUserDashboard(){
+  if(userDashboard) userDashboard.classList.remove('hidden');
+  if(adminDashboard) adminDashboard.classList.add('hidden');
+  var wn=$('userWelcomeName'); if(wn) wn.textContent=(currentUser.displayName||'অভিভাবক');
+  var we=$('userWelcomeEmail'); if(we) we.textContent=currentUser.email;
+  loadMyApps();
+}
+[['backToSiteTop',''],['backToSiteAdmin',''],['backToSiteUser','']].forEach(function(pair){
+  var b=$(pair[0]); if(b) b.addEventListener('click',function(ev){ ev.preventDefault(); showPublicView(); });
+});
+function doLogout(){
+  if(fbReady && fbAuth) fbAuth.signOut();
+  currentUser=null;
+  if(loginNavBtn) loginNavBtn.textContent='লগইন';
+  showPublicView();
+}
+var alb=$('adminLogoutBtn'); if(alb) alb.addEventListener('click',doLogout);
+var ulb=$('userLogoutBtn'); if(ulb) ulb.addEventListener('click',doLogout);
+
+try{
+  var cfg=(typeof window!=='undefined' && window.FIREBASE_CONFIG) ? window.FIREBASE_CONFIG : null;
+  var cfgOk=cfg && cfg.apiKey && cfg.apiKey.indexOf('YOUR_')!==0 && cfg.projectId && cfg.projectId.indexOf('YOUR_')!==0;
+  if(cfgOk && typeof firebase!=='undefined'){
+    fbApp=firebase.initializeApp(cfg);
+    fbAuth=firebase.auth(); fbDb=firebase.firestore();
+    fbReady=true;
+  }
+}catch(e){ fbReady=false; }
+
+/* ===== লগইন ===== */
+var loginForm=$('loginForm');
+if(loginForm) loginForm.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var email=($('loginEmail').value||'').trim().toLowerCase();
+  var pass=$('loginPass').value||'';
+  var err=$('loginError'), ok=$('loginOk');
+  if(err) err.style.display='none'; if(ok) ok.style.display='none';
+  if(!email || !pass){ if(err){ err.textContent='❌ ইমেইল ও পাসওয়ার্ড দিন।'; err.style.display='block'; } return; }
+  if(!fbReady){ if(err){ err.textContent='❌ এখন লগইন করা যাচ্ছে না — আবার চেষ্টা করুন।'; err.style.display='block'; } return; }
+  fbAuth.signInWithEmailAndPassword(email,pass).then(function(){
+    if(ok) ok.style.display='block';
+    closeLoginModal(); showDashboardView();
+  }).catch(function(e){
+    if(err){
+      err.textContent='❌ লগইন হয়নি: '+((e.code==='auth/wrong-password'||e.code==='auth/invalid-credential')?'ইমেইল বা পাসওয়ার্ড ভুল হয়েছে।':(e.code==='auth/user-not-found')?'এই ইমেইলে কোনো অ্যাকাউন্ট নেই।':'আবার চেষ্টা করুন।');
+      err.style.display='block';
+    }
+  });
+});
+var googleBtn=$('googleLoginBtn');
+if(googleBtn) googleBtn.addEventListener('click',function(){
+  var err=$('loginError'), ok=$('loginOk');
+  if(err) err.style.display='none'; if(ok) ok.style.display='none';
+  if(!fbReady){ if(err){ err.textContent='❌ এখন লগইন করা যাচ্ছে না — আবার চেষ্টা করুন।'; err.style.display='block'; } return; }
+  var provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  fbAuth.signInWithPopup(provider).then(function(){
+    if(ok) ok.style.display='block';
+    closeLoginModal(); showDashboardView();
+  }).catch(function(e){
+    if(err){
+      var msg='আবার চেষ্টা করুন।';
+      if(e.code==='auth/popup-closed-by-user') msg='পপ-আপটি বন্ধ হয়ে গেছে — আবার চেষ্টা করুন।';
+      else if(e.code==='auth/cancelled-popup-request') msg='অনুরোধটি বাতিল হয়েছে — আবার চেষ্টা করুন।';
+      else if(e.code==='auth/account-exists-with-different-credential') msg='এই ইমেইলটি ইমেইল ও পাসওয়ার্ড দিয়ে নিবন্ধিত — সেভাবে লগইন করুন।';
+      err.textContent='❌ লগইন হয়নি: '+msg;
+      err.style.display='block';
+    }
+  });
+});
+var forgotBtn=$('forgotPassBtn');
+if(forgotBtn) forgotBtn.addEventListener('click',function(){
+  var email=($('loginEmail').value||'').trim().toLowerCase();
+  var err=$('loginError'), ok=$('loginOk');
+  if(err) err.style.display='none'; if(ok) ok.style.display='none';
+  if(!email){ if(err){ err.textContent='❌ প্রথমে উপরে আপনার ইমেইলটি লিখুন।'; err.style.display='block'; } return; }
+  if(!fbReady){ if(err){ err.textContent='❌ এখন করা যাচ্ছে না — আবার চেষ্টা করুন।'; err.style.display='block'; } return; }
+  fbAuth.sendPasswordResetEmail(email).then(function(){
+    if(ok){ ok.textContent='✅ পাসওয়ার্ড পুনরায় সেট করার লিংক '+email+'-এ পাঠানো হয়েছে।'; ok.style.display='block'; }
+  }).catch(function(){
+    if(err){ err.textContent='❌ লিংক পাঠানো যায়নি — ইমেইলটি ঠিক আছে কি না দেখুন।'; err.style.display='block'; }
+  });
+});
+if(fbReady) fbAuth.onAuthStateChanged(function(user){
+  currentUser=user;
+  if(loginNavBtn) loginNavBtn.textContent=user?'ড্যাশবোর্ড':'লগইন';
+});
+
+/* ===== নোটিশ ও গ্যালারি পড়া ===== */
+function renderNoticeDoc(doc){
+  var d=doc.data()||{};
+  var art=document.createElement('article'); art.className='notice';
+  var badge=(d.category||'নোটিশ'); var sub=d.badge||'';
+  art.innerHTML='<div class="date"><b>'+esc(badge)+'</b><span>'+esc(sub||'নতুন')+'</span></div><div><h3>'+esc(d.title||'')+'</h3><p>'+esc(d.body||'')+'</p></div>';
+  return art;
+}
+function loadNotices(){
+  if(!fbReady) return;
+  fbDb.collection('notices').orderBy('createdAt','desc').limit(50).get().then(function(snap){
+    if(snap.empty) return;
+    var list=$('noticeList'); if(!list) return;
+    list.innerHTML=''; snap.forEach(function(doc){ list.appendChild(renderNoticeDoc(doc)); });
+    noticeCount=snap.size; var sn=$('statNotices'); if(sn) sn.textContent=bnNum(noticeCount);
+  }).catch(function(){});
+}
+function loadGalleryPhotos(){
+  if(!fbReady) return;
+  fbDb.collection('gallery_photos').orderBy('createdAt','desc').limit(50).get().then(function(snap){
+    if(snap.empty) return;
+    var grid=$('galleryGrid'); if(!grid) return;
+    var count=8;
+    snap.forEach(function(doc){ var d=doc.data()||{}; if(!d.imageUrl) return;
+      var fig=document.createElement('figure'); fig.className='g-item'; fig.setAttribute('data-cap',(d.title||'')+(d.caption?' — '+d.caption:''));
+      fig.innerHTML='<img alt=""><figcaption></figcaption>';
+      var im=fig.querySelector('img'); im.src=d.imageUrl; im.alt=d.title||'গ্যালারির ছবি';
+      var cap=fig.querySelector('figcaption'); cap.textContent=d.title||''; if(d.caption){ var sp=document.createElement('span'); sp.textContent=d.caption; cap.appendChild(sp); }
+      grid.appendChild(fig); count++;
+    });
+    var sg=$('statGallery'); if(sg) sg.textContent=bnNum(count);
+  }).catch(function(){});
+}
+function loadSitePhotoSettings(){
+  if(!fbReady) return;
+  fbDb.collection('site_photo_settings').get().then(function(snap){
+    snap.forEach(function(doc){ var d=doc.data()||{}; var slot=doc.id;
+      var map={logo:'assets/logo.jpg',banner:'assets/banner.jpg',building:'assets/building.jpg',classroom:'assets/classroom.jpg','class-1':'assets/class-1.jpg','class-2':'assets/class-2.jpg','slate-1':'assets/slate-1.jpg','slate-2':'assets/slate-2.jpg'};
+      var sel='img[src="'+(map[slot]||'')+'"]'; var img=document.querySelector(sel); if(!img) return;
+      if(d.hidden){ var fig=img.closest('figure'); if(fig) fig.style.display='none'; return; }
+      if(d.imageUrl) img.src=d.imageUrl;
+    });
+  }).catch(function(){});
+}
+loadNotices(); loadGalleryPhotos(); loadSitePhotoSettings();
+
+/* ===== ভর্তি আবেদন জমা ===== */
+function submitAdmissionToDb(){
+  if(!fbReady) return;
+  var v=function(id){ var el=$(id); return el ? (el.value||'').trim() : ''; };
+  var data={studentNameBn:v('sNameBn'), studentNameEn:v('sNameEn'), dob:v('dob'), gender:v('gender'), bloodGroup:v('blood'), birthRegNo:v('birthReg'), division:v('admitClass'), prevSchool:v('prevSchool'), fatherName:v('fatherName'), fatherOccupation:v('fatherJob'), motherName:v('motherName'), motherOccupation:v('motherJob'), guardianName:v('guardian'), guardianMobile:v('mobile'), altMobile:v('mobile2'), nidNo:v('nid'), presentAddress:v('presentAddr'), permanentAddress:v('permanentAddr'), guardianSignatureName:v('signName'), applicationDate:v('applyDate'), status:'নতুন', createdAt: firebase.firestore.FieldValue.serverTimestamp()};
+  var em=v('gEmail'); if(em) data.guardianEmail=em;
+  if(!data.studentNameBn || !data.guardianMobile) return;
+  var msg=$('fbAdmissionMsg');
+  fbDb.collection('admission_applications').add(data).then(function(){
+    if(msg){ msg.style.color='var(--emerald)'; msg.textContent='✅ আবেদনটি জমা হয়েছে। যাচাই শেষে অফিস থেকে ফোনে জানিয়ে দেওয়া হবে।'; }
+  }).catch(function(){
+    if(msg){ msg.style.color='#b91c1c'; msg.textContent='⚠️ অনলাইনে জমা হয়নি — ফরমটি ডাউনলোড করে অফিসে জমা দিন অথবা ০১৫৪০-৬৫৩২০৬ নম্বরে যোগাযোগ করুন।'; }
+  });
+}
+
+/* ===== এডমিন ড্যাশবোর্ড ===== */
+function renderAdminApps(){
+  var stat=$('statApps'); if(stat) stat.textContent=bnNum(adminApps.length);
+  var empty=$('adminAppsEmpty'), table=$('adminAppsTable'), body=$('adminAppsBody');
+  if(!table||!body) return;
+  if(adminApps.length===0){ if(empty) empty.style.display='block'; table.classList.add('hidden'); return; }
+  if(empty) empty.style.display='none'; table.classList.remove('hidden');
+  body.innerHTML=adminApps.map(function(a){
+    return '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.cls)+'</td><td>'+esc(a.guardian)+'</td><td>'+esc(a.mobile)+'</td><td><select data-app-id="'+esc(a.id)+'" class="app-status"><option'+(a.status==='নতুন'?' selected':'')+'>নতুন</option><option'+(a.status==='যোগাযোগ করা হয়েছে'?' selected':'')+'>যোগাযোগ করা হয়েছে</option><option'+(a.status==='ভর্তি নিশ্চিত'?' selected':'')+'>ভর্তি নিশ্চিত</option></select></td></tr>';
+  }).join('');
+  Array.prototype.forEach.call(body.querySelectorAll('.app-status'),function(sel){
+    sel.addEventListener('change',function(){ if(fbReady) fbDb.collection('admission_applications').doc(sel.getAttribute('data-app-id')).update({status: sel.value}); });
+  });
+}
+function loadAdminData(){
+  if(!fbReady) return;
+  fbDb.collection('admission_applications').orderBy('createdAt','desc').limit(200).get().then(function(snap){
+    adminApps=[]; snap.forEach(function(doc){ var d=doc.data()||{}; adminApps.push({id:doc.id, name:d.studentNameBn||'', cls:d.division||'—', guardian:d.guardianName||d.fatherName||'—', mobile:d.guardianMobile||'—', status:d.status||'নতুন'}); });
+    renderAdminApps();
+  }).catch(function(){ renderAdminApps(); });
+  fbDb.collection('teachers_private').orderBy('createdAt','desc').limit(100).get().then(function(snap){
+    var body=$('teachersPrivateBody'); if(!body) return;
+    if(snap.empty){ body.innerHTML='<tr><td colspan="4">এখনো কোনো তথ্য নেই।</td></tr>'; return; }
+    body.innerHTML=''; snap.forEach(function(doc){ var d=doc.data()||{}; var tr=document.createElement('tr'); tr.innerHTML='<td>'+esc(d.name||'')+'</td><td>'+esc(d.role||'')+'</td><td>'+esc(d.monthlySalary||'')+'</td><td>'+esc(d.note||'')+'</td>'; body.appendChild(tr); });
+  }).catch(function(){});
+  fbDb.collection('attendance_records').orderBy('date','desc').limit(200).get().then(function(snap){
+    var body=$('attendanceBody'); if(!body) return;
+    if(snap.empty){ body.innerHTML='<tr><td colspan="5">এখনো কোনো হাজিরা নেই।</td></tr>'; return; }
+    body.innerHTML=''; snap.forEach(function(doc){ var d=doc.data()||{}; var tr=document.createElement('tr'); tr.innerHTML='<td>'+esc(d.personName||'')+'</td><td>'+esc(d.personType||'')+'</td><td>'+esc(d.date||'')+'</td><td>'+esc(d.status||'')+'</td><td>'+esc(d.note||'')+'</td>'; body.appendChild(tr); });
+  }).catch(function(){});
+  loadNotices(); loadGalleryPhotos();
+}
+var noticeForm=$('adminNoticeForm');
+if(noticeForm) noticeForm.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var title=($('noticeTitle').value||'').trim();
+  var bodyTxt=($('noticeBody').value||'').trim();
+  if(!title||!bodyTxt) return;
+  if(!fbReady) return;
+  fbDb.collection('notices').add({category:'নোটিশ', badge:'নতুন', title:title, body:bodyTxt, createdAt: firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
+    noticeForm.reset(); var m=$('noticeAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); }
+    loadNotices();
+  }).catch(function(){});
+});
+/* ===== ImgBB-তে ছবি আপলোড ===== */
+function getImgbbKey(){
+  try{ var k=localStorage.getItem('imgbb_api_key'); if(k) return k; }catch(e){}
+  if(typeof window.IMGBB_API_KEY==='string' && window.IMGBB_API_KEY) return window.IMGBB_API_KEY;
+  return '';
+}
+function updateImgbbKeyUI(){
+  var saved=!!getImgbbKey();
+  var box=$('imgbbKeyBox'), line=$('imgbbKeySaved');
+  if(box) box.style.display=saved?'none':'';
+  if(line) line.style.display=saved?'':'none';
+}
+var imgbbSaveBtn=$('imgbbKeySaveBtn');
+if(imgbbSaveBtn) imgbbSaveBtn.addEventListener('click',function(){
+  var inp=$('imgbbKeyInput'); var v=inp ? inp.value.trim() : '';
+  if(!v) return;
+  try{ localStorage.setItem('imgbb_api_key',v); }catch(e){}
+  if(inp) inp.value='';
+  updateImgbbKeyUI();
+});
+var imgbbChangeBtn=$('imgbbKeyChangeBtn');
+if(imgbbChangeBtn) imgbbChangeBtn.addEventListener('click',function(){
+  try{ localStorage.removeItem('imgbb_api_key'); }catch(e){}
+  updateImgbbKeyUI();
+});
+updateImgbbKeyUI();
+function uploadToImgbb(file){
+  return new Promise(function(resolve,reject){
+    var key=getImgbbKey();
+    if(!key){ reject(new Error('no-key')); return; }
+    var reader=new FileReader();
+    reader.onload=function(){
+      var b64=String(reader.result||'').split(',')[1]||'';
+      var fd=new FormData(); fd.append('key',key); fd.append('image',b64); fd.append('name',file.name);
+      fetch('https://api.imgbb.com/1/upload',{method:'POST',body:fd}).then(function(res){ return res.json(); }).then(function(json){
+        if(json && json.success && json.data && json.data.url){ resolve({url:json.data.url, displayUrl:json.data.display_url||json.data.url}); }
+        else reject(new Error('upload-failed'));
+      }).catch(function(){ reject(new Error('upload-failed')); });
+    };
+    reader.onerror=function(){ reject(new Error('upload-failed')); };
+    reader.readAsDataURL(file);
+  });
+}
+function imgbbErrorMessage(err){ return (err && err.message==='no-key') ? 'প্রথমে ImgBB চাবিটি উপরে বসান' : 'ছবি আপলোড হয়নি, আবার চেষ্টা করুন'; }
+var photoFile=$('photoFile');
+var photoForm=$('adminPhotoForm');
+if(photoForm) photoForm.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var title=($('photoTitle').value||'').trim();
+  var desc=($('photoDesc').value||'').trim();
+  var f=photoFile && photoFile.files && photoFile.files[0];
+  var errEl=$('photoError'); if(errEl) errEl.style.display='none';
+  if(!title || !f) return;
+  if(!fbReady) return;
+  if(f.size>5*1024*1024){ if(errEl){ errEl.textContent='❌ ছবি ৫ MB-এর বেশি হলে যোগ করা যাবে না — ছোট ছবি বেছে নিন।'; errEl.style.display='block'; } return; }
+  if(f.type && f.type.indexOf('image/')!==0){ if(errEl){ errEl.textContent='❌ শুধু ছবির ফাইল যোগ করা যাবে।'; errEl.style.display='block'; } return; }
+  uploadToImgbb(f).then(function(r){
+    return fbDb.collection('gallery_photos').add({title:title, caption:desc, imageUrl:r.url, displayUrl:r.displayUrl, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+  }).then(function(){
+    photoForm.reset();
+    var m=$('photoAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); }
+    loadGalleryPhotos();
+  }).catch(function(e){ if(errEl){ errEl.textContent='❌ '+imgbbErrorMessage(e); errEl.style.display='block'; } });
+});
+var tpForm=$('teacherPrivateForm');
+if(tpForm) tpForm.addEventListener('submit',function(ev){ ev.preventDefault(); if(!fbReady) return;
+  fbDb.collection('teachers_private').add({name:$('tpName').value.trim(), role:$('tpRole').value.trim(), monthlySalary:$('tpSalary').value.trim(), note:$('tpNote').value.trim(), createdAt: firebase.firestore.FieldValue.serverTimestamp()}).then(function(){ tpForm.reset(); var m=$('tpAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); } loadAdminData(); });
+});
+var attForm=$('attendanceForm');
+if(attForm) attForm.addEventListener('submit',function(ev){ ev.preventDefault(); if(!fbReady) return;
+  fbDb.collection('attendance_records').add({personName:$('attName').value.trim(), personType:$('attType').value, date:$('attDate').value, status:$('attStatus').value, note:$('attNote').value.trim(), createdAt: firebase.firestore.FieldValue.serverTimestamp()}).then(function(){ attForm.reset(); var m=$('attAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); } loadAdminData(); });
+});
+var spForm=$('sitePhotoForm');
+if(spForm) spForm.addEventListener('submit',function(ev){ ev.preventDefault(); if(!fbReady) return;
+  var slot=$('spSlot').value; var f=$('spFile').files[0]; if(!f) return;
+  var errEl=$('spError'); if(errEl) errEl.style.display='none';
+  if(f.size>5*1024*1024){ if(errEl){ errEl.textContent='❌ ছবি ৫ MB-এর বেশি হলে বদলানো যাবে না — ছোট ছবি বেছে নিন।'; errEl.style.display='block'; } return; }
+  if(f.type && f.type.indexOf('image/')!==0){ if(errEl){ errEl.textContent='❌ শুধু ছবির ফাইল বদলানো যাবে।'; errEl.style.display='block'; } return; }
+  uploadToImgbb(f).then(function(r){
+    return fbDb.collection('site_photo_settings').doc(slot).set({slot:slot, imageUrl:r.url, displayUrl:r.displayUrl, title:$('spTitle').value.trim(), hidden:false, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+  }).then(function(){
+    spForm.reset(); var m=$('spAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); }
+    loadSitePhotoSettings();
+  }).catch(function(e){ if(errEl){ errEl.textContent='❌ '+imgbbErrorMessage(e); errEl.style.display='block'; } });
+});
+
+/* ===== ব্যবহারকারীর ড্যাশবোর্ড — আমার আবেদনের অবস্থা ===== */
+function loadMyApps(){
+  var list=$('myAppsList'); if(!list) return;
+  if(!fbReady || !currentUser){ list.innerHTML='<p style="color:var(--ink2)">লগইন করা নেই।</p>'; return; }
+  fbDb.collection('admission_applications').where('guardianEmail','==',currentUser.email).get().then(function(snap){
+    if(snap.empty){ list.innerHTML='<p style="color:var(--ink2)">আপনার ইমেইলে কোনো আবেদন পাওয়া যায়নি।</p>'; return; }
+    var docs=[]; snap.forEach(function(doc){ docs.push({d:doc.data()||{}}); });
+    docs.sort(function(a,b){ var ta=a.d.createdAt && a.d.createdAt.toMillis ? a.d.createdAt.toMillis() : 0; var tb=b.d.createdAt && b.d.createdAt.toMillis ? b.d.createdAt.toMillis() : 0; return tb-ta; });
+    list.innerHTML=docs.map(function(item){ var d=item.d;
+      return '<div class="my-app"><b>'+esc(d.studentNameBn||'—')+'</b><span class="st">'+esc(d.status||'নতুন')+'</span><p>বিভাগ: '+esc(d.division||'—')+' • অভিভাবকের মোবাইল: '+esc(d.guardianMobile||'—')+'</p></div>';
+    }).join('');
+  }).catch(function(){ list.innerHTML='<p style="color:var(--ink2)">আবেদনের অবস্থা দেখা যাচ্ছে না — সহকারী পরিচালকের সঙ্গে যোগাযোগ করুন: ০১৫৪০-৬৫৩২০৬</p>'; });
+}
+updateActiveOnScroll();
+})();
+</script>
+</body>
+</html>
