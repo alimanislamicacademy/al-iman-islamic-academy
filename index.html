@@ -790,6 +790,14 @@ footer ul a:hover{color:#fff}
       <div class="dash-card">
         <h3>🖼️ গ্যালারিতে নতুন ছবি যোগ করুন</h3>
         <p>মাদ্রাসার যেকোনো ছবি — ভবন, শ্রেণিকক্ষ, শিক্ষার্থীদের ক্লাস বা অনুষ্ঠানের ছবি — এখান থেকে যোগ করুন।</p>
+        <div style="background:var(--emerald-soft);border:1px solid var(--gold-line);border-radius:12px;padding:12px 14px;margin-top:12px;max-width:720px">
+          <div id="imgbbKeyBox">
+            <div class="field"><label for="imgbbKeyInput">ImgBB চাবি</label><input id="imgbbKeyInput" type="password" autocomplete="off" placeholder="ImgBB চাবিটি এখানে বসান"></div>
+            <div style="margin-top:10px"><button type="button" class="btn btn-primary" id="imgbbKeySaveBtn">সংরক্ষণ করুন</button></div>
+          </div>
+          <p id="imgbbKeySaved" style="display:none;margin:0">✓ ImgBB চাবি সংরক্ষিত আছে <button type="button" class="btn btn-ghost btn-sm" id="imgbbKeyChangeBtn">বদলান</button></p>
+          <p style="margin:8px 0 0;font-size:13.5px;color:var(--ink2)">ফ্রি চাবি পাবেন api.imgbb.com-এ।</p>
+        </div>
         <form id="adminPhotoForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
           <div class="field"><label for="photoFile">ছবি বেছে নিন <span class="req">*</span></label><input id="photoFile" type="file" accept="image/*" required></div>
           <div class="field"><label for="photoTitle">ছবির শিরোনাম <span class="req">*</span></label><input id="photoTitle" required placeholder="যেমন: শ্রেণিকক্ষে কুরআন শিক্ষা"></div>
@@ -866,8 +874,8 @@ footer ul a:hover{color:#fff}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="imgbb-config.js"></script>
 <script>
 (function(){
 'use strict';
@@ -956,7 +964,7 @@ if(copyBtn) copyBtn.addEventListener('click',function(){
 /* ===== অ্যাকাউন্ট ===== */
 var DESIGNATED_ADMIN_NAME='হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন';
 var DESIGNATED_ADMIN_EMAIL='alimanislamicacademy26@gmail.com';
-var fbApp=null, fbAuth=null, fbDb=null, fbStorage=null, fbReady=false;
+var fbApp=null, fbAuth=null, fbDb=null, fbReady=false;
 var currentUser=null, adminApps=[], noticeCount=4;
 var publicSite=$('publicSite'), dashboardView=$('dashboardView'), adminDashboard=$('adminDashboard'), userDashboard=$('userDashboard');
 function showPublicView(){
@@ -1008,7 +1016,7 @@ try{
   var cfgOk=cfg && cfg.apiKey && cfg.apiKey.indexOf('YOUR_')!==0 && cfg.projectId && cfg.projectId.indexOf('YOUR_')!==0;
   if(cfgOk && typeof firebase!=='undefined'){
     fbApp=firebase.initializeApp(cfg);
-    fbAuth=firebase.auth(); fbDb=firebase.firestore(); fbStorage=firebase.storage();
+    fbAuth=firebase.auth(); fbDb=firebase.firestore();
     fbReady=true;
   }
 }catch(e){ fbReady=false; }
@@ -1177,6 +1185,50 @@ if(noticeForm) noticeForm.addEventListener('submit',function(ev){
     loadNotices();
   }).catch(function(){});
 });
+/* ===== ImgBB-তে ছবি আপলোড ===== */
+function getImgbbKey(){
+  try{ var k=localStorage.getItem('imgbb_api_key'); if(k) return k; }catch(e){}
+  if(typeof window.IMGBB_API_KEY==='string' && window.IMGBB_API_KEY) return window.IMGBB_API_KEY;
+  return '';
+}
+function updateImgbbKeyUI(){
+  var saved=!!getImgbbKey();
+  var box=$('imgbbKeyBox'), line=$('imgbbKeySaved');
+  if(box) box.style.display=saved?'none':'';
+  if(line) line.style.display=saved?'':'none';
+}
+var imgbbSaveBtn=$('imgbbKeySaveBtn');
+if(imgbbSaveBtn) imgbbSaveBtn.addEventListener('click',function(){
+  var inp=$('imgbbKeyInput'); var v=inp ? inp.value.trim() : '';
+  if(!v) return;
+  try{ localStorage.setItem('imgbb_api_key',v); }catch(e){}
+  if(inp) inp.value='';
+  updateImgbbKeyUI();
+});
+var imgbbChangeBtn=$('imgbbKeyChangeBtn');
+if(imgbbChangeBtn) imgbbChangeBtn.addEventListener('click',function(){
+  try{ localStorage.removeItem('imgbb_api_key'); }catch(e){}
+  updateImgbbKeyUI();
+});
+updateImgbbKeyUI();
+function uploadToImgbb(file){
+  return new Promise(function(resolve,reject){
+    var key=getImgbbKey();
+    if(!key){ reject(new Error('no-key')); return; }
+    var reader=new FileReader();
+    reader.onload=function(){
+      var b64=String(reader.result||'').split(',')[1]||'';
+      var fd=new FormData(); fd.append('key',key); fd.append('image',b64); fd.append('name',file.name);
+      fetch('https://api.imgbb.com/1/upload',{method:'POST',body:fd}).then(function(res){ return res.json(); }).then(function(json){
+        if(json && json.success && json.data && json.data.url){ resolve({url:json.data.url, displayUrl:json.data.display_url||json.data.url}); }
+        else reject(new Error('upload-failed'));
+      }).catch(function(){ reject(new Error('upload-failed')); });
+    };
+    reader.onerror=function(){ reject(new Error('upload-failed')); };
+    reader.readAsDataURL(file);
+  });
+}
+function imgbbErrorMessage(err){ return (err && err.message==='no-key') ? 'প্রথমে ImgBB চাবিটি উপরে বসান' : 'ছবি আপলোড হয়নি, আবার চেষ্টা করুন'; }
 var photoFile=$('photoFile');
 var photoForm=$('adminPhotoForm');
 if(photoForm) photoForm.addEventListener('submit',function(ev){
@@ -1188,14 +1240,14 @@ if(photoForm) photoForm.addEventListener('submit',function(ev){
   if(!title || !f) return;
   if(!fbReady) return;
   if(f.size>5*1024*1024){ if(errEl){ errEl.textContent='❌ ছবি ৫ MB-এর বেশি হলে যোগ করা যাবে না — ছোট ছবি বেছে নিন।'; errEl.style.display='block'; } return; }
-  var path='gallery-photos/'+Date.now()+'-'+f.name.replace(/[^A-Za-z0-9._-]/g,'_');
-  fbStorage.ref(path).put(f).then(function(snap){ return snap.ref.getDownloadURL().then(function(url){ return {url:url, path:path}; }); }).then(function(r){
-    return fbDb.collection('gallery_photos').add({title:title, caption:desc, imageUrl:r.url, storagePath:r.path, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+  if(f.type && f.type.indexOf('image/')!==0){ if(errEl){ errEl.textContent='❌ শুধু ছবির ফাইল যোগ করা যাবে।'; errEl.style.display='block'; } return; }
+  uploadToImgbb(f).then(function(r){
+    return fbDb.collection('gallery_photos').add({title:title, caption:desc, imageUrl:r.url, displayUrl:r.displayUrl, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
   }).then(function(){
     photoForm.reset();
     var m=$('photoAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); }
     loadGalleryPhotos();
-  }).catch(function(){ if(errEl){ errEl.textContent='❌ ছবিটি যোগ হয়নি — আবার চেষ্টা করুন।'; errEl.style.display='block'; } });
+  }).catch(function(e){ if(errEl){ errEl.textContent='❌ '+imgbbErrorMessage(e); errEl.style.display='block'; } });
 });
 var tpForm=$('teacherPrivateForm');
 if(tpForm) tpForm.addEventListener('submit',function(ev){ ev.preventDefault(); if(!fbReady) return;
@@ -1210,13 +1262,13 @@ if(spForm) spForm.addEventListener('submit',function(ev){ ev.preventDefault(); i
   var slot=$('spSlot').value; var f=$('spFile').files[0]; if(!f) return;
   var errEl=$('spError'); if(errEl) errEl.style.display='none';
   if(f.size>5*1024*1024){ if(errEl){ errEl.textContent='❌ ছবি ৫ MB-এর বেশি হলে বদলানো যাবে না — ছোট ছবি বেছে নিন।'; errEl.style.display='block'; } return; }
-  var path='site-photos/'+slot+'-'+Date.now()+'-'+f.name.replace(/[^A-Za-z0-9._-]/g,'_');
-  fbStorage.ref(path).put(f).then(function(snap){ return snap.ref.getDownloadURL(); }).then(function(url){
-    return fbDb.collection('site_photo_settings').doc(slot).set({slot:slot, imageUrl:url, storagePath:path, title:$('spTitle').value.trim(), hidden:false, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+  if(f.type && f.type.indexOf('image/')!==0){ if(errEl){ errEl.textContent='❌ শুধু ছবির ফাইল বদলানো যাবে।'; errEl.style.display='block'; } return; }
+  uploadToImgbb(f).then(function(r){
+    return fbDb.collection('site_photo_settings').doc(slot).set({slot:slot, imageUrl:r.url, displayUrl:r.displayUrl, title:$('spTitle').value.trim(), hidden:false, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
   }).then(function(){
     spForm.reset(); var m=$('spAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); }
     loadSitePhotoSettings();
-  }).catch(function(){ if(errEl){ errEl.textContent='❌ ছবিটি বদলানো যায়নি — আবার চেষ্টা করুন।'; errEl.style.display='block'; } });
+  }).catch(function(e){ if(errEl){ errEl.textContent='❌ '+imgbbErrorMessage(e); errEl.style.display='block'; } });
 });
 
 /* ===== ব্যবহারকারীর ড্যাশবোর্ড — আমার আবেদনের অবস্থা ===== */
