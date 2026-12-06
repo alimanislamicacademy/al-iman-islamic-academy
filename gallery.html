@@ -47,30 +47,28 @@ p{margin:0}
 .brand img{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-line);background:#fff}
 .brand b{font-family:"Noto Serif Bengali",serif;font-size:18px;line-height:1.25;display:block}
 .brand small{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600}
-.nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center;flex:1;min-width:0}
-.nav-links a{text-decoration:none;color:var(--ink2);font-weight:600;font-size:14.5px;padding:8px 10px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .25s ease,color .25s ease}
-.nav-links a:hover{background:#064E3B;color:#fff}
-.nav-links a.active{background:#C49A35;color:#1e1800;box-shadow:0 4px 14px rgba(196,154,53,.32)}
-.nav-links a.login-btn{background:#064E3B;color:#fff;font-weight:700}
-.nav-links a.login-btn:hover{background:#0b6b50}
-.menu-btn{display:none;border:1px solid #064E3B;background:#064E3B;color:#fff;border-radius:10px;padding:10px 16px;font-family:inherit;font-weight:700;font-size:15px;min-height:44px;cursor:pointer;box-shadow:0 6px 16px rgba(6,78,59,.22)}
+.nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav-login{display:inline-flex;align-items:center;gap:7px;background:#C49A35;color:#1e1800;font-weight:700;font-size:15.5px;padding:11px 20px;border-radius:999px;min-height:48px;text-decoration:none;box-shadow:0 4px 14px rgba(196,154,53,.32);white-space:nowrap}
+.nav-login:hover{background:#d4ab45}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #064E3B;background:#064E3B;color:#fff;border-radius:10px;padding:11px 18px;font-family:inherit;font-weight:700;font-size:15.5px;min-height:48px;cursor:pointer;box-shadow:0 6px 16px rgba(6,78,59,.22)}
+.nav-overlay{position:fixed;inset:0;background:rgba(6,30,20,.55);z-index:65;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.nav-overlay.show{opacity:1;visibility:visible}
+.nav-links{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(380px,92vw);background:#064E3B;border-left:1px solid rgba(196,154,53,.45);box-shadow:-18px 0 40px rgba(6,51,36,.38);display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:14px 14px 20px;overflow-y:auto;overscroll-behavior:contain;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),visibility .35s}
+.nav-links.open{transform:translateX(0);visibility:visible}
+.nav-links.closing{transform:translateX(105%);visibility:visible}
+.nav-links a{text-decoration:none;color:#fff;font-weight:600;font-size:16px;padding:12px 14px;border-radius:12px;min-height:50px;display:flex;align-items:center;gap:10px;white-space:nowrap;transition:background .25s ease,color .25s ease}
+.nav-links a:hover{background:rgba(255,255,255,.13);color:#fff}
+.nav-links a.active{background:#C49A35;color:#1e1800}
+.nav-links a.login-btn{background:#C49A35;color:#1e1800;justify-content:center;margin-top:8px;border:1px solid #e9d48a}
+.nav-links a.login-btn:hover{background:#d4ab45;color:#1e1800}
+.nav-links.open a{animation:navLinkIn .3s ease both}
+.nav-links.open a:nth-child(2){animation-delay:.03s}.nav-links.open a:nth-child(3){animation-delay:.06s}.nav-links.open a:nth-child(4){animation-delay:.09s}.nav-links.open a:nth-child(5){animation-delay:.12s}.nav-links.open a:nth-child(6){animation-delay:.15s}.nav-links.open a:nth-child(7){animation-delay:.18s}.nav-links.open a:nth-child(8){animation-delay:.21s}.nav-links.open a:nth-child(9){animation-delay:.24s}.nav-links.open a:nth-child(10){animation-delay:.27s}.nav-links.open a:nth-child(11){animation-delay:.3s}
+.nav-panel-head{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 12px;border-bottom:1px solid rgba(233,212,138,.3);margin-bottom:10px}
+.nav-panel-head span{color:#fdf6d8;font-family:"Noto Serif Bengali",serif;font-weight:700;font-size:19px}
+.nav-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(233,212,138,.45);background:rgba(255,255,255,.1);color:#fff;font-size:17px;cursor:pointer;flex:0 0 40px}
 @keyframes navMenuIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes navMenuOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-8px) scale(.985)}}
 @keyframes navLinkIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:980px){
-  .menu-btn{display:inline-flex;align-items:center;gap:6px}
-  .nav-in{position:relative}
-  .nav-links{display:none;position:absolute;left:12px;right:12px;top:calc(100% + 10px);background:#064E3B;border:1px solid rgba(196,154,53,.45);border-radius:18px;padding:10px;box-shadow:0 18px 40px rgba(6,51,36,.38);flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:4px;z-index:60;max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
-  .nav-links.open{display:flex;animation:navMenuIn .34s cubic-bezier(.22,1,.36,1) both}
-  .nav-links.closing{display:flex;animation:navMenuOut .24s ease both}
-  .nav-links a{padding:12px 14px;font-size:16px;color:#fff;border-radius:12px;min-height:50px}
-  .nav-links.open a{animation:navLinkIn .3s ease both}
-  .nav-links.open a:nth-child(2){animation-delay:.03s}.nav-links.open a:nth-child(3){animation-delay:.06s}.nav-links.open a:nth-child(4){animation-delay:.09s}.nav-links.open a:nth-child(5){animation-delay:.12s}.nav-links.open a:nth-child(6){animation-delay:.15s}.nav-links.open a:nth-child(7){animation-delay:.18s}.nav-links.open a:nth-child(8){animation-delay:.21s}.nav-links.open a:nth-child(9){animation-delay:.24s}.nav-links.open a:nth-child(10){animation-delay:.27s}
-  .nav-links a:hover{background:rgba(255,255,255,.13);color:#fff}
-  .nav-links a.active{background:#C49A35;color:#1e1800}
-  .nav-links a.login-btn{background:#C49A35;color:#1e1800;justify-content:center;margin-top:8px;border:1px solid #e9d48a}
-  .nav-links a.login-btn:hover{background:#d4ab45;color:#1e1800}
-}
 @media (prefers-reduced-motion: reduce){.nav-links,.nav-links a,.menu-btn{transition:none!important;animation:none!important}}
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
 .hero-pattern{position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--gold) 22%, transparent) 1px, transparent 0);background-size:26px 26px;mask-image:linear-gradient(180deg,black,transparent 70%)}
@@ -314,6 +312,48 @@ footer ul a:hover{color:#fff}
 @media(prefers-color-scheme:dark){.page-head h1{color:#e9f2df}}
 .page-head p{color:var(--ink2);margin-top:8px;max-width:760px}
 .page-cards a.div-card{display:block;text-decoration:none}
+
+/* ===== ডেস্কটপ লেআউট ===== */
+@media(min-width:1000px){
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero-in{text-align:left;padding:56px 0 8px}
+  .hero-logo{margin:18px 0 0}
+  .hero .slogan{margin:18px 0 0}
+  .hero-cta{justify-content:flex-start}
+  .hero-meta{justify-content:flex-start}
+  .hero-img{margin:0;border-radius:20px;max-width:none;border:1px solid var(--line)}
+  .hero-img img{aspect-ratio:16/9}
+}
+@media(min-width:1200px){
+  .wrap{max-width:1320px}
+  .divider{max-width:1320px}
+  body{font-size:17.5px}
+  .brand b{font-size:20px}
+  .menu-btn{padding:12px 22px;font-size:16.5px;min-height:50px}
+  .nav-login{padding:12px 24px;font-size:16.5px;min-height:50px}
+  .nav-links a{font-size:17px}
+  .feature p,.div-card p,.div-card li,.goal p,.step p,.notice p{font-size:16.5px}
+  .topbar{font-size:15px}
+  .page-cards{grid-template-columns:repeat(4,1fr)}
+  .gallery{grid-template-columns:repeat(4,1fr)}
+  .sec-head{max-width:960px}
+  .prose{max-width:960px}
+  .footer-grid{grid-template-columns:1.6fr .75fr .95fr;gap:40px}
+  footer{margin-top:40px}
+}
+@media(min-width:1600px){
+  .wrap{max-width:1440px}
+  .divider{max-width:1440px}
+}
+@media(max-width:560px){
+  .brand b{font-size:15px}
+  .brand small{font-size:10px}
+  .brand img{width:42px;height:42px;flex-basis:42px}
+  .nav-login{padding:10px 14px;font-size:14.5px;min-height:44px}
+  .menu-btn{padding:10px 13px;font-size:14px;min-height:44px}
+  .nav-actions{gap:8px}
+}
+.g-item.g-wide img{object-fit:contain;background:#0b4f3a}
 </style>
 </head>
 <body>
@@ -322,21 +362,26 @@ footer ul a:hover{color:#fff}
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="আল-ঈমান ইসলামিক একাডেমির লোগো"><span><b>আল-ঈমান ইসলামিক একাডেমি</b><small>AL-IMAN ISLAMIC ACADEMY</small></span></a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ মেনু</button>
+    <div class="nav-actions">
+      <a href="#" class="nav-login" id="loginNavBtn">🔓 লগইন</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ মেনু</button>
+    </div>
     <nav class="nav-links" id="navLinks" aria-label="প্রধান মেনু">
-      <a href="index.html" data-nav="home">হোম</a>
-      <a href="porichiti.html" data-nav="porichiti">পরিচিতি</a>
-      <a href="bibhag.html" data-nav="bibhag">বিভাগ</a>
-      <a href="shikkha.html" data-nav="shikkha">শিক্ষা</a>
-      <a href="shikkhok.html" data-nav="shikkhok">শিক্ষক</a>
-      <a href="gallery.html" data-nav="gallery" class="active" aria-current="page">গ্যালারি</a>
-      <a href="notice.html" data-nav="notice">নোটিশ</a>
-      <a href="vorti.html" data-nav="vorti">ভর্তি</a>
-      <a href="jogajog.html" data-nav="jogajog">যোগাযোগ</a>
-      <a href="#" class="login-btn" id="loginNavBtn">লগইন</a>
+      <div class="nav-panel-head"><span>☰ মেনু</span><button class="nav-close" id="navClose" aria-label="মেনু বন্ধ করুন">✕</button></div>
+      <a href="index.html" data-nav="home">🏠 হোম</a>
+      <a href="porichiti.html" data-nav="porichiti">🏫 পরিচিতি</a>
+      <a href="bibhag.html" data-nav="bibhag">🌱 বিভাগ</a>
+      <a href="shikkha.html" data-nav="shikkha">📖 শিক্ষা</a>
+      <a href="shikkhok.html" data-nav="shikkhok">👨‍🏫 শিক্ষক</a>
+      <a href="gallery.html" data-nav="gallery" class="active" aria-current="page">🖼️ গ্যালারি</a>
+      <a href="notice.html" data-nav="notice">📢 নোটিশ</a>
+      <a href="vorti.html" data-nav="vorti">🎓 ভর্তি</a>
+      <a href="jogajog.html" data-nav="jogajog">📞 যোগাযোগ</a>
+      <a href="#" class="login-btn" id="loginPanelBtn">🔓 লগইন</a>
     </nav>
   </div>
 </header>
+<div class="nav-overlay" id="navOverlay"></div>
 <main>
   <div class="page-head">
     <div class="wrap">
@@ -348,10 +393,9 @@ footer ul a:hover{color:#fff}
 
 <section id="gallery">
     <div class="wrap">
-      <div class="sec-head"><span class="no">গ্যালারি</span><h2>মাদ্রাসা গ্যালারি</h2><p class="lead">প্রতিষ্ঠানের ভবন, শ্রেণিকক্ষ এবং আমাদের শিক্ষার্থীদের পড়াশোনার মুহূর্ত। যেকোনো ছবিতে ক্লিক করলে বড় করে দেখা যাবে।</p></div>
       <div class="gallery" id="galleryGrid">
         <figure class="g-item" data-cap="মাদ্রাসা ভবন — প্রতিষ্ঠানের প্রধান ভবন ও প্রাঙ্গণ"><img src="assets/building.jpg" alt="আল-ঈমান ইসলামিক একাডেমির মাদ্রাসা ভবন"><figcaption>মাদ্রাসা ভবন<span>প্রতিষ্ঠানের প্রধান ভবন ও প্রাঙ্গণ</span></figcaption></figure>
-        <figure class="g-item" data-cap="অফিসিয়াল ব্যানার — বিভাগ: প্লে-নার্সারি, প্রথম, ২য় ও ৩য় শ্রেণি"><img src="assets/banner.jpg" alt="আল-ঈমান ইসলামিক একাডেমির অফিসিয়াল ব্যানার"><figcaption>অফিসিয়াল ব্যানার<span>বিভাগ: প্লে-নার্সারি, প্রথম, ২য় ও ৩য় শ্রেণি</span></figcaption></figure>
+        <figure class="g-item g-wide" data-cap="অফিসিয়াল ব্যানার — বিভাগ: প্লে-নার্সারি, প্রথম, ২য় ও ৩য় শ্রেণি"><img src="assets/banner.jpg" alt="আল-ঈমান ইসলামিক একাডেমির অফিসিয়াল ব্যানার"><figcaption>অফিসিয়াল ব্যানার<span>বিভাগ: প্লে-নার্সারি, প্রথম, ২য় ও ৩য় শ্রেণি</span></figcaption></figure>
         <figure class="g-item" data-cap="শ্রেণিকক্ষে পাঠদান — শিক্ষার্থীরা নিজ নিজ টেবিলে বই নিয়ে ক্লাসে বসে আছে"><img src="assets/class-1.jpg" alt="শ্রেণিকক্ষে পাঠদান"><figcaption>শ্রেণিকক্ষে পাঠদান<span>শিক্ষার্থীরা নিজ নিজ টেবিলে বই নিয়ে ক্লাসে বসে আছে</span></figcaption></figure>
         <figure class="g-item" data-cap="ক্লাসের মুহূর্ত — মনোযোগী শিক্ষার্থীদের আরেকটি দৃশ্য"><img src="assets/class-2.jpg" alt="ক্লাসের মুহূর্ত"><figcaption>ক্লাসের মুহূর্ত<span>মনোযোগী শিক্ষার্থীদের আরেকটি দৃশ্য</span></figcaption></figure>
         <figure class="g-item" data-cap="স্লেটে হরফ শেখা — নিজের লেখা স্লেট দেখাচ্ছে আমাদের শিক্ষার্থীরা"><img src="assets/slate-1.jpg" alt="স্লেটে হরফ শেখা"><figcaption>স্লেটে হরফ শেখা<span>নিজের লেখা স্লেট দেখাচ্ছে আমাদের শিক্ষার্থীরা</span></figcaption></figure>
@@ -543,11 +587,13 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function bnNum(n){ return String(n).replace(/[0-9]/g,function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }); }
 
-/* ===== মোবাইল মেনু ===== */
-var menuBtn=$('menuBtn'), navLinks=$('navLinks'), closeTimer=null;
-function closeMenu(){ if(!navLinks.classList.contains('open')){ navLinks.classList.remove('closing'); return; } if(navLinks.classList.contains('closing')) return; navLinks.classList.add('closing'); menuBtn.setAttribute('aria-expanded','false'); clearTimeout(closeTimer); closeTimer=setTimeout(function(){ navLinks.classList.remove('open'); navLinks.classList.remove('closing'); },230); }
-function openMenu(){ clearTimeout(closeTimer); navLinks.classList.remove('closing'); navLinks.classList.add('open'); menuBtn.setAttribute('aria-expanded','true'); }
+/* ===== মেনু — ডেস্কটপ ও মোবাইল, ডান দিক থেকে স্লাইড-ইন প্যানেল ===== */
+var menuBtn=$('menuBtn'), navLinks=$('navLinks'), navOverlay=$('navOverlay'), navClose=$('navClose'), closeTimer=null;
+function closeMenu(){ if(!navLinks.classList.contains('open')){ navLinks.classList.remove('closing'); return; } if(navLinks.classList.contains('closing')) return; navLinks.classList.add('closing'); menuBtn.setAttribute('aria-expanded','false'); if(navOverlay) navOverlay.classList.remove('show'); clearTimeout(closeTimer); closeTimer=setTimeout(function(){ navLinks.classList.remove('open'); navLinks.classList.remove('closing'); var lm=$('loginModal'); if(!lm || !lm.classList.contains('open')) document.body.style.overflow=''; },330); }
+function openMenu(){ clearTimeout(closeTimer); navLinks.classList.remove('closing'); navLinks.classList.add('open'); menuBtn.setAttribute('aria-expanded','true'); if(navOverlay) navOverlay.classList.add('show'); document.body.style.overflow='hidden'; }
 if(menuBtn) menuBtn.addEventListener('click',function(){ if(navLinks.classList.contains('open')) closeMenu(); else openMenu(); });
+if(navClose) navClose.addEventListener('click',closeMenu);
+if(navOverlay) navOverlay.addEventListener('click',closeMenu);
 var navAnchors=Array.prototype.slice.call(document.querySelectorAll('#navLinks a[data-nav]'));
 navAnchors.forEach(function(a){ a.addEventListener('click',function(){ closeMenu(); }); });
 function setActiveNav(a){ navAnchors.forEach(function(x){ x.classList.remove('active'); x.removeAttribute('aria-current'); }); if(a){ a.classList.add('active'); a.setAttribute('aria-current','page'); } }
@@ -575,17 +621,19 @@ document.addEventListener('click',function(ev){
 });
 var lbClose=$('lbClose'); if(lbClose) lbClose.addEventListener('click',closeLb);
 if(lb) lb.addEventListener('click',function(ev){ if(ev.target===lb) closeLb(); });
-document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'){ closeLb(); closeLoginModal(); } });
+document.addEventListener('keydown',function(ev){ if(ev.key==='Escape'){ closeLb(); closeLoginModal(); closeMenu(); } });
 
 /* ===== লগইন মডাল ===== */
 var loginModal=$('loginModal');
 function openLoginModal(){ if(loginModal){ loginModal.classList.add('open'); document.body.style.overflow='hidden'; var em=$('loginEmail'); if(em) em.focus(); } }
 function closeLoginModal(){ if(loginModal){ loginModal.classList.remove('open'); document.body.style.overflow=''; } }
-var loginNavBtn=$('loginNavBtn');
-if(loginNavBtn) loginNavBtn.addEventListener('click',function(ev){
+var loginNavBtn=$('loginNavBtn'), loginPanelBtn=$('loginPanelBtn');
+function onLoginClick(ev){
   ev.preventDefault(); closeMenu();
   if(currentUser){ showDashboardView(); } else { openLoginModal(); }
-});
+}
+if(loginNavBtn) loginNavBtn.addEventListener('click',onLoginClick);
+if(loginPanelBtn) loginPanelBtn.addEventListener('click',onLoginClick);
 var loginClose=$('loginClose'); if(loginClose) loginClose.addEventListener('click',closeLoginModal);
 if(loginModal) loginModal.addEventListener('click',function(ev){ if(ev.target===loginModal) closeLoginModal(); });
 
@@ -660,7 +708,8 @@ function showUserDashboard(){
 function doLogout(){
   if(fbReady && fbAuth) fbAuth.signOut();
   currentUser=null;
-  if(loginNavBtn) loginNavBtn.textContent='লগইন';
+  if(loginNavBtn) loginNavBtn.textContent='🔓 লগইন';
+  if(loginPanelBtn) loginPanelBtn.textContent='🔓 লগইন';
   showPublicView();
 }
 var alb=$('adminLogoutBtn'); if(alb) alb.addEventListener('click',doLogout);
@@ -732,7 +781,8 @@ if(forgotBtn) forgotBtn.addEventListener('click',function(){
 });
 if(fbReady) fbAuth.onAuthStateChanged(function(user){
   currentUser=user;
-  if(loginNavBtn) loginNavBtn.textContent=user?'ড্যাশবোর্ড':'লগইন';
+  if(loginNavBtn) loginNavBtn.textContent=user?'🔓 ড্যাশবোর্ড':'🔓 লগইন';
+  if(loginPanelBtn) loginPanelBtn.textContent=user?'🔓 ড্যাশবোর্ড':'🔓 লগইন';
 });
 
 /* ===== নোটিশ ও গ্যালারি পড়া ===== */
