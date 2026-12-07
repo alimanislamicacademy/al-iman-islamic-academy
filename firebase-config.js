@@ -7,7 +7,7 @@
 // ============================================================
 
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyC9gk9vi7Vhn66ozYjBtrceitwPovw9iL0",
+  apiKey: "AIzaSyBIt2OA_z1yjv9JPbNEkevj3IWhXXrSuz4",
   authDomain: "al-iman-islamic-academy.firebaseapp.com",
   projectId: "al-iman-islamic-academy",
   storageBucket: "al-iman-islamic-academy.firebasestorage.app",
