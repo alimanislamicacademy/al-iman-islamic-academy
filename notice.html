@@ -237,6 +237,16 @@ legend{font-family:"Noto Serif Bengali",serif;font-weight:700;color:var(--emeral
 .notice h3{font-size:19px}
 .notice p{color:var(--ink2);font-size:15.5px;margin-top:6px;line-height:1.7}
 .notice a{font-weight:700}
+.notice .notice-text{flex:1;min-width:0}
+.notice-photo{margin:12px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+.notice-photo img{width:100%;max-height:320px;object-fit:cover}
+.admin-notice-row{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.admin-notice-info{display:grid;gap:2px;min-width:0}
+.admin-notice-info b{font-size:15.5px}
+.admin-notice-info span{color:var(--muted);font-size:13.5px;font-weight:600}
+.admin-notice-info .admin-notice-tag{color:var(--emerald)}
+.admin-notice-del{flex:0 0 auto}
+@media(max-width:560px){.admin-notice-row{flex-direction:column;align-items:stretch}.admin-notice-del{align-self:flex-end}}
 details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
 details summary{cursor:pointer;font-weight:700;font-size:16.5px;color:var(--ink);list-style-position:inside}
 details p{color:var(--ink2);margin-top:10px;font-size:15.5px;line-height:1.7}
@@ -501,8 +511,15 @@ main section:nth-of-type(5){animation-delay:.24s}
         <form id="adminNoticeForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
           <div class="field"><label for="noticeTitle">নোটিশের শিরোনাম</label><input id="noticeTitle" required placeholder="যেমন: অভিভাবক সভা আগামী শুক্রবার"></div>
           <div class="field"><label for="noticeBody">বিস্তারিত</label><textarea id="noticeBody" required placeholder="নোটিশের বিস্তারিত লিখুন"></textarea></div>
+          <div class="field"><label for="noticePhoto">নোটিশের ছবি (ঐচ্ছিক)</label><input id="noticePhoto" type="file" accept="image/*"><img id="noticePhotoPreview" style="display:none;max-width:220px;border-radius:12px;margin-top:8px" alt=""></div>
+          <p id="noticeError" style="display:none;color:#b91c1c;font-weight:700"></p>
           <div><button type="submit" class="btn btn-primary">➕ নোটিশ প্রকাশ করুন</button> <span id="noticeAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ নোটিশ প্রকাশ হয়েছে!</span></div>
         </form>
+        <div style="margin-top:20px">
+          <h3 style="font-size:18px">প্রকাশিত নোটিশসমূহ</h3>
+          <p id="adminNoticeEmpty" style="color:var(--ink2)">এখনো কোনো নোটিশ প্রকাশ হয়নি।</p>
+          <div id="adminNoticeList" style="display:grid;gap:10px;margin-top:10px"></div>
+        </div>
       </div>
       <div class="dash-card">
         <h3>🖼️ গ্যালারিতে নতুন ছবি যোগ করুন</h3>
@@ -627,7 +644,7 @@ var toTop=$('toTop'); if(toTop) toTop.addEventListener('click',function(){ windo
 var lb=$('lightbox'), lbImg=$('lbImg'), lbCap=$('lbCap');
 function closeLb(){ if(lb) lb.classList.remove('open'); document.body.style.overflow=''; }
 document.addEventListener('click',function(ev){
-  var fig=ev.target.closest ? ev.target.closest('.g-item') : null;
+  var fig=ev.target.closest ? ev.target.closest('.g-item, .notice-photo') : null;
   if(fig){ var im=fig.querySelector('img'); if(im && lbImg){ lbImg.src=im.src; lbImg.alt=im.alt||''; if(lbCap) lbCap.textContent=fig.getAttribute('data-cap')||''; lb.classList.add('open'); document.body.style.overflow='hidden'; } }
 });
 var lbClose=$('lbClose'); if(lbClose) lbClose.addEventListener('click',closeLb);
@@ -797,7 +814,10 @@ function renderNoticeDoc(doc){
   var d=doc.data()||{};
   var art=document.createElement('article'); art.className='notice';
   var badge=(d.category||'নোটিশ'); var sub=d.badge||'';
-  art.innerHTML='<div class="date"><b>'+esc(badge)+'</b><span>'+esc(sub||'নতুন')+'</span></div><div><h3>'+esc(d.title||'')+'</h3><p>'+esc(d.body||'')+'</p></div>';
+  var html='<div class="date"><b>'+esc(badge)+'</b><span>'+esc(sub||'নতুন')+'</span></div><div class="notice-text"><h3>'+esc(d.title||'')+'</h3><p>'+esc(d.body||'')+'</p>';
+  if(d.imageUrl){ html+='<figure class="notice-photo" data-cap="'+esc(d.title||'')+'"><img src="'+esc(d.imageUrl)+'" alt="'+esc(d.title||'নোটিশের ছবি')+'"></figure>'; }
+  html+='</div>';
+  art.innerHTML=html;
   return art;
 }
 function loadNotices(){
@@ -807,6 +827,32 @@ function loadNotices(){
     var list=$('noticeList'); if(!list) return;
     list.innerHTML=''; snap.forEach(function(doc){ list.appendChild(renderNoticeDoc(doc)); });
     noticeCount=snap.size; var sn=$('statNotices'); if(sn) sn.textContent=bnNum(noticeCount);
+  }).catch(function(){});
+}
+/* ===== এডমিন — প্রকাশিত নোটিশ পরিচালনা ===== */
+function loadAdminNotices(){
+  var list=$('adminNoticeList'); if(!list) return;
+  if(!fbReady) return;
+  fbDb.collection('notices').orderBy('createdAt','desc').limit(50).get().then(function(snap){
+    var empty=$('adminNoticeEmpty');
+    if(snap.empty){ if(empty) empty.style.display='block'; list.innerHTML=''; return; }
+    if(empty) empty.style.display='none';
+    list.innerHTML='';
+    snap.forEach(function(doc){
+      var d=doc.data()||{};
+      var row=document.createElement('div'); row.className='admin-notice-row';
+      var dateStr='';
+      if(d.createdAt && d.createdAt.toDate){ try{ dateStr=d.createdAt.toDate().toLocaleDateString('bn-BD'); }catch(e){} }
+      row.innerHTML='<div class="admin-notice-info"><b>'+esc(d.title||'')+'</b>'+(dateStr?'<span>'+esc(dateStr)+'</span>':'')+(d.imageUrl?'<span class="admin-notice-tag">🖼️ ছবি আছে</span>':'')+'</div><button type="button" class="btn btn-ghost btn-sm admin-notice-del" data-id="'+esc(doc.id)+'">🗑️ মুছুন</button>';
+      list.appendChild(row);
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('.admin-notice-del'),function(btn){
+      btn.addEventListener('click',function(){
+        if(!confirm('এই নোটিশটি মুছে ফেলতে চান?')) return;
+        if(!fbReady) return;
+        fbDb.collection('notices').doc(btn.getAttribute('data-id')).delete().then(function(){ loadNotices(); loadAdminNotices(); }).catch(function(){});
+      });
+    });
   }).catch(function(){});
 }
 function loadGalleryPhotos(){
@@ -883,19 +929,47 @@ function loadAdminData(){
     if(snap.empty){ body.innerHTML='<tr><td colspan="5">এখনো কোনো হাজিরা নেই।</td></tr>'; return; }
     body.innerHTML=''; snap.forEach(function(doc){ var d=doc.data()||{}; var tr=document.createElement('tr'); tr.innerHTML='<td>'+esc(d.personName||'')+'</td><td>'+esc(d.personType||'')+'</td><td>'+esc(d.date||'')+'</td><td>'+esc(d.status||'')+'</td><td>'+esc(d.note||'')+'</td>'; body.appendChild(tr); });
   }).catch(function(){});
-  loadNotices(); loadGalleryPhotos();
+  loadNotices(); loadGalleryPhotos(); loadAdminNotices();
 }
 var noticeForm=$('adminNoticeForm');
 if(noticeForm) noticeForm.addEventListener('submit',function(ev){
   ev.preventDefault();
   var title=($('noticeTitle').value||'').trim();
   var bodyTxt=($('noticeBody').value||'').trim();
+  var errEl=$('noticeError'); if(errEl) errEl.style.display='none';
   if(!title||!bodyTxt) return;
   if(!fbReady) return;
-  fbDb.collection('notices').add({category:'নোটিশ', badge:'নতুন', title:title, body:bodyTxt, createdAt: firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
-    noticeForm.reset(); var m=$('noticeAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); }
-    loadNotices();
-  }).catch(function(){});
+  var f=$('noticePhoto') && $('noticePhoto').files && $('noticePhoto').files[0];
+  var btn=noticeForm.querySelector('button[type="submit"]');
+  function saveNotice(img){
+    var data={category:'নোটিশ', badge:'নতুন', title:title, body:bodyTxt, createdAt: firebase.firestore.FieldValue.serverTimestamp()};
+    if(img){ data.imageUrl=img.url; data.displayUrl=img.displayUrl; }
+    fbDb.collection('notices').add(data).then(function(){
+      noticeForm.reset();
+      var pv=$('noticePhotoPreview'); if(pv){ pv.style.display='none'; pv.removeAttribute('src'); }
+      var m=$('noticeAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); }
+      if(btn){ btn.disabled=false; btn.textContent='➕ নোটিশ প্রকাশ করুন'; }
+      loadNotices(); loadAdminNotices();
+    }).catch(function(){ if(btn){ btn.disabled=false; btn.textContent='➕ নোটিশ প্রকাশ করুন'; } });
+  }
+  if(!f){ saveNotice(null); return; }
+  if(f.size>5*1024*1024){ if(errEl){ errEl.textContent='❌ ছবি ৫ MB-এর বেশি হলে যোগ করা যাবে না — ছোট ছবি বেছে নিন।'; errEl.style.display='block'; } return; }
+  if(f.type && f.type.indexOf('image/')!==0){ if(errEl){ errEl.textContent='❌ শুধু ছবির ফাইল যোগ করা যাবে।'; errEl.style.display='block'; } return; }
+  if(btn){ btn.disabled=true; btn.textContent='আপলোড হচ্ছে…'; }
+  uploadToImgbb(f).then(function(r){ saveNotice(r); }).catch(function(e){
+    if(btn){ btn.disabled=false; btn.textContent='➕ নোটিশ প্রকাশ করুন'; }
+    if(errEl){ errEl.textContent='❌ '+imgbbErrorMessage(e); errEl.style.display='block'; }
+  });
+});
+/* নোটিশের ছবির ছোট প্রিভিউ */
+var noticePhotoInput=$('noticePhoto');
+if(noticePhotoInput) noticePhotoInput.addEventListener('change',function(){
+  var pv=$('noticePhotoPreview'); if(!pv) return;
+  var f=noticePhotoInput.files && noticePhotoInput.files[0];
+  if(!f || !f.type || f.type.indexOf('image/')!==0){ pv.style.display='none'; pv.removeAttribute('src'); return; }
+  var reader=new FileReader();
+  reader.onload=function(){ pv.src=reader.result; pv.style.display='block'; };
+  reader.readAsDataURL(f);
 });
 /* ===== ImgBB-তে ছবি আপলোড ===== */
 function getImgbbKey(){
