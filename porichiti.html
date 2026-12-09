@@ -38,6 +38,7 @@ p{margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .arabic{font-family:"Amiri",serif;direction:rtl}
 .hidden{display:none!important}
+.msg-disabled{opacity:.55;pointer-events:none}
 .topbar{background:var(--emerald-deep);color:#f5edd2;text-align:center;padding:9px 16px;font-size:14px;line-height:1.6}
 .topbar a{color:#e9d48a;font-weight:700;text-decoration:none}
 .topbar .sep{opacity:.5;margin:0 8px}
@@ -596,6 +597,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div class="field"><label for="tpName">শিক্ষকের নাম</label><input id="tpName" required placeholder="যেমন: হাফেজ মোহাম্মদ আবদুল্লাহ"></div>
           <div class="field"><label for="tpRole">পদবি</label><input id="tpRole" placeholder="যেমন: নূরানী শিক্ষক"></div>
           <div class="field"><label for="tpSalary">মাসিক বেতন (টাকা)</label><input id="tpSalary" placeholder="যেমন: ১২০০০"></div>
+          <div class="field"><label for="tpMobile">মোবাইল নম্বর (ঐচ্ছিক)</label><input id="tpMobile" type="tel" placeholder="যেমন: 01540653206"></div>
           <div class="field"><label for="tpNote">মন্তব্য</label><input id="tpNote" placeholder="ঐচ্ছিক"></div>
           <div><button type="submit" class="btn btn-primary">➕ বেতনের তথ্য যোগ করুন</button> <span id="tpAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ যোগ হয়েছে!</span></div>
         </form>
@@ -613,6 +615,25 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div><button type="submit" class="btn btn-primary">➕ হাজিরা যোগ করুন</button> <span id="attAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ যোগ হয়েছে!</span></div>
         </form>
         <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>নাম</th><th>ধরন</th><th>তারিখ</th><th>অবস্থা</th><th>মন্তব্য</th></tr></thead><tbody id="attendanceBody"><tr><td colspan="5">এখনো কোনো হাজিরা নেই।</td></tr></tbody></table></div>
+      </div>
+      <div class="dash-card">
+        <h3>💬 অভিভাবক / শিক্ষককে মেসেজ পাঠান</h3>
+        <p>ছাত্র উপস্থিত হলে, বেতন/ফি জমা হলে বা শিক্ষকের বেতন দিলে হোয়াটসঅ্যাপে সুন্দর মেসেজ পাঠান — সম্পূর্ণ ফ্রি।</p>
+        <form id="guardianMsgForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="msgRecipient">কাকে পাঠাবেন</label><select id="msgRecipient"><option value="guardian">অভিভাবক (ছাত্র/ছাত্রী)</option><option value="teacher">শিক্ষক/শিক্ষিকা</option></select></div>
+          <div class="field"><label for="msgStudentPick">তালিকা থেকে বাছুন (ঐচ্ছিক)</label><select id="msgStudentPick"><option value="">— ভর্তি তালিকা থেকে বাছুন (ঐচ্ছিক) —</option></select></div>
+          <div class="field"><label for="msgStudentName" id="msgStudentNameLabel">ছাত্র/ছাত্রীর নাম</label><input id="msgStudentName" required placeholder="ছাত্র/ছাত্রীর নাম"></div>
+          <div class="field"><label for="msgGuardianMobile" id="msgGuardianMobileLabel">অভিভাবকের মোবাইল নম্বর</label><input id="msgGuardianMobile" type="tel" required placeholder="যেমন: 01540653206"></div>
+          <div class="field"><label for="msgType">মেসেজের ধরন</label><select id="msgType"><option value="attendance">হাজিরা — আজ উপস্থিত হয়েছে</option><option value="fee-monthly">মাসিক বেতন</option><option value="fee-exam">পরীক্ষার ফি</option><option value="fee-other">অন্যান্য ফি</option></select></div>
+          <div id="msgFeeFields" class="hidden" style="display:grid;gap:12px">
+            <div class="field"><label for="msgMonth" id="msgMonthLabel">কোন মাসের বেতন</label><input id="msgMonth" placeholder="যেমন: ডিসেম্বর"></div>
+            <div class="field"><label for="msgAmount">বেতনের পরিমাণ (টাকা)</label><input id="msgAmount" inputmode="numeric" placeholder="যেমন: ৫০০"></div>
+          </div>
+          <div class="field"><label for="msgText">মেসেজ (চাইলে বদলে নিতে পারেন)</label><textarea id="msgText" rows="5">নাম লিখলে এখানে মেসেজ তৈরি হবে।</textarea></div>
+          <p id="msgError" style="display:none;color:#b91c1c;font-weight:700"></p>
+          <div><a id="msgSendBtn" class="btn btn-primary msg-disabled" target="_blank" rel="noopener">📩 হোয়াটসঅ্যাপে পাঠান</a></div>
+          <p style="color:var(--ink2);font-size:13.5px;margin:0">বাটন চাপলে হোয়াটসঅ্যাপ খুলবে — মেসেজটি তৈরি থাকবে, শুধু পাঠাতে হবে।</p>
+        </form>
       </div>
       <div class="dash-card">
         <h3>🖼️ সাইটের ছবি বদলান</h3>
@@ -749,7 +770,7 @@ if(copyBtn) copyBtn.addEventListener('click',function(){
 var DESIGNATED_ADMIN_NAME='হাফেজ মাওলানা মোহাম্মদ ইসমাইল হোসেন';
 var DESIGNATED_ADMIN_EMAIL='alimanislamicacademy26@gmail.com';
 var fbApp=null, fbAuth=null, fbDb=null, fbReady=false;
-var currentUser=null, adminApps=[], noticeCount=4;
+var currentUser=null, adminApps=[], adminTeachers=[], noticeCount=4;
 var publicSite=$('publicSite'), dashboardView=$('dashboardView'), adminDashboard=$('adminDashboard'), userDashboard=$('userDashboard');
 function showPublicView(){
   if(dashboardView) dashboardView.classList.add('hidden');
@@ -950,6 +971,7 @@ function submitAdmissionToDb(){
 
 /* ===== এডমিন ড্যাশবোর্ড ===== */
 function renderAdminApps(){
+  fillMsgStudentPick();
   var stat=$('statApps'); if(stat) stat.textContent=bnNum(adminApps.length);
   var empty=$('adminAppsEmpty'), table=$('adminAppsTable'), body=$('adminAppsBody');
   if(!table||!body) return;
@@ -969,10 +991,13 @@ function loadAdminData(){
     renderAdminApps();
   }).catch(function(){ renderAdminApps(); });
   fbDb.collection('teachers_private').orderBy('createdAt','desc').limit(100).get().then(function(snap){
+    adminTeachers=[];
+    snap.forEach(function(doc){ var d=doc.data()||{}; adminTeachers.push({name:d.name||'', role:d.role||'—', mobile:d.mobile||''}); });
+    fillMsgStudentPick();
     var body=$('teachersPrivateBody'); if(!body) return;
     if(snap.empty){ body.innerHTML='<tr><td colspan="4">এখনো কোনো তথ্য নেই।</td></tr>'; return; }
     body.innerHTML=''; snap.forEach(function(doc){ var d=doc.data()||{}; var tr=document.createElement('tr'); tr.innerHTML='<td>'+esc(d.name||'')+'</td><td>'+esc(d.role||'')+'</td><td>'+esc(d.monthlySalary||'')+'</td><td>'+esc(d.note||'')+'</td>'; body.appendChild(tr); });
-  }).catch(function(){});
+  }).catch(function(){ fillMsgStudentPick(); });
   fbDb.collection('attendance_records').orderBy('date','desc').limit(200).get().then(function(snap){
     var body=$('attendanceBody'); if(!body) return;
     if(snap.empty){ body.innerHTML='<tr><td colspan="5">এখনো কোনো হাজিরা নেই।</td></tr>'; return; }
@@ -1086,12 +1111,169 @@ if(photoForm) photoForm.addEventListener('submit',function(ev){
 });
 var tpForm=$('teacherPrivateForm');
 if(tpForm) tpForm.addEventListener('submit',function(ev){ ev.preventDefault(); if(!fbReady) return;
-  fbDb.collection('teachers_private').add({name:$('tpName').value.trim(), role:$('tpRole').value.trim(), monthlySalary:$('tpSalary').value.trim(), note:$('tpNote').value.trim(), createdAt: firebase.firestore.FieldValue.serverTimestamp()}).then(function(){ tpForm.reset(); var m=$('tpAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); } loadAdminData(); });
+  fbDb.collection('teachers_private').add({name:$('tpName').value.trim(), role:$('tpRole').value.trim(), monthlySalary:$('tpSalary').value.trim(), mobile:($('tpMobile')?$('tpMobile').value.trim():''), note:$('tpNote').value.trim(), createdAt: firebase.firestore.FieldValue.serverTimestamp()}).then(function(){ tpForm.reset(); var m=$('tpAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); } loadAdminData(); });
 });
 var attForm=$('attendanceForm');
 if(attForm) attForm.addEventListener('submit',function(ev){ ev.preventDefault(); if(!fbReady) return;
   fbDb.collection('attendance_records').add({personName:$('attName').value.trim(), personType:$('attType').value, date:$('attDate').value, status:$('attStatus').value, note:$('attNote').value.trim(), createdAt: firebase.firestore.FieldValue.serverTimestamp()}).then(function(){ attForm.reset(); var m=$('attAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },3000); } loadAdminData(); });
 });
+
+/* ===== অভিভাবক / শিক্ষককে হোয়াটসঅ্যাপ মেসেজ ===== */
+var MSG_TYPES_GUARDIAN=[
+  {v:'attendance',t:'হাজিরা — আজ উপস্থিত হয়েছে'},
+  {v:'fee-monthly',t:'মাসিক বেতন'},
+  {v:'fee-exam',t:'পরীক্ষার ফি'},
+  {v:'fee-other',t:'অন্যান্য ফি'}
+];
+var lastMsgRec=null;
+function msgTodayBn(){ try{ return new Date().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } }
+function normaliseBdMobile(raw){
+  var d=String(raw||'').replace(/\D/g,'');
+  if(d.length===13 && d.indexOf('880')===0) return d;
+  if(d.length===11 && d.charAt(0)==='0') return '880'+d.slice(1);
+  return '';
+}
+function buildGuardianMsg(){
+  var name=($('msgStudentName')?$('msgStudentName').value:'').trim();
+  if(!name) return '';
+  var rec=$('msgRecipient')?$('msgRecipient').value:'guardian';
+  var type=$('msgType')?$('msgType').value:'attendance';
+  var detail=($('msgMonth')?$('msgMonth').value:'').trim();
+  var amt=($('msgAmount')?$('msgAmount').value:'').trim();
+  var amtPart=amt?(' '+amt+' টাকা'):'';
+  if(rec==='teacher'){
+    var mon=detail||'এই';
+    return 'আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ। আল-ঈমান ইসলামিক একাডেমি থেকে জানানো যাচ্ছে, আপনার '+mon+' মাসের বেতন'+amtPart+' প্রদান করা হয়েছে, আলহামদুলিল্লাহ। জাযাকাল্লাহু খাইরান। — আল-ঈমান ইসলামিক একাডেমি, মাটিরাঙ্গা';
+  }
+  if(type==='fee-monthly'){
+    var m=detail||'এই';
+    return 'আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ। আল-ঈমান ইসলামিক একাডেমি থেকে জানানো যাচ্ছে, আপনার সন্তান '+name+'-এর '+m+' মাসের বেতন'+amtPart+' জমা হয়েছে, আলহামদুলিল্লাহ। জাযাকাল্লাহু খাইরান। — আল-ঈমান ইসলামিক একাডেমি, মাটিরাঙ্গা';
+  }
+  if(type==='fee-exam'){
+    var ex=detail||'এই';
+    return 'আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ। আল-ঈমান ইসলামিক একাডেমি থেকে জানানো যাচ্ছে, আপনার সন্তান '+name+'-এর '+ex+' পরীক্ষার ফি'+amtPart+' জমা হয়েছে, আলহামদুলিল্লাহ। জাযাকাল্লাহু খাইরান। — আল-ঈমান ইসলামিক একাডেমি, মাটিরাঙ্গা';
+  }
+  if(type==='fee-other'){
+    var pur=detail||'অন্যান্য';
+    return 'আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ। আল-ঈমান ইসলামিক একাডেমি থেকে জানানো যাচ্ছে, আপনার সন্তান '+name+'-এর '+pur+' বাবদ'+amtPart+' জমা হয়েছে, আলহামদুলিল্লাহ। জাযাকাল্লাহু খাইরান। — আল-ঈমান ইসলামিক একাডেমি, মাটিরাঙ্গা';
+  }
+  return 'আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ। আল-ঈমান ইসলামিক একাডেমি থেকে জানানো যাচ্ছে, আপনার সন্তান '+name+' আজ '+msgTodayBn()+' মাদ্রাসায় উপস্থিত হয়েছে, আলহামদুলিল্লাহ। দোয়া করবেন। — আল-ঈমান ইসলামিক একাডেমি, মাটিরাঙ্গা';
+}
+function setMsgTypeOptions(opts){
+  var sel=$('msgType'); if(!sel) return;
+  var cur=sel.value;
+  sel.innerHTML=opts.map(function(o){ return '<option value="'+o.v+'">'+o.t+'</option>'; }).join('');
+  var ok=false; opts.forEach(function(o){ if(o.v===cur) ok=true; });
+  sel.value=ok?cur:opts[0].v;
+}
+function fillMsgStudentPick(){
+  var pick=$('msgStudentPick'); if(!pick) return;
+  var rec=$('msgRecipient')?$('msgRecipient').value:'guardian';
+  var html;
+  if(rec==='teacher'){
+    html='<option value="">— শিক্ষক তালিকা থেকে বাছুন (ঐচ্ছিক) —</option>';
+    adminTeachers.forEach(function(t,i){
+      var lbl=t.name+((t.role&&t.role!=='—')?' ('+t.role+')':'');
+      html+='<option value="t'+i+'">'+esc(lbl)+(t.mobile?' — '+esc(t.mobile):'')+'</option>';
+    });
+  } else {
+    html='<option value="">— ভর্তি তালিকা থেকে বাছুন (ঐচ্ছিক) —</option>';
+    adminApps.forEach(function(a,i){
+      html+='<option value="'+i+'">'+esc(a.name)+' — '+esc(a.guardian)+': '+esc(a.mobile)+'</option>';
+    });
+  }
+  pick.innerHTML=html;
+  pick.value='';
+}
+function refreshGuardianMsg(){
+  var rec=$('msgRecipient')?$('msgRecipient').value:'guardian';
+  var typeSel=$('msgType');
+  var nameLbl=$('msgStudentNameLabel'), mobLbl=$('msgGuardianMobileLabel'), monLbl=$('msgMonthLabel');
+  var nameIn=$('msgStudentName'), mobIn=$('msgGuardianMobile'), monIn=$('msgMonth');
+  if(rec!==lastMsgRec){
+    lastMsgRec=rec;
+    if(rec==='teacher'){
+      setMsgTypeOptions([{v:'salary',t:'বেতন প্রদান'}]);
+      if(nameLbl) nameLbl.textContent='শিক্ষকের নাম';
+      if(mobLbl) mobLbl.textContent='শিক্ষকের মোবাইল নম্বর';
+      if(nameIn) nameIn.placeholder='শিক্ষকের নাম';
+      if(monLbl) monLbl.textContent='কোন মাসের বেতন';
+      if(monIn) monIn.placeholder='যেমন: ডিসেম্বর';
+    } else {
+      setMsgTypeOptions(MSG_TYPES_GUARDIAN);
+      if(nameLbl) nameLbl.textContent='ছাত্র/ছাত্রীর নাম';
+      if(mobLbl) mobLbl.textContent='অভিভাবকের মোবাইল নম্বর';
+      if(nameIn) nameIn.placeholder='ছাত্র/ছাত্রীর নাম';
+    }
+    fillMsgStudentPick();
+  }
+  var type=typeSel?typeSel.value:'attendance';
+  if(rec==='guardian'){
+    if(type==='fee-exam'){ if(monLbl) monLbl.textContent='কোন পরীক্ষা (যেমন: বার্ষিক পরীক্ষা)'; if(monIn) monIn.placeholder='যেমন: বার্ষিক পরীক্ষা'; }
+    else if(type==='fee-other'){ if(monLbl) monLbl.textContent='কিসের ফি (যেমন: ভর্তি ফি)'; if(monIn) monIn.placeholder='যেমন: ভর্তি ফি'; }
+    else { if(monLbl) monLbl.textContent='কোন মাসের বেতন'; if(monIn) monIn.placeholder='যেমন: ডিসেম্বর'; }
+  }
+  var fee=$('msgFeeFields');
+  if(fee){ if(type==='attendance') fee.classList.add('hidden'); else fee.classList.remove('hidden'); }
+  var ta=$('msgText'); if(!ta) return;
+  var name=nameIn?(nameIn.value||'').trim():'';
+  var btn=$('msgSendBtn');
+  var errEl=$('msgError');
+  if(!name){
+    ta.value='নাম লিখলে এখানে মেসেজ তৈরি হবে।';
+    if(btn){ btn.classList.add('msg-disabled'); btn.removeAttribute('href'); }
+    return;
+  }
+  ta.value=buildGuardianMsg();
+  if(btn) btn.classList.remove('msg-disabled');
+  var num=normaliseBdMobile(mobIn?mobIn.value:'');
+  if(!num){
+    if(errEl){ errEl.textContent='নাম ও সঠিক মোবাইল নম্বর (১১ সংখ্যার, 01 দিয়ে শুরু) দিন।'; errEl.style.display='block'; }
+    if(btn) btn.removeAttribute('href');
+    return;
+  }
+  if(errEl) errEl.style.display='none';
+  if(btn) btn.href='https://wa.me/'+num+'?text='+encodeURIComponent(ta.value);
+}
+var msgPick=$('msgStudentPick');
+if(msgPick) msgPick.addEventListener('change',function(){
+  var v=msgPick.value||'';
+  if(v){
+    var rec=$('msgRecipient')?$('msgRecipient').value:'guardian';
+    var nm=$('msgStudentName'), mo=$('msgGuardianMobile');
+    if(rec==='teacher' && v.charAt(0)==='t'){
+      var t=adminTeachers[parseInt(v.slice(1),10)];
+      if(t){ if(nm) nm.value=t.name||''; if(mo) mo.value=t.mobile||''; }
+    } else {
+      var a=adminApps[parseInt(v,10)];
+      if(a){ if(nm) nm.value=a.name||''; if(mo) mo.value=a.mobile||''; }
+    }
+  }
+  refreshGuardianMsg();
+});
+var msgRec=$('msgRecipient');
+if(msgRec) msgRec.addEventListener('change',refreshGuardianMsg);
+var msgTypeEl=$('msgType');
+if(msgTypeEl) msgTypeEl.addEventListener('change',refreshGuardianMsg);
+['msgStudentName','msgGuardianMobile','msgMonth','msgAmount'].forEach(function(id){ var el=$(id); if(el) el.addEventListener('input',refreshGuardianMsg); });
+var msgSendBtn=$('msgSendBtn');
+if(msgSendBtn) msgSendBtn.addEventListener('click',function(ev){
+  refreshGuardianMsg();
+  var name=($('msgStudentName')?$('msgStudentName').value:'').trim();
+  var num=normaliseBdMobile($('msgGuardianMobile')?$('msgGuardianMobile').value:'');
+  var errEl=$('msgError');
+  if(!name || !num){
+    ev.preventDefault();
+    if(errEl){ errEl.textContent='নাম ও সঠিক মোবাইল নম্বর (১১ সংখ্যার, 01 দিয়ে শুরু) দিন।'; errEl.style.display='block'; }
+    return;
+  }
+  if(errEl) errEl.style.display='none';
+  var ta=$('msgText');
+  msgSendBtn.href='https://wa.me/'+num+'?text='+encodeURIComponent(ta?ta.value:buildGuardianMsg());
+});
+var msgForm=$('guardianMsgForm');
+if(msgForm) msgForm.addEventListener('submit',function(ev){ ev.preventDefault(); if(msgSendBtn) msgSendBtn.click(); });
+
 var spForm=$('sitePhotoForm');
 if(spForm) spForm.addEventListener('submit',function(ev){ ev.preventDefault(); if(!fbReady) return;
   var slot=$('spSlot').value; var f=$('spFile').files[0]; if(!f) return;
