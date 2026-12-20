@@ -382,6 +382,68 @@ footer ul a:hover{color:#fff}
 .report-print th,.report-print td{border:1px solid #999;padding:7px 9px;text-align:center}
 .report-print th{background:#eef5ef}
 .report-print td:first-child,.report-print th:first-child{text-align:left}
+
+/* ===== রুটিন, বাড়ির কাজ, সিলেবাস, কুইজ, কাগজের ডিজাইন ইত্যাদি (ধাপ ৪) ===== */
+.jump-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
+.jump-chip{border:1px solid var(--gold-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
+.jump-chip:hover{background:var(--emerald-soft);color:var(--emerald)}
+.p4-grid{display:grid;gap:12px;max-width:860px;margin-top:12px}
+.p4-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.p4-msg{color:var(--emerald);font-weight:700;display:none}
+.p4-error{color:#b91c1c;font-weight:700;display:none}
+.period-row{display:grid;grid-template-columns:170px 1fr 1fr auto;gap:10px;align-items:end;border:1px solid var(--gold-line);border-radius:12px;padding:12px}
+.chapter-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:end;border:1px solid var(--gold-line);border-radius:12px;padding:12px}
+.quiz-q-row{border:1px solid var(--gold-line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.quiz-opt-row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.quiz-opt-row input[type=radio],.chapter-done input,.board-include{width:20px;height:20px}
+.chapter-done{display:flex;align-items:center;gap:6px;font-weight:700;min-height:48px;cursor:pointer}
+.progress-track{background:var(--surface2);border:1px solid var(--line);border-radius:999px;height:18px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,var(--emerald),#2e7d5b);height:100%;border-radius:999px;min-width:0}
+.syllabus-overview-row{display:grid;grid-template-columns:180px 1fr 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.holiday-upcoming{border-color:var(--gold);background:var(--emerald-soft)}
+.quiz-play-q{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.quiz-play-q label{display:flex;gap:9px;align-items:center;padding:7px 0;cursor:pointer}
+.quiz-play-q input{width:19px;height:19px}
+.quiz-correct{border-color:#15803d;background:#f0fdf4;color:#14532d}
+.quiz-wrong{border-color:#b91c1c;background:#fef2f2;color:#7f1d1d}
+@media(max-width:720px){.period-row{grid-template-columns:1fr 1fr}.chapter-row{grid-template-columns:1fr auto}.syllabus-overview-row{grid-template-columns:1fr}.bar-row{grid-template-columns:100px 1fr 76px}}
+.print-sheet{color:#111;background:#fff;font-family:"Noto Sans Bengali",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.print-sheet h2{text-align:center;color:#064E3B;font-size:27px;margin:0}
+.print-sheet .r-sub{text-align:center;color:#444;margin:2px 0 0}
+.print-sheet .r-title{text-align:center;font-weight:800;font-size:20px;margin:14px 0 8px;text-decoration:underline}
+.print-sheet table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.print-sheet th,.print-sheet td{border:1px solid #999;padding:7px 9px;text-align:center;vertical-align:top}
+.print-sheet th{background:#eef5ef}
+.id-grid{display:flex;flex-wrap:wrap;gap:5mm;justify-content:center}
+.id-card{width:85mm;height:54mm;box-sizing:border-box;border:2px solid #064E3B;border-radius:4mm;overflow:hidden;background:#fff;color:#111;font-family:"Noto Sans Bengali",sans-serif;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.id-card-head{display:flex;gap:3mm;align-items:center;padding:3mm 4mm;background:#064E3B;color:#fff;border-bottom:1.2mm solid #C49A35}
+.id-card-head img{width:13mm;height:13mm;object-fit:cover;border-radius:50%;background:#fff}
+.id-card-head b{display:block;font-size:15px;line-height:1.25}
+.id-card-head small{display:block;font-size:9px;letter-spacing:.4px;color:#f3d98b}
+.id-card-body{padding:3mm 4mm;font-size:12.5px;line-height:1.55}
+.id-card-body .id-name{font-size:16px;font-weight:800;color:#064E3B}
+.id-card-mihrab{border-color:#C49A35;border-radius:42mm 42mm 4mm 4mm/24mm 24mm 4mm 4mm;box-shadow:inset 0 0 0 1.2mm #fff,inset 0 0 0 1.8mm #C49A35}
+.id-card-mihrab .id-card-head{justify-content:center;text-align:center;background:#fff;color:#064E3B;border-bottom:1mm double #C49A35;padding-top:5mm}
+.id-card-mihrab .id-card-head small{color:#8a6d1f}
+.id-card-classic{background:#fff;border:2.5px solid #064E3B}
+.id-card-classic .id-card-head{background:#fff;color:#064E3B;border-bottom:1px solid #064E3B}
+.id-card-classic .id-card-head small{color:#555}
+.admit-grid{display:grid;gap:8mm;justify-content:center}
+.admit-card{width:180mm;max-width:100%;box-sizing:border-box;border:2px solid #064E3B;border-radius:4mm;padding:7mm 8mm;background:#fff;color:#111;font-family:"Noto Sans Bengali",sans-serif;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.admit-card h2{text-align:center;color:#064E3B;margin:0;font-size:26px}
+.admit-card .r-sub{text-align:center;color:#444;margin:2px 0}
+.admit-card .r-title{text-align:center;font-size:20px;font-weight:800;text-decoration:underline;margin:10px 0}
+.admit-card table{width:100%;border-collapse:collapse;font-size:15px}
+.admit-card td{border-bottom:1px dashed #bbb;padding:6px 4px}
+.admit-card td:first-child{font-weight:700;width:34%}
+@page certificate{size:A4 landscape;margin:8mm}
+.certificate{page:certificate;width:277mm;max-width:100%;min-height:185mm;box-sizing:border-box;margin:0 auto;border:7px double #C49A35;outline:3px solid #064E3B;outline-offset:-14px;padding:22mm 24mm;background:#fff;color:#111;text-align:center;font-family:"Noto Sans Bengali",sans-serif;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.certificate img{width:24mm;height:24mm;object-fit:cover;border-radius:50%}
+.certificate h2{color:#064E3B;font-size:34px;margin:4mm 0 0}
+.certificate .cert-en{letter-spacing:1px;color:#8a6d1f;font-size:13px}
+.certificate .cert-title{font-size:28px;font-weight:800;color:#064E3B;text-decoration:underline;margin:10mm 0 7mm}
+.certificate .cert-body{font-size:19px;line-height:1.9;text-align:justify}
+.certificate .cert-date{text-align:left;font-size:16px;margin-top:12mm}
 #printArea{display:none}
 .receipt,.marksheet{border:2px solid #064E3B;border-radius:14px;padding:26px 28px;max-width:640px;margin:0 auto;color:#111;background:#fff;font-family:"Noto Sans Bengali",sans-serif}
 .receipt h2,.marksheet h2{text-align:center;color:#064E3B;font-size:26px;margin:0}
@@ -690,18 +752,19 @@ main section:nth-of-type(5){animation-delay:.24s}
         <h3 style="font-size:18px;margin-top:20px">মাসে মাসে ফি আদায়</h3>
         <div class="bar-list" id="dashFeeBars"></div>
       </div>
+      <div class="jump-chips" id="dashJumpChips" aria-label="ড্যাশবোর্ডের অংশে যান"><button type="button" class="jump-chip" data-jump="dashSummary">ড্যাশবোর্ড</button><button type="button" class="jump-chip" data-jump="secApps">ভর্তি আবেদন</button><button type="button" class="jump-chip" data-jump="secStudents">শিক্ষার্থী</button><button type="button" class="jump-chip" data-jump="secClassAttendance">শ্রেণি হাজিরা</button><button type="button" class="jump-chip" data-jump="secExams">পরীক্ষা</button><button type="button" class="jump-chip" data-jump="secNoticeAdd">নোটিশ</button><button type="button" class="jump-chip" data-jump="secGalleryAdd">গ্যালারি</button><button type="button" class="jump-chip" data-jump="secTeacherSalary">শিক্ষক বেতন</button><button type="button" class="jump-chip" data-jump="secAttendance">হাজিরা</button><button type="button" class="jump-chip" data-jump="secMessages">মেসেজ</button><button type="button" class="jump-chip" data-jump="secFees">ফি হিসাব</button><button type="button" class="jump-chip" data-jump="secFeeStructure">ফির কাঠামো</button><button type="button" class="jump-chip" data-jump="secDues">বকেয়া</button><button type="button" class="jump-chip" data-jump="secStaff">শিক্ষক-কর্মচারী</button><button type="button" class="jump-chip" data-jump="secPayroll">বেতন হিসাব</button><button type="button" class="jump-chip" data-jump="secLeave">ছুটি</button><button type="button" class="jump-chip" data-jump="secAccounts">আয়-ব্যয়</button><button type="button" class="jump-chip" data-jump="secReports">প্রতিবেদন</button><button type="button" class="jump-chip" data-jump="secRoutine">রুটিন</button><button type="button" class="jump-chip" data-jump="secHomework">বাড়ির কাজ</button><button type="button" class="jump-chip" data-jump="secSyllabus">সিলেবাস</button><button type="button" class="jump-chip" data-jump="secQuiz">কুইজ</button><button type="button" class="jump-chip" data-jump="secPaperDesigns">কাগজের ডিজাইন</button><button type="button" class="jump-chip" data-jump="secHolidays">ছুটির তালিকা</button><button type="button" class="jump-chip" data-jump="secAcademicYear">শিক্ষাবর্ষ</button><button type="button" class="jump-chip" data-jump="secSubjectSelection">বিষয় বাছাই</button><button type="button" class="jump-chip" data-jump="secBoardExam">বোর্ড পরীক্ষা</button><button type="button" class="jump-chip" data-jump="secSitePhotos">সাইটের ছবি</button></div>
       <div class="admin-stats">
         <div class="stat"><b id="statApps">০</b><span>মোট ভর্তি আবেদন</span></div>
         <div class="stat"><b id="statNotices">৪</b><span>মোট নোটিশ</span></div>
         <div class="stat"><b>৩</b><span>শিক্ষা বিভাগ</span></div>
         <div class="stat"><b id="statGallery">৮</b><span>গ্যালারি ছবি</span></div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secApps">
         <h3>📥 ভর্তি আবেদনসমূহ</h3>
         <p id="adminAppsEmpty">এখনো কোনো আবেদন জমা পড়েনি।</p>
         <div style="overflow-x:auto"><table class="admin-table hidden" id="adminAppsTable"><thead><tr><th>শিক্ষার্থীর নাম</th><th>বিভাগ</th><th>অভিভাবক</th><th>মোবাইল</th><th>অবস্থা</th></tr></thead><tbody id="adminAppsBody"></tbody></table></div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secStudents">
         <h3>🎓 শিক্ষার্থীর তালিকা</h3>
         <p>শিক্ষার্থী যোগ করুন, শ্রেণি অনুযায়ী তালিকা দেখুন। শুধু এডমিনের জন্য।</p>
         <form id="studentForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -730,7 +793,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div id="studentList" style="display:grid;gap:10px;margin-top:10px"></div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secClassAttendance">
         <h3>✅ শ্রেণি অনুযায়ী হাজিরা</h3>
         <p>শ্রেণি বেছে একসাথে সবার হাজিরা নিন। শুধু এডমিনের জন্য।</p>
         <div style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -756,7 +819,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div id="clsAttRegister"></div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secExams">
         <h3>🏆 পরীক্ষা ও ফলাফল</h3>
         <p>পরীক্ষা তৈরি করুন, বিষয় অনুযায়ী নম্বর দিন, মেধা তালিকা ও মার্কশিট দেখুন। শুধু এডমিনের জন্য।</p>
         <form id="examForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -797,7 +860,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           </div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secNoticeAdd">
         <h3>📢 নতুন নোটিশ যোগ করুন</h3>
         <form id="adminNoticeForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
           <div class="field"><label for="noticeTitle">নোটিশের শিরোনাম</label><input id="noticeTitle" required placeholder="যেমন: অভিভাবক সভা আগামী শুক্রবার"></div>
@@ -812,7 +875,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div id="adminNoticeList" style="display:grid;gap:10px;margin-top:10px"></div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secGalleryAdd">
         <h3>🖼️ গ্যালারিতে নতুন ছবি যোগ করুন</h3>
         <p>মাদ্রাসার যেকোনো ছবি — ভবন, শ্রেণিকক্ষ, শিক্ষার্থীদের ক্লাস বা অনুষ্ঠানের ছবি — এখান থেকে যোগ করুন।</p>
         <div style="background:var(--emerald-soft);border:1px solid var(--gold-line);border-radius:12px;padding:12px 14px;margin-top:12px;max-width:720px">
@@ -831,7 +894,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div><button type="submit" class="btn btn-primary">➕ ছবিটি গ্যালারিতে যোগ করুন</button> <span id="photoAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ ছবি গ্যালারিতে যোগ হয়েছে!</span></div>
         </form>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secTeacherSalary">
         <h3>👨‍🏫 শিক্ষকদের মাসিক বেতন</h3>
         <p>শুধু এডমিন দেখতে ও যোগ করতে পারেন।</p>
         <form id="teacherPrivateForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -844,7 +907,7 @@ main section:nth-of-type(5){animation-delay:.24s}
         </form>
         <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>নাম</th><th>পদবি</th><th>মাসিক বেতন</th><th>মন্তব্য</th></tr></thead><tbody id="teachersPrivateBody"><tr><td colspan="4">এখনো কোনো তথ্য নেই।</td></tr></tbody></table></div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secAttendance">
         <h3>🗓️ হাজিরা</h3>
         <p>শিক্ষক ও শিক্ষার্থীর হাজিরা — শুধু এডমিনের জন্য।</p>
         <form id="attendanceForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -858,7 +921,7 @@ main section:nth-of-type(5){animation-delay:.24s}
         </form>
         <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>নাম</th><th>ধরন</th><th>তারিখ</th><th>অবস্থা</th><th>মন্তব্য</th><th>মেসেজ</th></tr></thead><tbody id="attendanceBody"><tr><td colspan="6">এখনো কোনো হাজিরা নেই।</td></tr></tbody></table></div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secMessages">
         <h3>💬 অভিভাবক / শিক্ষককে মেসেজ পাঠান</h3>
         <p>ছাত্র উপস্থিত হলে, বেতন/ফি জমা হলে বা শিক্ষকের বেতন দিলে হোয়াটসঅ্যাপে সুন্দর মেসেজ পাঠান — সম্পূর্ণ ফ্রি।</p>
         <form id="guardianMsgForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -877,7 +940,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <p style="color:var(--ink2);font-size:13.5px;margin:0">বাটন চাপলে হোয়াটসঅ্যাপ খুলবে — মেসেজটি তৈরি থাকবে, শুধু পাঠাতে হবে।</p>
         </form>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secFees">
         <h3>💰 ফি জমার হিসাব</h3>
         <p>ছাত্র/ছাত্রীর ফি জমার হিসাব রাখুন — মাসিক বেতন, পরীক্ষার ফি বা অন্যান্য ফি। জমা দেওয়ার পর চাইলে হোয়াটসঅ্যাপে অভিভাবককে জানাতে পারবেন।</p>
         <form id="feeRecordForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -898,7 +961,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div id="feeList" style="display:grid;gap:10px;margin-top:10px"></div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secFeeStructure">
         <h3>🧾 শ্রেণির ফির কাঠামো</h3>
         <p>প্রতিটি শ্রেণির মাসিক বেতন, সেশন ফি, পরীক্ষার ফি — কোন মাসে কোনটা — ঠিক করে দিন। বকেয়া হিসাব এই কাঠামো থেকেই হবে। শুধু এডমিনের জন্য।</p>
         <div style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -918,7 +981,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div id="feeStructList" style="display:grid;gap:10px;margin-top:10px"></div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secDues">
         <h3>📌 বকেয়া ফি</h3>
         <p>হিসাব: বছরের জানুয়ারি থেকে চলতি মাস পর্যন্ত (ভর্তির তারিখ দেওয়া থাকলে সেখান থেকে)। শুধু এডমিনের জন্য।</p>
         <div style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -927,7 +990,7 @@ main section:nth-of-type(5){animation-delay:.24s}
         <p id="dueTotal" style="font-weight:800;font-size:18px;margin-top:14px">মোট বকেয়া: ৳০</p>
         <div id="dueList" style="display:grid;gap:10px;margin-top:10px"></div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secStaff">
         <h3>👥 শিক্ষক-কর্মচারী</h3>
         <p>শিক্ষক ও কর্মচারীদের তথ্য, পদবি ও মূল বেতন রাখুন। শুধু এডমিনের জন্য।</p>
         <form id="staffForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -952,7 +1015,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div id="staffList" style="display:grid;gap:10px;margin-top:10px"></div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secPayroll">
         <h3>💼 বেতন হিসাব</h3>
         <p>মাস বেছে সবার বেতন হিসাব করুন — মূল বেতন, বোনাস, কর্তন ও অগ্রিম কর্তন। শুধু এডমিনের জন্য।</p>
         <div style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -967,7 +1030,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <span id="payrollMsg" style="color:var(--emerald);font-weight:700;display:none"></span>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secLeave">
         <h3>🌴 ছুটি</h3>
         <p>শিক্ষক-কর্মচারীদের ছুটির আবেদন, অনুমোদন ও বাকি ছুটির হিসাব। শুধু এডমিনের জন্য।</p>
         <form id="leaveForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -998,7 +1061,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           </div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secAccounts">
         <h3>💵 আয়-ব্যয়</h3>
         <p>মাদ্রাসার আয়-ব্যয়ের পূর্ণ হিসাব এক জায়গায়। শুধু এডমিনের জন্য।</p>
         <div style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -1035,7 +1098,7 @@ main section:nth-of-type(5){animation-delay:.24s}
           <div id="accVoucherList" style="display:grid;gap:10px;margin-top:10px"></div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="dash-card" id="secReports">
         <h3>📈 প্রতিবেদন</h3>
         <p>শিক্ষার্থী, ফলাফল, বকেয়া, ফি, আয়-ব্যয় ও বেতনের প্রতিবেদন — প্রিন্ট বা Excel (CSV) ডাউনলোড করুন। শুধু এডমিনের জন্য।</p>
         <div style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -1053,7 +1116,169 @@ main section:nth-of-type(5){animation-delay:.24s}
         <p id="reportMeta" style="font-weight:800;font-size:17px;margin-top:16px"></p>
         <div id="reportTable"></div>
       </div>
-      <div class="dash-card">
+
+      <div class="dash-card" id="secRoutine">
+        <h3>🕐 রুটিন</h3>
+        <p>শ্রেণি ও দিন অনুযায়ী ক্লাসের রুটিন তৈরি করুন, সপ্তাহের রুটিন ও শিক্ষকের রুটিন প্রিন্ট করুন। শুধু এডমিনের জন্য।</p>
+        <div class="p4-grid">
+          <div class="field"><label for="routineClass">শ্রেণি</label><select id="routineClass"><option value="">— শ্রেণি বাছুন —</option></select></div>
+          <div class="cls-badges" id="routineDayTabs" style="margin-top:0"></div>
+          <div id="routinePeriods" style="display:grid;gap:10px"></div>
+          <datalist id="routineSubjectList"></datalist><datalist id="routineTeacherList"></datalist>
+          <p class="p4-error" id="routineError"></p>
+          <div class="p4-actions" style="margin-top:0"><button type="button" class="btn btn-ghost" id="routineAddPeriod">➕ পিরিয়ড যোগ করুন</button><button type="button" class="btn btn-primary" id="routineSave">💾 রুটিন সংরক্ষণ করুন</button><span class="p4-msg" id="routineMsg"></span></div>
+        </div>
+        <h3 style="font-size:18px;margin-top:24px">সপ্তাহের রুটিন</h3>
+        <div id="routineWeek"></div>
+        <div class="p4-actions"><button type="button" class="btn btn-ghost" id="routinePrint">🖨️ শ্রেণির রুটিন প্রিন্ট</button></div>
+        <div class="p4-grid">
+          <div class="field"><label for="routineTeacher">শিক্ষকের রুটিন দেখুন</label><select id="routineTeacher"><option value="">— শিক্ষক বাছুন —</option></select></div>
+        </div>
+        <div id="routineTeacherView"></div>
+        <div class="p4-actions"><button type="button" class="btn btn-ghost" id="routineTeacherPrint">🖨️ শিক্ষকের রুটিন প্রিন্ট</button></div>
+      </div>
+      <div class="dash-card" id="secHomework">
+        <h3>📚 বাড়ির কাজ</h3>
+        <p>শ্রেণি অনুযায়ী বাড়ির কাজ দিন এবং WhatsApp-এ অভিভাবক বা গ্রুপে পাঠান। শুধু এডমিনের জন্য।</p>
+        <form id="homeworkForm" class="p4-grid">
+          <div class="field"><label for="hwClass">শ্রেণি <span class="req">*</span></label><select id="hwClass"><option value="">— শ্রেণি বাছুন —</option></select></div>
+          <div class="field"><label for="hwSubject">বিষয় <span class="req">*</span></label><input id="hwSubject" list="routineSubjectList" placeholder="যেমন: বাংলা"></div>
+          <div class="field"><label for="hwDetails">বাড়ির কাজের বিবরণ <span class="req">*</span></label><textarea id="hwDetails" rows="3" placeholder="কী পড়তে বা লিখতে হবে লিখুন"></textarea></div>
+          <div class="field"><label for="hwGiven">দেওয়ার তারিখ</label><input id="hwGiven" type="date"></div>
+          <div class="field"><label for="hwDue">জমা দেওয়ার তারিখ</label><input id="hwDue" type="date"></div>
+          <p class="p4-error" id="hwError"></p>
+          <div><button type="submit" class="btn btn-primary">➕ বাড়ির কাজ যোগ করুন</button> <span class="p4-msg" id="hwAddedMsg">✓ বাড়ির কাজ যোগ হয়েছে!</span></div>
+        </form>
+        <div class="p4-grid">
+          <div class="field"><label for="hwFilterClass">শ্রেণি অনুযায়ী দেখুন</label><select id="hwFilterClass"><option value="">সব শ্রেণি</option></select></div>
+          <div class="field"><label for="hwFilterStatus">অবস্থা</label><select id="hwFilterStatus"><option value="চলছে">চলছে</option><option value="শেষ">শেষ</option><option value="">সব</option></select></div>
+        </div>
+        <div id="homeworkList" style="display:grid;gap:10px;margin-top:14px"></div>
+      </div>
+      <div class="dash-card" id="secSyllabus">
+        <h3>📖 সিলেবাস</h3>
+        <p>শ্রেণি ও বিষয় অনুযায়ী অধ্যায়ের অগ্রগতি রাখুন। শুধু এডমিনের জন্য।</p>
+        <div class="p4-grid">
+          <div class="field"><label for="syllabusClass">শ্রেণি</label><select id="syllabusClass"><option value="">— শ্রেণি বাছুন —</option></select></div>
+          <div class="field"><label for="syllabusSubject">বিষয়</label><input id="syllabusSubject" list="syllabusSubjectList" placeholder="যেমন: গণিত"><datalist id="syllabusSubjectList"></datalist></div>
+          <div id="syllabusChapters" style="display:grid;gap:10px"></div>
+          <div><div class="progress-track"><div class="progress-fill" id="syllabusProgressFill" style="width:0%"></div></div><p id="syllabusProgress" style="font-weight:700;margin-top:6px">০% শেষ (০/০ অধ্যায়)</p></div>
+          <p class="p4-error" id="syllabusError"></p>
+          <div class="p4-actions" style="margin-top:0"><button type="button" class="btn btn-ghost" id="syllabusAddChapter">➕ অধ্যায় যোগ করুন</button><button type="button" class="btn btn-primary" id="syllabusSave">💾 সিলেবাস সংরক্ষণ করুন</button><span class="p4-msg" id="syllabusMsg"></span></div>
+        </div>
+        <h3 style="font-size:18px;margin-top:24px">শ্রেণির সব বিষয়ের অগ্রগতি</h3>
+        <div id="syllabusOverview" style="display:grid;gap:10px;margin-top:12px"></div>
+      </div>
+      <div class="dash-card" id="secQuiz">
+        <h3>❓ অনলাইন কুইজ</h3>
+        <p>বহুনির্বাচনি কুইজ তৈরি করুন; শিক্ষার্থী ড্যাশবোর্ডেই খেললে সাথে সাথে নম্বর পাবে। শুধু এডমিনের জন্য।</p>
+        <form id="quizForm" class="p4-grid">
+          <input type="hidden" id="quizEditId" value="">
+          <div class="field"><label for="quizTitle">কুইজের শিরোনাম <span class="req">*</span></label><input id="quizTitle" placeholder="যেমন: বাংলা ব্যাকরণ কুইজ"></div>
+          <div class="field"><label for="quizClass">শ্রেণি</label><select id="quizClass"><option value="">— শ্রেণি বাছুন —</option></select></div>
+          <div id="quizQuestions" style="display:grid;gap:12px"></div>
+          <p class="p4-error" id="quizError"></p>
+          <div class="p4-actions" style="margin-top:0"><button type="button" class="btn btn-ghost" id="quizAddQuestion">➕ প্রশ্ন যোগ করুন</button><button type="submit" class="btn btn-primary" id="quizSubmitBtn">💾 কুইজ সংরক্ষণ করুন</button><button type="button" class="btn btn-ghost" id="quizCancelEdit" style="display:none">বাতিল করুন</button><span class="p4-msg" id="quizAddedMsg"></span></div>
+        </form>
+        <h3 style="font-size:18px;margin-top:24px">কুইজের তালিকা</h3>
+        <div id="quizList" style="display:grid;gap:10px;margin-top:12px"></div>
+        <div id="quizResultsArea" style="margin-top:16px"></div>
+        <h3 style="font-size:18px;margin-top:24px">কুইজ খেলুন</h3>
+        <div class="p4-grid">
+          <div class="field"><label for="quizPlaySelect">কুইজ বাছুন</label><select id="quizPlaySelect"><option value="">— কুইজ বাছুন —</option></select></div>
+          <div class="field"><label for="quizStudent">শিক্ষার্থীর নাম</label><input id="quizStudent" list="quizStudentList" placeholder="শিক্ষার্থীর নাম লিখুন"><datalist id="quizStudentList"></datalist></div>
+          <p class="p4-error" id="quizPlayError"></p>
+          <div><button type="button" class="btn btn-primary" id="quizStart">▶️ কুইজ শুরু করুন</button></div>
+        </div>
+        <div id="quizPlayArea"></div>
+        <div class="p4-actions"><button type="button" class="btn btn-primary" id="quizSubmit" style="display:none">✅ উত্তর জমা দিন</button><span class="p4-msg" id="quizPlayMsg"></span></div>
+      </div>
+      <div class="dash-card" id="secPaperDesigns">
+        <h3>🪪 কাগজের ডিজাইন</h3>
+        <p>আইডি কার্ড, প্রবেশপত্র ও সনদপত্র প্রিন্ট করুন। শুধু এডমিনের জন্য।</p>
+        <div class="p4-grid">
+          <div class="field"><label for="paperType">কী প্রিন্ট করবেন?</label><select id="paperType"><option value="id">আইডি কার্ড</option><option value="admit">প্রবেশপত্র</option><option value="certificate">সনদ</option></select></div>
+          <p class="p4-error" id="paperError"></p>
+        </div>
+        <div id="paperIdPanel" class="p4-grid">
+          <div class="field"><label for="designClass">শ্রেণি</label><select id="designClass"><option value="">— শ্রেণি বাছুন —</option></select></div>
+          <div class="field"><label for="idDesign">ডিজাইন</label><select id="idDesign"><option value="green-gold">সবুজ-সোনালি</option><option value="mihrab">মিহরাব</option><option value="classic">ক্লাসিক</option></select></div>
+          <div class="field"><label for="idYear">শিক্ষাবর্ষ</label><input id="idYear" inputmode="numeric" placeholder="যেমন: ২০২৬"></div>
+          <div class="field"><label for="idStudent">একজন শিক্ষার্থী (ঐচ্ছিক)</label><select id="idStudent"><option value="">— একজন শিক্ষার্থী বাছুন —</option></select></div>
+          <div class="p4-actions" style="margin-top:0"><button type="button" class="btn btn-primary" id="idPrintClass">🖨️ শ্রেণির সবার আইডি কার্ড প্রিন্ট</button><button type="button" class="btn btn-ghost" id="idPrintSingle">🖨️ একজনের কার্ড প্রিন্ট</button></div>
+        </div>
+        <div id="paperAdmitPanel" class="p4-grid" style="display:none">
+          <div class="field"><label for="admitExam">পরীক্ষা</label><select id="admitExam"><option value="">— পরীক্ষা বাছুন —</option></select></div>
+          <div class="field"><label for="admitCardClass">শ্রেণি</label><select id="admitCardClass"><option value="">— শ্রেণি বাছুন —</option></select></div>
+          <div><button type="button" class="btn btn-primary" id="admitPrint">🖨️ প্রবেশপত্র প্রিন্ট</button></div>
+        </div>
+        <div id="paperCertPanel" class="p4-grid" style="display:none">
+          <div class="field"><label for="certStudent">শিক্ষার্থী</label><select id="certStudent"><option value="">— শিক্ষার্থী বাছুন —</option></select></div>
+          <div class="field"><label for="certType">সনদের ধরন</label><select id="certType"><option value="কৃতিত্বের সনদ">কৃতিত্বের সনদ</option><option value="উপস্থিতির সনদ">উপস্থিতির সনদ</option><option value="সমাপনী সনদ">সমাপনী সনদ</option></select></div>
+          <div class="field"><label for="certBody">সনদের লেখা</label><textarea id="certBody" rows="5"></textarea></div>
+          <p style="color:var(--ink2);font-size:14px;margin:0">{নাম}, {শ্রেণি}, {রোল} ও {আইডি} লিখলে প্রিন্টের সময় শিক্ষার্থীর তথ্য বসে যাবে।</p>
+          <div class="field"><label for="certDate">তারিখ</label><input id="certDate" type="date"></div>
+          <div><button type="button" class="btn btn-primary" id="certPrint">🖨️ সনদ প্রিন্ট</button></div>
+        </div>
+      </div>
+      <div class="dash-card" id="secHolidays">
+        <h3>🌙 ছুটির তালিকা</h3>
+        <p>সাপ্তাহিক ছুটি ও বছরের ছুটিগুলো রাখুন। শুধু এডমিনের জন্য।</p>
+        <div class="p4-grid">
+          <div><p style="font-weight:700;margin:0 0 8px">সাপ্তাহিক ছুটির দিন</p><div class="fs-months" id="weeklyOffDays"></div></div>
+          <div><button type="button" class="btn btn-primary" id="weeklyOffSave">💾 সাপ্তাহিক ছুটি সংরক্ষণ করুন</button> <span class="p4-msg" id="weeklyOffMsg"></span></div>
+        </div>
+        <form id="holidayForm" class="p4-grid">
+          <div class="field"><label for="holidayName">ছুটির নাম <span class="req">*</span></label><input id="holidayName" placeholder="যেমন: ঈদুল ফিতর"></div>
+          <div class="field"><label for="holidayFrom">শুরুর তারিখ</label><input id="holidayFrom" type="date"></div>
+          <div class="field"><label for="holidayTo">শেষের তারিখ</label><input id="holidayTo" type="date"></div>
+          <p id="holidayDays" style="font-weight:700;margin:0">মোট ০ দিন</p>
+          <div class="field"><label for="holidayType">ধরন</label><select id="holidayType"><option value="সরকারি ছুটি">সরকারি ছুটি</option><option value="মাদ্রাসার ছুটি">মাদ্রাসার ছুটি</option><option value="অন্যান্য">অন্যান্য</option></select></div>
+          <p class="p4-error" id="holidayError"></p>
+          <div><button type="submit" class="btn btn-primary">➕ ছুটি যোগ করুন</button> <span class="p4-msg" id="holidayAddedMsg">✓ ছুটি যোগ হয়েছে!</span></div>
+        </form>
+        <div id="holidayList" style="display:grid;gap:10px;margin-top:16px"></div>
+      </div>
+      <div class="dash-card" id="secAcademicYear">
+        <h3>📅 শিক্ষাবর্ষ</h3>
+        <p>শিক্ষাবর্ষ যোগ করুন এবং চলতি শিক্ষাবর্ষ ঠিক করুন। শুধু এডমিনের জন্য।</p>
+        <div id="academicYearList" style="display:grid;gap:10px;margin-top:12px"></div>
+        <div class="p4-grid">
+          <div class="field"><label for="academicYearInput">নতুন শিক্ষাবর্ষ</label><input id="academicYearInput" inputmode="numeric" placeholder="যেমন: ২০২৭"></div>
+          <p class="p4-error" id="academicYearError"></p>
+          <div><button type="button" class="btn btn-primary" id="academicYearAdd">➕ শিক্ষাবর্ষ যোগ করুন</button> <span class="p4-msg" id="academicYearMsg"></span></div>
+          <p style="color:var(--ink2);margin:0">বকেয়া ও প্রতিবেদনে বছর বেছে হিসাব করা যায়; চলতি শিক্ষাবর্ষ আইডি কার্ডে দেখায়।</p>
+        </div>
+      </div>
+      <div class="dash-card" id="secSubjectSelection">
+        <h3>📝 বিষয় বাছাই</h3>
+        <p>শ্রেণি অনুযায়ী শিক্ষার্থীদের ৪র্থ/ঐচ্ছিক বিষয় ঠিক করুন। শুধু এডমিনের জন্য।</p>
+        <div class="p4-grid">
+          <div class="field"><label for="subjectClass">শ্রেণি</label><select id="subjectClass"><option value="">— শ্রেণি বাছুন —</option></select></div>
+          <datalist id="optionalSubjectList"><option value="কৃষি শিক্ষা"></option><option value="গার্হস্থ্য বিজ্ঞান"></option><option value="তথ্য ও যোগাযোগ প্রযুক্তি"></option><option value="শারীরিক শিক্ষা"></option></datalist>
+          <div id="subjectRows" style="display:grid;gap:10px"></div>
+          <p class="p4-error" id="subjectError"></p>
+          <div><button type="button" class="btn btn-primary" id="subjectSave">💾 সব সেভ করুন</button> <span class="p4-msg" id="subjectMsg"></span></div>
+        </div>
+      </div>
+      <div class="dash-card" id="secBoardExam">
+        <h3>🎓 বোর্ড পরীক্ষা</h3>
+        <p>বোর্ড পরীক্ষার রেজিস্ট্রেশন ও ফলাফলের তালিকা রাখুন। শুধু এডমিনের জন্য।</p>
+        <form id="boardForm" class="p4-grid">
+          <input type="hidden" id="boardEditId" value="">
+          <div class="field"><label for="boardName">পরীক্ষার নাম <span class="req">*</span></label><input id="boardName" list="boardNameList" placeholder="যেমন: ইবতেদায়ি সমাপনী"><datalist id="boardNameList"><option value="ইবতেদায়ি সমাপনী"></option><option value="দাখিল"></option><option value="নূরানী সমাপনী"></option></datalist></div>
+          <div class="field"><label for="boardYear">বছর</label><input id="boardYear" inputmode="numeric" placeholder="যেমন: ২০২৬"></div>
+          <div class="field"><label for="boardClass">শ্রেণি</label><select id="boardClass"><option value="">— শ্রেণি বাছুন —</option></select></div>
+          <div id="boardRows" style="display:grid;gap:10px"></div>
+          <div class="field"><label for="boardNote">মন্তব্য (ঐচ্ছিক)</label><input id="boardNote" placeholder="ঐচ্ছিক"></div>
+          <p class="p4-error" id="boardError"></p>
+          <div class="p4-actions" style="margin-top:0"><button type="submit" class="btn btn-primary" id="boardSubmitBtn">💾 বোর্ড পরীক্ষা সংরক্ষণ করুন</button><button type="button" class="btn btn-ghost" id="boardCancelEdit" style="display:none">বাতিল করুন</button><span class="p4-msg" id="boardAddedMsg"></span></div>
+        </form>
+        <h3 style="font-size:18px;margin-top:24px">বোর্ড পরীক্ষার তালিকা</h3>
+        <div id="boardList" style="display:grid;gap:10px;margin-top:12px"></div>
+        <div id="boardView" style="margin-top:16px"></div>
+      </div>
+      <div class="dash-card" id="secSitePhotos">
         <h3>🖼️ সাইটের ছবি বদলান</h3>
         <p>logo / banner / building / classroom / class-1 / class-2 / slate-1 / slate-2 — যেকোনো ছবি বদলাতে পারেন।</p>
         <form id="sitePhotoForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -2173,7 +2398,7 @@ function loadStudents(){
   if(!fbReady) return;
   fbDb.collection('students').orderBy('createdAt','asc').limit(1000).get().then(function(snap){
     adminStudents=[];
-    snap.forEach(function(doc){ var d=doc.data()||{}; adminStudents.push({id:doc.id,studentId:d.studentId||'',name:d.name||'',className:d.className||'',roll:d.roll||'',gender:d.gender||'',guardianName:d.guardianName||'',guardianMobile:d.guardianMobile||'',status:d.status||'অধ্যয়নরত',admissionDate:d.admissionDate||''}); });
+    snap.forEach(function(doc){ var d=doc.data()||{}; adminStudents.push({id:doc.id,studentId:d.studentId||'',name:d.name||'',className:d.className||'',roll:d.roll||'',gender:d.gender||'',guardianName:d.guardianName||'',guardianMobile:d.guardianMobile||'',status:d.status||'অধ্যয়নরত',admissionDate:d.admissionDate||'',optionalSubject:d.optionalSubject||''}); });
     fillStuClassFilter(); updateStuClassSuggestions(); renderStudentList(); fillClsAttClasses(); fillFeeStudentPick(); fillFeeStructClasses(); fillMarksClasses(); renderDues(); renderDashSummary(); loadExamResults();
   }).catch(function(){ renderStudentList(); renderDashSummary(); });
 }
@@ -3997,6 +4222,837 @@ updateLeaveDays();
 fillLeaveLimitInputs();
 fillReportControls();
 renderAccounts();
+
+
+/* ===== রুটিন, বাড়ির কাজ, সিলেবাস, কুইজ, কাগজের ডিজাইন ইত্যাদি (ধাপ ৪) ===== */
+var routines=[], homeworkData=[], syllabusDocs=[], quizzes=[], quizResultsData=[], holidaysData=[], boardExams=[];
+var weeklyOffDays=['শুক্রবার'];
+var academicYearState=null;
+var routineDay='শনিবার', routineDrafts={}, syllabusLoadedKey='', currentQuizPlay=null, p4ControlSig='';
+var P4_DAYS=['শনিবার','রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার'];
+var DASH_SECTIONS=[['dashSummary','ড্যাশবোর্ড'],['secApps','ভর্তি আবেদন'],['secStudents','শিক্ষার্থী'],['secClassAttendance','শ্রেণি হাজিরা'],['secExams','পরীক্ষা'],['secNoticeAdd','নোটিশ'],['secGalleryAdd','গ্যালারি'],['secTeacherSalary','শিক্ষক বেতন'],['secAttendance','হাজিরা'],['secMessages','মেসেজ'],['secFees','ফি হিসাব'],['secFeeStructure','ফির কাঠামো'],['secDues','বকেয়া'],['secStaff','শিক্ষক-কর্মচারী'],['secPayroll','বেতন হিসাব'],['secLeave','ছুটি'],['secAccounts','আয়-ব্যয়'],['secReports','প্রতিবেদন'],['secRoutine','রুটিন'],['secHomework','বাড়ির কাজ'],['secSyllabus','সিলেবাস'],['secQuiz','কুইজ'],['secPaperDesigns','কাগজের ডিজাইন'],['secHolidays','ছুটির তালিকা'],['secAcademicYear','শিক্ষাবর্ষ'],['secSubjectSelection','বিষয় বাছাই'],['secBoardExam','বোর্ড পরীক্ষা'],['secSitePhotos','সাইটের ছবি']];
+function p4On(id,event,fn){ var el=$(id); if(el) el.addEventListener(event,fn); }
+function p4Msg(id,text){ var el=$(id); if(!el) return; el.textContent=text||''; el.style.display=text?'inline':'none'; if(text) setTimeout(function(){ el.style.display='none'; },4000); }
+function p4Error(id,text){ var el=$(id); if(!el) return; el.textContent=text||''; el.style.display=text?'block':'none'; }
+function p4Val(id){ var el=$(id); return el?(el.value||'').trim():''; }
+function findRoutineDoc(list,className,day){ var found=null; (list||[]).forEach(function(d){ if(d.className===className&&d.day===day) found=d; }); return found; }
+function routineUpsertDecision(list,className,day){ var doc=findRoutineDoc(list,className,day); return doc?{action:'update',id:doc.id}:{action:'add',id:''}; }
+function teacherRoutineRows(list,teacher){
+  var rows=[];
+  (list||[]).forEach(function(doc){ (doc.periods||[]).forEach(function(p,i){ if((p.teacher||'')===teacher) rows.push({day:doc.day||'',className:doc.className||'',time:p.time||'',subject:p.subject||'',period:i+1}); }); });
+  rows.sort(function(a,b){ var da=P4_DAYS.indexOf(a.day),db=P4_DAYS.indexOf(b.day); if(da!==db) return da-db; if(a.period!==b.period) return a.period-b.period; return a.className<b.className?-1:1; });
+  return rows;
+}
+function routineWeekHtml(className,list){
+  var docs=P4_DAYS.map(function(day){ return findRoutineDoc(list,className,day); });
+  var max=0; docs.forEach(function(d){ if(d&&(d.periods||[]).length>max) max=d.periods.length; });
+  var head='<tr><th>দিন</th>'; for(var i=0;i<max;i++) head+='<th>পিরিয়ড '+bnNum(String(i+1))+'</th>'; head+='</tr>';
+  var body=P4_DAYS.map(function(day,di){
+    var doc=docs[di], cells='<td><b>'+esc(day)+'</b></td>';
+    for(var j=0;j<max;j++){ var p=doc&&(doc.periods||[])[j]; cells+='<td>'+(p?('<b>'+esc(p.subject||'')+'</b>'+(p.time?'<br>'+esc(bnNum(p.time)):'')+(p.teacher?'<br>'+esc(p.teacher):'')):'—')+'</td>'; }
+    return '<tr>'+cells+'</tr>';
+  }).join('');
+  return '<div class="print-sheet report-print"><h2>আল-ঈমান ইসলামিক একাডেমি</h2><p class="r-sub">মাটিরাঙ্গা, খাগড়াছড়ি</p><p class="r-title">শ্রেণির রুটিন: '+esc(className||'')+'</p><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>';
+}
+function teacherRoutineHtml(teacher,list){
+  var rows=teacherRoutineRows(list,teacher);
+  var body=rows.map(function(r){ return '<tr><td>'+esc(r.day)+'</td><td>'+bnNum(String(r.period))+'</td><td>'+esc(bnNum(r.time||'—'))+'</td><td>'+esc(r.className)+'</td><td>'+esc(r.subject)+'</td></tr>'; }).join('');
+  return '<div class="print-sheet report-print"><h2>আল-ঈমান ইসলামিক একাডেমি</h2><p class="r-sub">মাটিরাঙ্গা, খাগড়াছড়ি</p><p class="r-title">শিক্ষকের রুটিন: '+esc(teacher||'')+'</p><table><thead><tr><th>দিন</th><th>পিরিয়ড</th><th>সময়</th><th>শ্রেণি</th><th>বিষয়</th></tr></thead><tbody>'+(body||'<tr><td colspan="5">কোনো ক্লাস নেই।</td></tr>')+'</tbody></table></div>';
+}
+function filterHomework(list,className,status){
+  return (list||[]).filter(function(h){ return (!className||h.className===className)&&(!status||h.status===status); })
+    .slice().sort(function(a,b){ if((a.dueDate||'')!==(b.dueDate||'')) return (a.dueDate||'')<(b.dueDate||'')?-1:1; return (a.givenDate||'')<(b.givenDate||'')?1:-1; });
+}
+function homeworkShareText(h){
+  return 'আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ 🌸\n\n*আল-ঈমান ইসলামিক একাডেমি* 🕌\nমাটিরাঙ্গা, খাগড়াছড়ি\n\n📚 *বাড়ির কাজ*\nশ্রেণি: *'+(h.className||'')+'*\nবিষয়: *'+(h.subject||'')+'*\n\n'+(h.details||'')+'\n\nজমা দেওয়ার তারিখ: *'+bnDateStr(h.dueDate||'')+'*\n\nঅনুগ্রহ করে বাড়িতে অনুশীলন করিয়ে দেবেন। জাযাকাল্লাহু খাইরান। 🤲';
+}
+function homeworkShareUrl(h){ return 'https://wa.me/?text='+encodeURIComponent(homeworkShareText(h)); }
+function syllabusProgress(chapters){
+  var list=chapters||[], done=list.filter(function(c){ return !!c.done; }).length;
+  return {done:done,total:list.length,percent:list.length?Math.round(done*100/list.length):0};
+}
+function syllabusPercent(chapters){ return syllabusProgress(chapters).percent; }
+function validateQuiz(quiz){
+  if(!quiz||!(quiz.title||'').trim()) return 'কুইজের শিরোনাম দিন।';
+  if(!quiz.questions||!quiz.questions.length) return 'অন্তত একটি প্রশ্ন যোগ করুন।';
+  for(var i=0;i<quiz.questions.length;i++){
+    var q=quiz.questions[i];
+    if(!(q.q||'').trim()) return bnNum(String(i+1))+' নম্বর প্রশ্নটি লিখুন।';
+    if(!q.options||q.options.length!==4||q.options.some(function(o){ return !(o||'').trim(); })) return bnNum(String(i+1))+' নম্বর প্রশ্নের চারটি অপশনই লিখুন।';
+    if(q.answer==null||q.answer<0||q.answer>3) return bnNum(String(i+1))+' নম্বর প্রশ্নের সঠিক উত্তর বাছুন।';
+  }
+  return '';
+}
+function scoreQuiz(quiz,answers){
+  var marks=((quiz&&quiz.questions)||[]).map(function(q,i){ return answers&&answers[i]===q.answer; });
+  return {score:marks.filter(Boolean).length,total:marks.length,marks:marks};
+}
+function idCardHtml(student,design,year){
+  var cls=design==='mihrab'?' id-card-mihrab':(design==='classic'?' id-card-classic':'');
+  var s=student||{};
+  return '<div class="id-card'+cls+'"><div class="id-card-head"><img src="assets/logo.jpg" alt="লোগো"><div><b>আল-ঈমান ইসলামিক একাডেমি</b><small>AL-IMAN ISLAMIC ACADEMY</small></div></div>'
+    +'<div class="id-card-body"><div class="id-name">'+esc(s.name||'—')+'</div>'
+    +'শ্রেণি: <b>'+esc(s.className||'—')+'</b> &nbsp; রোল: <b>'+esc(bnNum(String(s.roll||'—')))+'</b><br>'
+    +'আইডি: <b>'+esc(s.studentId||'—')+'</b> &nbsp; শিক্ষাবর্ষ: <b>'+esc(bnNum(String(year||'')))+'</b><br>'
+    +'অভিভাবকের মোবাইল: <b>'+esc(bnNum(s.guardianMobile||'—'))+'</b></div></div>';
+}
+function idCardsHtml(students,design,year){
+  return '<div class="print-sheet"><div class="id-grid">'+(students||[]).map(function(s){ return idCardHtml(s,design,year); }).join('')+'</div></div>';
+}
+function admitCardHtml(exam,student){
+  var e=exam||{},s=student||{},dates='';
+  if(e.startDate) dates+=bnDateStr(e.startDate);
+  if(e.endDate) dates+=(dates?' — ':'')+bnDateStr(e.endDate);
+  var subjects=(e.subjects||[]).map(function(sub){ return esc(sub.name||''); }).join(', ');
+  return '<div class="admit-card"><h2>আল-ঈমান ইসলামিক একাডেমি</h2><p class="r-sub">মাটিরাঙ্গা, খাগড়াছড়ি</p><p class="r-title">প্রবেশপত্র</p><table>'
+    +'<tr><td>পরীক্ষা</td><td>'+esc(e.name||'—')+'</td></tr>'
+    +'<tr><td>পরীক্ষার তারিখ</td><td>'+esc(dates||'—')+'</td></tr>'
+    +'<tr><td>শিক্ষার্থী</td><td>'+esc(s.name||'—')+'</td></tr>'
+    +'<tr><td>শ্রেণি</td><td>'+esc(s.className||'—')+'</td></tr>'
+    +'<tr><td>রোল</td><td>'+esc(bnNum(String(s.roll||'—')))+'</td></tr>'
+    +'<tr><td>আইডি</td><td>'+esc(s.studentId||'—')+'</td></tr>'
+    +'<tr><td>বিষয়সমূহ</td><td>'+(subjects||'—')+'</td></tr></table>'
+    +'<div class="r-sign"><div>শিক্ষার্থীর স্বাক্ষর</div><div>পরিচালকের স্বাক্ষর</div></div></div>';
+}
+function admitCardsHtml(exam,students){
+  return '<div class="print-sheet"><div class="admit-grid">'+(students||[]).map(function(s){ return admitCardHtml(exam,s); }).join('')+'</div></div>';
+}
+function certBodyTemplate(type){
+  if(type==='উপস্থিতির সনদ') return 'এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, {নাম}, শ্রেণি: {শ্রেণি}, রোল: {রোল}, আল-ঈমান ইসলামিক একাডেমিতে নিয়মিত উপস্থিতি, শৃঙ্খলা ও উত্তম আচরণের জন্য প্রশংসনীয় ভূমিকা রেখেছে। আমরা তার উজ্জ্বল ভবিষ্যৎ ও সার্বিক কল্যাণ কামনা করি।';
+  if(type==='সমাপনী সনদ') return 'এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, {নাম}, শ্রেণি: {শ্রেণি}, রোল: {রোল}, আল-ঈমান ইসলামিক একাডেমি থেকে সফলভাবে শিক্ষা সমাপন করেছে। আমরা তার পরবর্তী শিক্ষাজীবনে সফলতা ও উজ্জ্বল ভবিষ্যৎ কামনা করি।';
+  return 'এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, {নাম}, শ্রেণি: {শ্রেণি}, রোল: {রোল}, আল-ঈমান ইসলামিক একাডেমিতে অধ্যয়নকালে কৃতিত্বপূর্ণ ফলাফল অর্জন করেছে। আমরা তার উজ্জ্বল ভবিষ্যৎ ও সার্বিক কল্যাণ কামনা করি।';
+}
+function fillCertBody(body,student){
+  var s=student||{};
+  return String(body||'').replace(/\{নাম\}/g,s.name||'—').replace(/\{শ্রেণি\}/g,s.className||'—')
+    .replace(/\{রোল\}/g,bnNum(String(s.roll||'—'))).replace(/\{আইডি\}/g,s.studentId||'—');
+}
+function certificateHtml(student,type,body,date){
+  return '<div class="print-sheet"><div class="certificate"><img src="assets/logo.jpg" alt="লোগো">'
+    +'<h2>আল-ঈমান ইসলামিক একাডেমি</h2><div class="cert-en">AL-IMAN ISLAMIC ACADEMY • মাটিরাঙ্গা, খাগড়াছড়ি</div>'
+    +'<div class="cert-title">সনদপত্র</div><p style="font-weight:800;font-size:19px;margin:0">'+esc(type||'কৃতিত্বের সনদ')+'</p>'
+    +'<p class="cert-body">'+esc(fillCertBody(body,student))+'</p>'
+    +'<p class="cert-date">তারিখ: '+esc(bnDateStr(date||todayIso()))+'</p>'
+    +'<div class="r-sign"><div>সহকারী পরিচালকের স্বাক্ষর</div><div>পরিচালকের স্বাক্ষর</div></div></div></div>';
+}
+function holidayDays(fromDate,toDate){
+  var a=String(fromDate||'').split('-'),b=String(toDate||'').split('-');
+  if(a.length!==3||b.length!==3) return 0;
+  var d1=Date.UTC(+a[0],+a[1]-1,+a[2]),d2=Date.UTC(+b[0],+b[1]-1,+b[2]);
+  if(isNaN(d1)||isNaN(d2)||d2<d1) return 0;
+  return Math.round((d2-d1)/86400000)+1;
+}
+function normalizeAcademicYear(value,currentYear){
+  var years=[],current=Number(value&&value.current)||Number(currentYear)||new Date().getFullYear();
+  ((value&&value.years)||[]).forEach(function(y){ y=Number(y); if(y&&years.indexOf(y)===-1) years.push(y); });
+  if(years.indexOf(current)===-1) years.push(current);
+  years.sort(function(a,b){ return a-b; });
+  return {current:current,years:years};
+}
+function addAcademicYear(state,year){
+  var s=normalizeAcademicYear(state),y=Number(year);
+  if(!y||y<2000||y>2100) return {ok:false,error:'সঠিক শিক্ষাবর্ষ দিন।',state:s};
+  if(s.years.indexOf(y)!==-1) return {ok:false,error:'এই শিক্ষাবর্ষ ইতিমধ্যে আছে।',state:s};
+  s.years.push(y); s.years.sort(function(a,b){ return a-b; });
+  return {ok:true,error:'',state:s};
+}
+function setCurrentAcademicYear(state,year){
+  var s=normalizeAcademicYear(state),y=Number(year);
+  if(s.years.indexOf(y)===-1) return {ok:false,error:'শিক্ষাবর্ষটি তালিকায় নেই।',state:s};
+  s.current=y; return {ok:true,error:'',state:s};
+}
+function deleteAcademicYear(state,year){
+  var s=normalizeAcademicYear(state),y=Number(year);
+  if(y===s.current) return {ok:false,error:'চলতি শিক্ষাবর্ষ মোছা যাবে না।',state:s};
+  s.years=s.years.filter(function(x){ return x!==y; });
+  return {ok:true,error:'',state:s};
+}
+function changedSubjectRows(students,valuesById){
+  var out=[];
+  (students||[]).forEach(function(s){
+    if(!valuesById||!Object.prototype.hasOwnProperty.call(valuesById,s.id)) return;
+    var next=String(valuesById[s.id]||'').trim();
+    if(next!==String(s.optionalSubject||'').trim()) out.push({id:s.id,studentId:s.studentId||'',name:s.name||'',optionalSubject:next});
+  });
+  return out;
+}
+function buildBoardEntries(students,selections){
+  var byId={};
+  (selections||[]).forEach(function(sel){ byId[sel.studentId]=sel; });
+  var out=[];
+  (students||[]).forEach(function(s){
+    var sel=byId[s.studentId];
+    if(!sel||!sel.include) return;
+    out.push({studentId:s.studentId||'',name:s.name||sel.name||'',roll:s.roll||sel.roll||'',regNo:String(sel.regNo||'').trim(),result:String(sel.result||'').trim()});
+  });
+  return out;
+}
+function boardPrintHtml(exam){
+  var e=exam||{};
+  var rows=(e.entries||[]).map(function(x,i){ return '<tr><td>'+bnNum(String(i+1))+'</td><td>'+esc(x.name||'—')+'</td><td>'+esc(bnNum(String(x.roll||'—')))+'</td><td>'+esc(x.studentId||'—')+'</td><td>'+esc(bnNum(x.regNo||'—'))+'</td><td>'+esc(x.result||'—')+'</td></tr>'; }).join('');
+  return '<div class="print-sheet report-print"><h2>আল-ঈমান ইসলামিক একাডেমি</h2><p class="r-sub">মাটিরাঙ্গা, খাগড়াছড়ি</p><p class="r-title">'+esc(e.name||'বোর্ড পরীক্ষা')+' — '+esc(bnNum(String(e.year||'')))+'</p><p class="r-sub">শ্রেণি: '+esc(e.className||'—')+(e.note?' • '+esc(e.note):'')+'</p><table><thead><tr><th>ক্রম</th><th>নাম</th><th>রোল</th><th>আইডি</th><th>রেজিস্ট্রেশন নং</th><th>ফলাফল</th></tr></thead><tbody>'+(rows||'<tr><td colspan="6">কোনো শিক্ষার্থী নেই।</td></tr>')+'</tbody></table></div>';
+}
+
+function p4FillSelect(id,values,placeholder){
+  var sel=$(id); if(!sel) return;
+  var cur=sel.value;
+  sel.innerHTML='<option value="">'+esc(placeholder)+'</option>'+(values||[]).map(function(v){ return '<option value="'+esc(v)+'">'+esc(v)+'</option>'; }).join('');
+  if((values||[]).indexOf(cur)!==-1) sel.value=cur;
+}
+function p4StudentOptions(id,placeholder){
+  var sel=$(id); if(!sel) return;
+  var cur=sel.value;
+  var students=sortStudents(adminStudents.filter(function(s){ return s.status==='অধ্যয়নরত'; }));
+  sel.innerHTML='<option value="">'+esc(placeholder)+'</option>'+students.map(function(s){
+    return '<option value="'+esc(s.id)+'">'+esc(s.name||'—')+' — '+esc(s.className||'শ্রেণি নেই')+(s.roll?' (রোল '+esc(bnNum(String(s.roll)))+')':'')+'</option>';
+  }).join('');
+  if(students.some(function(s){ return s.id===cur; })) sel.value=cur;
+}
+function p4StudentByDocId(id){ var found=null; adminStudents.forEach(function(s){ if(s.id===id) found=s; }); return found; }
+function p4SubjectNames(className){
+  var seen={},out=[];
+  function add(name){ name=String(name||'').trim(); if(name&&!seen[name]){ seen[name]=1; out.push(name); } }
+  syllabusDocs.forEach(function(d){ if(!className||d.className===className) add(d.subject); });
+  routines.forEach(function(d){ if(!className||d.className===className) (d.periods||[]).forEach(function(p){ add(p.subject); }); });
+  homeworkData.forEach(function(h){ if(!className||h.className===className) add(h.subject); });
+  exams.forEach(function(e){ (e.subjects||[]).forEach(function(s){ add(s.name); }); });
+  ['কুরআন','বাংলা','ইংরেজি','গণিত','আরবি'].forEach(add);
+  return out.sort();
+}
+function p4TeacherNames(){
+  var seen={},out=[];
+  function add(name){ name=String(name||'').trim(); if(name&&!seen[name]){ seen[name]=1; out.push(name); } }
+  adminStaff.forEach(function(s){ if(s.status==='কর্মরত') add(s.name); });
+  routines.forEach(function(d){ (d.periods||[]).forEach(function(p){ add(p.teacher); }); });
+  return out.sort();
+}
+function p4FillDatalist(id,values){ var el=$(id); if(el) el.innerHTML=(values||[]).map(function(v){ return '<option value="'+esc(v)+'"></option>'; }).join(''); }
+function refreshPhase4Controls(force){
+  var classes=stuClasses();
+  var sig=classes.join('|')+'#'+adminStudents.map(function(s){ return s.id+':'+s.name+':'+s.className+':'+s.roll+':'+s.status+':'+(s.optionalSubject||''); }).join('|')+'#'+p4TeacherNames().join('|')+'#'+exams.map(function(e){ return e.id+':'+e.name; }).join('|')+'#'+p4SubjectNames('').join('|');
+  if(!force&&sig===p4ControlSig) return;
+  ['routineClass','hwClass','syllabusClass','quizClass','designClass','admitCardClass','subjectClass','boardClass'].forEach(function(id){ p4FillSelect(id,classes,'— শ্রেণি বাছুন —'); });
+  p4FillSelect('hwFilterClass',classes,'সব শ্রেণি');
+  p4FillSelect('routineTeacher',p4TeacherNames(),'— শিক্ষক বাছুন —');
+  p4FillDatalist('routineTeacherList',p4TeacherNames());
+  p4FillDatalist('routineSubjectList',p4SubjectNames(''));
+  p4FillDatalist('syllabusSubjectList',p4SubjectNames(p4Val('syllabusClass')));
+  var examSel=$('admitExam');
+  if(examSel){ var curExam=examSel.value; examSel.innerHTML='<option value="">— পরীক্ষা বাছুন —</option>'+exams.map(function(e){ return '<option value="'+esc(e.id)+'">'+esc(e.name||'—')+'</option>'; }).join(''); if(exams.some(function(e){ return e.id===curExam; })) examSel.value=curExam; }
+  p4StudentOptions('idStudent','— একজন শিক্ষার্থী বাছুন —');
+  p4StudentOptions('certStudent','— শিক্ষার্থী বাছুন —');
+  p4ControlSig=sig;
+  renderRoutineWeek(); renderRoutineTeacherView(); renderSyllabusOverview(); updateQuizStudentList();
+  if(p4Val('subjectClass')) renderSubjectRows();
+  if(p4Val('boardClass')&&!p4Val('boardEditId')) renderBoardRows();
+}
+function savePhase4Setting(key,value){
+  if(!fbReady) return Promise.reject(new Error('offline'));
+  return fbDb.collection('app_settings').doc(key).set({key:key,value:value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+}
+function loadPhase4Settings(){
+  if(!fbReady){ renderWeeklyOff(); renderAcademicYears(); return; }
+  fbDb.collection('app_settings').doc('weeklyOff').get().then(function(doc){
+    if(doc.exists){ var d=doc.data()||{}; if(Array.isArray(d.value)) weeklyOffDays=d.value; }
+    renderWeeklyOff();
+  }).catch(function(){ renderWeeklyOff(); });
+  fbDb.collection('app_settings').doc('academicYear').get().then(function(doc){
+    if(doc.exists){ var d=doc.data()||{}; academicYearState=normalizeAcademicYear(d.value,new Date().getFullYear()); }
+    else academicYearState=normalizeAcademicYear(null,new Date().getFullYear());
+    renderAcademicYears();
+    var y=$('idYear'); if(y&&!y.value) y.value=bnNum(String(academicYearState.current));
+    var by=$('boardYear'); if(by&&!by.value) by.value=bnNum(String(academicYearState.current));
+  }).catch(function(){ academicYearState=normalizeAcademicYear(null,new Date().getFullYear()); renderAcademicYears(); });
+}
+function loadRoutines(){
+  if(!fbReady) return;
+  fbDb.collection('routines').limit(500).get().then(function(snap){
+    routines=[]; snap.forEach(function(doc){ var d=doc.data()||{}; routines.push({id:doc.id,className:d.className||'',day:d.day||'',periods:d.periods||[]}); });
+    refreshPhase4Controls(true); loadRoutineEditor();
+  }).catch(function(){});
+}
+function loadHomework(){
+  if(!fbReady) return;
+  fbDb.collection('homework').orderBy('givenDate','desc').limit(500).get().then(function(snap){
+    homeworkData=[]; snap.forEach(function(doc){ var d=doc.data()||{}; homeworkData.push({id:doc.id,className:d.className||'',subject:d.subject||'',details:d.details||'',givenDate:d.givenDate||'',dueDate:d.dueDate||'',status:d.status||'চলছে'}); });
+    renderHomeworkList(); refreshPhase4Controls(false);
+  }).catch(function(){ renderHomeworkList(); });
+}
+function loadSyllabus(){
+  if(!fbReady) return;
+  fbDb.collection('syllabus').limit(500).get().then(function(snap){
+    syllabusDocs=[]; snap.forEach(function(doc){ var d=doc.data()||{}; syllabusDocs.push({id:doc.id,className:d.className||'',subject:d.subject||'',chapters:d.chapters||[]}); });
+    syllabusLoadedKey=''; refreshPhase4Controls(true); maybeLoadSyllabusEditor(); renderSyllabusOverview();
+  }).catch(function(){ renderSyllabusOverview(); });
+}
+function loadQuizzes(){
+  if(!fbReady) return;
+  fbDb.collection('quizzes').orderBy('createdAt','desc').limit(200).get().then(function(snap){
+    quizzes=[]; snap.forEach(function(doc){ var d=doc.data()||{}; quizzes.push({id:doc.id,title:d.title||'',className:d.className||'',questions:d.questions||[]}); });
+    renderQuizList(); fillQuizPlaySelect();
+  }).catch(function(){ renderQuizList(); fillQuizPlaySelect(); });
+  fbDb.collection('quiz_results').orderBy('createdAt','desc').limit(1000).get().then(function(snap){
+    quizResultsData=[]; snap.forEach(function(doc){ var d=doc.data()||{}; quizResultsData.push({id:doc.id,quizId:d.quizId||'',quizTitle:d.quizTitle||'',studentName:d.studentName||'',className:d.className||'',score:Number(d.score)||0,total:Number(d.total)||0,date:d.date||''}); });
+  }).catch(function(){});
+}
+function loadHolidays(){
+  if(!fbReady) return;
+  fbDb.collection('holidays').limit(500).get().then(function(snap){
+    holidaysData=[]; snap.forEach(function(doc){ var d=doc.data()||{}; holidaysData.push({id:doc.id,name:d.name||'',fromDate:d.fromDate||'',toDate:d.toDate||'',days:Number(d.days)||holidayDays(d.fromDate,d.toDate),type:d.type||'অন্যান্য'}); });
+    renderHolidayList();
+  }).catch(function(){ renderHolidayList(); });
+}
+function loadBoardExams(){
+  if(!fbReady) return;
+  fbDb.collection('board_exams').orderBy('createdAt','desc').limit(200).get().then(function(snap){
+    boardExams=[]; snap.forEach(function(doc){ var d=doc.data()||{}; boardExams.push({id:doc.id,name:d.name||'',year:d.year||'',className:d.className||'',entries:d.entries||[],note:d.note||''}); });
+    renderBoardList();
+  }).catch(function(){ renderBoardList(); });
+}
+function loadPhase4(){
+  refreshPhase4Controls(true);
+  loadPhase4Settings(); loadRoutines(); loadHomework(); loadSyllabus(); loadQuizzes(); loadHolidays(); loadBoardExams();
+}
+/* ----- রুটিন UI ----- */
+function renderRoutineDayTabs(){
+  var box=$('routineDayTabs'); if(!box) return;
+  box.innerHTML=P4_DAYS.map(function(day){ return '<button type="button" class="cls-badge'+(day===routineDay?' selected':'')+'" data-routine-day="'+esc(day)+'">'+esc(day)+'</button>'; }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-routine-day]'),function(btn){
+    btn.addEventListener('click',function(){ saveRoutineDraft(); routineDay=btn.getAttribute('data-routine-day'); renderRoutineDayTabs(); loadRoutineEditor(); });
+  });
+}
+function renderRoutinePeriods(periods){
+  var box=$('routinePeriods'); if(!box) return;
+  var rows=(periods&&periods.length)?periods:[{time:'',subject:'',teacher:''}];
+  box.innerHTML=rows.map(function(p,i){
+    return '<div class="period-row"><div class="field"><label>পিরিয়ড '+bnNum(String(i+1))+' — সময়</label><input data-period-time placeholder="যেমন: ৯:০০–৯:৪৫" value="'+esc(bnNum(p.time||''))+'"></div>'
+      +'<div class="field"><label>বিষয়</label><input data-period-subject list="routineSubjectList" placeholder="বিষয়" value="'+esc(p.subject||'')+'"></div>'
+      +'<div class="field"><label>শিক্ষক</label><input data-period-teacher list="routineTeacherList" placeholder="শিক্ষকের নাম" value="'+esc(p.teacher||'')+'"></div>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-period-remove>🗑️</button></div>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-period-remove]'),function(btn){
+    btn.addEventListener('click',function(){ var periodsNow=collectRoutinePeriods(true); var row=btn.closest('.period-row'); var idx=Array.prototype.indexOf.call(box.children,row); periodsNow.splice(idx,1); renderRoutinePeriods(periodsNow); });
+  });
+}
+function collectRoutinePeriods(keepEmpty){
+  var box=$('routinePeriods'); if(!box) return [];
+  var out=[];
+  Array.prototype.forEach.call(box.querySelectorAll('.period-row'),function(row){
+    var p={time:row.querySelector('[data-period-time]').value.trim(),subject:row.querySelector('[data-period-subject]').value.trim(),teacher:row.querySelector('[data-period-teacher]').value.trim()};
+    if(keepEmpty||p.time||p.subject||p.teacher) out.push(p);
+  });
+  return out;
+}
+function saveRoutineDraft(){
+  var className=p4Val('routineClass'); if(!className) return;
+  routineDrafts[className+'|'+routineDay]=collectRoutinePeriods(true);
+}
+function loadRoutineEditor(){
+  var className=p4Val('routineClass');
+  var draft=className?routineDrafts[className+'|'+routineDay]:null;
+  var doc=className?findRoutineDoc(routines,className,routineDay):null;
+  renderRoutinePeriods(draft||(doc?doc.periods:[{time:'',subject:'',teacher:''}]));
+}
+function renderRoutineWeek(){
+  var box=$('routineWeek'); if(!box) return;
+  var className=p4Val('routineClass');
+  if(!className){ box.innerHTML='<p style="color:var(--ink2)">শ্রেণি বাছলে সপ্তাহের রুটিন দেখা যাবে।</p>'; return; }
+  var has=routines.some(function(d){ return d.className===className&&(d.periods||[]).length; });
+  box.innerHTML=has?routineWeekHtml(className,routines).replace('print-sheet report-print','report-print'):'<p style="color:var(--ink2)">এই শ্রেণির রুটিন এখনো তৈরি হয়নি।</p>';
+}
+function renderRoutineTeacherView(){
+  var box=$('routineTeacherView'); if(!box) return;
+  var teacher=p4Val('routineTeacher');
+  if(!teacher){ box.innerHTML=''; return; }
+  box.innerHTML=teacherRoutineHtml(teacher,routines).replace('print-sheet report-print','report-print');
+}
+/* ----- বাড়ির কাজ UI ----- */
+function renderHomeworkList(){
+  var box=$('homeworkList'); if(!box) return;
+  var rows=filterHomework(homeworkData,p4Val('hwFilterClass'),$('hwFilterStatus')?$('hwFilterStatus').value:'চলছে');
+  if(!rows.length){ box.innerHTML='<p style="color:var(--ink2)">এই অবস্থায় কোনো বাড়ির কাজ নেই।</p>'; return; }
+  box.innerHTML=rows.map(function(h){
+    return '<div class="stu-row"><div class="stu-info"><b>'+esc(h.subject||'—')+'</b> <span class="pub-badge">'+esc(h.status||'চলছে')+'</span><br><span class="stu-sub">'+esc(h.className||'')+' • দেওয়া: '+esc(bnDateStr(h.givenDate))+' • জমা: '+esc(bnDateStr(h.dueDate))+'<br>'+esc(h.details||'')+'</span></div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+homeworkShareUrl(h)+'">💬 WhatsApp-এ পাঠান</a>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-hw-toggle="'+esc(h.id)+'">'+(h.status==='চলছে'?'শেষ করুন':'আবার চালু করুন')+'</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-hw-del="'+esc(h.id)+'">🗑️</button></div></div>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-hw-toggle]'),function(btn){
+    btn.addEventListener('click',function(){
+      var h=null; homeworkData.forEach(function(x){ if(x.id===btn.getAttribute('data-hw-toggle')) h=x; });
+      if(!h||!fbReady) return;
+      fbDb.collection('homework').doc(h.id).update({status:h.status==='চলছে'?'শেষ':'চলছে',updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(loadHomework);
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-hw-del]'),function(btn){
+    btn.addEventListener('click',function(){ if(!confirm('এই বাড়ির কাজটি মুছে ফেলতে চান?')||!fbReady) return; fbDb.collection('homework').doc(btn.getAttribute('data-hw-del')).delete().then(loadHomework); });
+  });
+}
+/* ----- সিলেবাস UI ----- */
+function renderSyllabusChapters(chapters){
+  var box=$('syllabusChapters'); if(!box) return;
+  var rows=(chapters&&chapters.length)?chapters:[{name:'',done:false}];
+  box.innerHTML=rows.map(function(c,i){
+    return '<div class="chapter-row"><div class="field"><label>অধ্যায় '+bnNum(String(i+1))+'</label><input data-chapter-name placeholder="অধ্যায়ের নাম" value="'+esc(c.name||'')+'"></div>'
+      +'<label class="chapter-done"><input type="checkbox" data-chapter-done'+(c.done?' checked':'')+'> শেষ</label>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-chapter-remove>🗑️</button></div>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-chapter-remove]'),function(btn){
+    btn.addEventListener('click',function(){ var rowsNow=collectSyllabusChapters(true); var idx=Array.prototype.indexOf.call(box.children,btn.closest('.chapter-row')); rowsNow.splice(idx,1); renderSyllabusChapters(rowsNow); });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll('input'),function(inp){ inp.addEventListener('input',updateSyllabusProgress); inp.addEventListener('change',updateSyllabusProgress); });
+  updateSyllabusProgress();
+}
+function collectSyllabusChapters(keepEmpty){
+  var box=$('syllabusChapters'); if(!box) return [];
+  var out=[];
+  Array.prototype.forEach.call(box.querySelectorAll('.chapter-row'),function(row){
+    var c={name:row.querySelector('[data-chapter-name]').value.trim(),done:row.querySelector('[data-chapter-done]').checked};
+    if(keepEmpty||c.name) out.push(c);
+  });
+  return out;
+}
+function updateSyllabusProgress(){
+  var p=syllabusProgress(collectSyllabusChapters(false));
+  var fill=$('syllabusProgressFill'); if(fill) fill.style.width=p.percent+'%';
+  var label=$('syllabusProgress'); if(label) label.textContent=bnNum(String(p.percent))+'% শেষ ('+bnNum(String(p.done))+'/'+bnNum(String(p.total))+' অধ্যায়)';
+}
+function maybeLoadSyllabusEditor(){
+  var className=p4Val('syllabusClass'),subject=p4Val('syllabusSubject'),key=className+'|'+subject;
+  if(!className||!subject||key===syllabusLoadedKey) return;
+  var doc=null; syllabusDocs.forEach(function(d){ if(d.className===className&&d.subject===subject) doc=d; });
+  syllabusLoadedKey=key;
+  renderSyllabusChapters(doc?doc.chapters:[{name:'',done:false}]);
+}
+function renderSyllabusOverview(){
+  var box=$('syllabusOverview'); if(!box) return;
+  var className=p4Val('syllabusClass');
+  if(!className){ box.innerHTML='<p style="color:var(--ink2)">শ্রেণি বাছলে সব বিষয়ের অগ্রগতি দেখা যাবে।</p>'; return; }
+  var docs=syllabusDocs.filter(function(d){ return d.className===className; }).sort(function(a,b){ return a.subject<b.subject?-1:1; });
+  if(!docs.length){ box.innerHTML='<p style="color:var(--ink2)">এই শ্রেণির সিলেবাস এখনো যোগ হয়নি।</p>'; return; }
+  box.innerHTML=docs.map(function(d){
+    var p=syllabusProgress(d.chapters);
+    return '<button type="button" class="syllabus-overview-row" data-syllabus-subject="'+esc(d.subject)+'" style="font-family:inherit;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink)"><b>'+esc(d.subject)+'</b><span class="progress-track"><span class="progress-fill" style="display:block;width:'+p.percent+'%"></span></span><span>'+bnNum(String(p.percent))+'% শেষ</span></button>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-syllabus-subject]'),function(btn){
+    btn.addEventListener('click',function(){ var inp=$('syllabusSubject'); if(inp) inp.value=btn.getAttribute('data-syllabus-subject'); syllabusLoadedKey=''; maybeLoadSyllabusEditor(); });
+  });
+}
+
+/* ----- কুইজ UI ----- */
+function renderQuizQuestions(questions){
+  var box=$('quizQuestions'); if(!box) return;
+  var rows=(questions&&questions.length)?questions:[{q:'',options:['','','',''],answer:null}];
+  box.innerHTML=rows.map(function(q,i){
+    var opts=[0,1,2,3].map(function(j){
+      return '<div class="quiz-opt-row"><input type="radio" name="quizAns'+i+'" value="'+j+'"'+(q.answer===j?' checked':'')+' aria-label="সঠিক উত্তর"><div class="field"><label>অপশন '+bnNum(String(j+1))+'</label><input data-quiz-option placeholder="অপশন লিখুন" value="'+esc((q.options||[])[j]||'')+'"></div></div>';
+    }).join('');
+    return '<div class="quiz-q-row"><div class="field"><label>প্রশ্ন '+bnNum(String(i+1))+'</label><input data-quiz-question placeholder="প্রশ্ন লিখুন" value="'+esc(q.q||'')+'"></div><p style="color:var(--ink2);font-size:14px;margin:0">সঠিক উত্তরের পাশের বৃত্তটি বাছুন।</p>'+opts+'<div><button type="button" class="btn btn-ghost btn-sm" data-quiz-remove>🗑️ প্রশ্ন মুছুন</button></div></div>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-quiz-remove]'),function(btn){
+    btn.addEventListener('click',function(){ var rowsNow=collectQuizQuestions(); var idx=Array.prototype.indexOf.call(box.children,btn.closest('.quiz-q-row')); rowsNow.splice(idx,1); renderQuizQuestions(rowsNow); });
+  });
+}
+function collectQuizQuestions(){
+  var box=$('quizQuestions'); if(!box) return [];
+  var out=[];
+  Array.prototype.forEach.call(box.querySelectorAll('.quiz-q-row'),function(row,i){
+    var checked=row.querySelector('input[name="quizAns'+i+'"]:checked');
+    out.push({q:row.querySelector('[data-quiz-question]').value.trim(),
+      options:Array.prototype.map.call(row.querySelectorAll('[data-quiz-option]'),function(inp){ return inp.value.trim(); }),
+      answer:checked?Number(checked.value):null});
+  });
+  return out;
+}
+function resetQuizForm(){
+  var f=$('quizForm'); if(f) f.reset();
+  if($('quizEditId')) $('quizEditId').value='';
+  if($('quizSubmitBtn')) $('quizSubmitBtn').textContent='💾 কুইজ সংরক্ষণ করুন';
+  if($('quizCancelEdit')) $('quizCancelEdit').style.display='none';
+  renderQuizQuestions([{q:'',options:['','','',''],answer:null}]);
+}
+function fillQuizPlaySelect(){
+  var sel=$('quizPlaySelect'); if(!sel) return;
+  var cur=sel.value;
+  sel.innerHTML='<option value="">— কুইজ বাছুন —</option>'+quizzes.map(function(q){ return '<option value="'+esc(q.id)+'">'+esc(q.title||'—')+(q.className?' ('+esc(q.className)+')':'')+'</option>'; }).join('');
+  if(quizzes.some(function(q){ return q.id===cur; })) sel.value=cur;
+  updateQuizStudentList();
+}
+function updateQuizStudentList(){
+  var quiz=null,sel=$('quizPlaySelect');
+  quizzes.forEach(function(q){ if(sel&&q.id===sel.value) quiz=q; });
+  var names=quiz?clsAttStudents(quiz.className).map(function(s){ return s.name; }):[];
+  p4FillDatalist('quizStudentList',names);
+}
+function renderQuizList(){
+  var box=$('quizList'); if(!box) return;
+  if(!quizzes.length){ box.innerHTML='<p style="color:var(--ink2)">এখনো কোনো কুইজ তৈরি হয়নি।</p>'; return; }
+  box.innerHTML=quizzes.map(function(q){
+    return '<div class="stu-row"><div class="stu-info"><b>'+esc(q.title||'—')+'</b><br><span class="stu-sub">'+esc(q.className||'শ্রেণি নেই')+' • '+bnNum(String((q.questions||[]).length))+'টি প্রশ্ন</span></div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-ghost btn-sm" data-quiz-play="'+esc(q.id)+'">▶️ খেলুন</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-quiz-results="'+esc(q.id)+'">ফলাফল</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-quiz-edit="'+esc(q.id)+'">✏️</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-quiz-del="'+esc(q.id)+'">🗑️</button></div></div>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-quiz-play]'),function(btn){ btn.addEventListener('click',function(){ var sel=$('quizPlaySelect'); if(sel) sel.value=btn.getAttribute('data-quiz-play'); updateQuizStudentList(); var inp=$('quizStudent'); if(inp) inp.focus(); }); });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-quiz-results]'),function(btn){ btn.addEventListener('click',function(){ renderQuizResults(btn.getAttribute('data-quiz-results')); }); });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-quiz-edit]'),function(btn){ btn.addEventListener('click',function(){
+    var q=null; quizzes.forEach(function(x){ if(x.id===btn.getAttribute('data-quiz-edit')) q=x; }); if(!q) return;
+    if($('quizEditId')) $('quizEditId').value=q.id;
+    if($('quizTitle')) $('quizTitle').value=q.title||'';
+    if($('quizClass')) $('quizClass').value=q.className||'';
+    if($('quizSubmitBtn')) $('quizSubmitBtn').textContent='💾 কুইজ আপডেট করুন';
+    if($('quizCancelEdit')) $('quizCancelEdit').style.display='inline-block';
+    renderQuizQuestions(q.questions||[]);
+    var form=$('quizForm'); if(form) form.scrollIntoView({behavior:'smooth',block:'start'});
+  }); });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-quiz-del]'),function(btn){ btn.addEventListener('click',function(){ if(!confirm('এই কুইজটি মুছে ফেলতে চান?')||!fbReady) return; fbDb.collection('quizzes').doc(btn.getAttribute('data-quiz-del')).delete().then(loadQuizzes); }); });
+}
+function renderQuizResults(quizId){
+  var box=$('quizResultsArea'); if(!box) return;
+  var quiz=null; quizzes.forEach(function(q){ if(q.id===quizId) quiz=q; });
+  var rows=quizResultsData.filter(function(r){ return r.quizId===quizId; });
+  var body=rows.map(function(r){ return '<tr><td>'+esc(r.studentName||'—')+'</td><td>'+esc(r.className||'—')+'</td><td>'+bnNum(String(r.score))+'/'+bnNum(String(r.total))+'</td><td>'+esc(bnDateStr(r.date))+'</td></tr>'; }).join('');
+  box.innerHTML='<h3 style="font-size:18px">ফলাফল: '+esc((quiz&&quiz.title)||'')+'</h3>'+(rows.length?'<div class="reg-wrap"><table class="reg-table"><thead><tr><th>শিক্ষার্থী</th><th>শ্রেণি</th><th>নম্বর</th><th>তারিখ</th></tr></thead><tbody>'+body+'</tbody></table></div>':'<p style="color:var(--ink2)">এখনো কেউ এই কুইজ খেলেনি।</p>');
+}
+function startQuizPlay(){
+  p4Error('quizPlayError',''); p4Msg('quizPlayMsg','');
+  var quiz=null,sel=$('quizPlaySelect'),studentName=p4Val('quizStudent');
+  quizzes.forEach(function(q){ if(sel&&q.id===sel.value) quiz=q; });
+  if(!quiz){ p4Error('quizPlayError','❌ কুইজ বাছুন।'); return; }
+  if(!studentName){ p4Error('quizPlayError','❌ শিক্ষার্থীর নাম লিখুন।'); return; }
+  currentQuizPlay={quiz:quiz,studentName:studentName,submitted:false};
+  var box=$('quizPlayArea');
+  box.innerHTML='<h3 style="font-size:19px;margin-top:18px">'+esc(quiz.title||'')+'</h3>'+(quiz.questions||[]).map(function(q,i){
+    return '<div class="quiz-play-q" data-play-q="'+i+'"><b>'+bnNum(String(i+1))+'. '+esc(q.q||'')+'</b>'+(q.options||[]).map(function(opt,j){
+      return '<label><input type="radio" name="playQ'+i+'" value="'+j+'"> '+esc(opt)+'</label>';
+    }).join('')+'<p data-play-feedback style="font-weight:700;margin:6px 0 0"></p></div>';
+  }).join('');
+  var btn=$('quizSubmit'); if(btn){ btn.style.display='inline-block'; btn.disabled=false; }
+}
+function submitQuizPlay(){
+  if(!currentQuizPlay||currentQuizPlay.submitted) return;
+  var quiz=currentQuizPlay.quiz;
+  var answers=(quiz.questions||[]).map(function(q,i){ var checked=document.querySelector('input[name="playQ'+i+'"]:checked'); return checked?Number(checked.value):null; });
+  var result=scoreQuiz(quiz,answers);
+  (quiz.questions||[]).forEach(function(q,i){
+    var row=document.querySelector('[data-play-q="'+i+'"]'); if(!row) return;
+    row.classList.add(result.marks[i]?'quiz-correct':'quiz-wrong');
+    var fb=row.querySelector('[data-play-feedback]');
+    if(fb) fb.textContent=result.marks[i]?'✓ সঠিক':'✗ ভুল — সঠিক উত্তর: '+(q.options[q.answer]||'');
+  });
+  currentQuizPlay.submitted=true;
+  var btn=$('quizSubmit'); if(btn) btn.disabled=true;
+  p4Msg('quizPlayMsg','সঠিক: '+bnNum(String(result.score))+'/'+bnNum(String(result.total)));
+  if(!fbReady) return;
+  fbDb.collection('quiz_results').add({quizId:quiz.id,quizTitle:quiz.title||'',studentName:currentQuizPlay.studentName,className:quiz.className||'',score:result.score,total:result.total,date:todayIso(),createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){ loadQuizzes(); });
+}
+/* ----- কাগজের ডিজাইন UI ----- */
+function renderPaperPanels(){
+  var type=p4Val('paperType')||'id';
+  if($('paperIdPanel')) $('paperIdPanel').style.display=type==='id'?'grid':'none';
+  if($('paperAdmitPanel')) $('paperAdmitPanel').style.display=type==='admit'?'grid':'none';
+  if($('paperCertPanel')) $('paperCertPanel').style.display=type==='certificate'?'grid':'none';
+}
+/* ----- ছুটি UI ----- */
+function renderWeeklyOff(){
+  var box=$('weeklyOffDays'); if(!box) return;
+  box.innerHTML=P4_DAYS.map(function(day){ return '<label><input type="checkbox" data-weekly-off value="'+esc(day)+'"'+(weeklyOffDays.indexOf(day)!==-1?' checked':'')+'> '+esc(day)+'</label>'; }).join('');
+}
+function updateHolidayDays(){
+  var el=$('holidayDays'); if(el) el.textContent='মোট '+bnNum(String(holidayDays(p4Val('holidayFrom'),p4Val('holidayTo'))))+' দিন';
+}
+function renderHolidayList(){
+  var box=$('holidayList'); if(!box) return;
+  var rows=holidaysData.slice().sort(function(a,b){ return (a.fromDate||'')<(b.fromDate||'')?-1:1; });
+  if(!rows.length){ box.innerHTML='<p style="color:var(--ink2)">এখনো কোনো ছুটি যোগ হয়নি।</p>'; return; }
+  var today=todayIso();
+  box.innerHTML=rows.map(function(h){
+    var upcoming=(h.toDate||'')>=today;
+    return '<div class="stu-row'+(upcoming?' holiday-upcoming':'')+'"><div class="stu-info"><b>'+esc(h.name||'—')+'</b>'+(upcoming?' <span class="pub-badge">আসন্ন/চলমান</span>':'')+'<br><span class="stu-sub">'+esc(h.type||'')+' • '+esc(bnDateStr(h.fromDate))+' — '+esc(bnDateStr(h.toDate))+' • '+bnNum(String(h.days||holidayDays(h.fromDate,h.toDate)))+' দিন</span></div>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-holiday-del="'+esc(h.id)+'">🗑️</button></div>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-holiday-del]'),function(btn){ btn.addEventListener('click',function(){ if(!confirm('এই ছুটিটি মুছে ফেলতে চান?')||!fbReady) return; fbDb.collection('holidays').doc(btn.getAttribute('data-holiday-del')).delete().then(loadHolidays); }); });
+}
+/* ----- শিক্ষাবর্ষ UI ----- */
+function renderAcademicYears(){
+  var box=$('academicYearList'); if(!box) return;
+  if(!academicYearState) academicYearState=normalizeAcademicYear(null,new Date().getFullYear());
+  box.innerHTML=academicYearState.years.map(function(y){
+    var current=y===academicYearState.current;
+    return '<div class="stu-row"><div class="stu-info"><b>'+bnNum(String(y))+'</b>'+(current?' <span class="pub-badge">চলতি</span>':'')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'
+      +(current?'':'<button type="button" class="btn btn-ghost btn-sm" data-year-current="'+y+'">চলতি করুন</button><button type="button" class="btn btn-ghost btn-sm" data-year-del="'+y+'">🗑️</button>')+'</div></div>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-year-current]'),function(btn){ btn.addEventListener('click',function(){ saveAcademicYearState(setCurrentAcademicYear(academicYearState,Number(btn.getAttribute('data-year-current')))); }); });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-year-del]'),function(btn){ btn.addEventListener('click',function(){ if(!confirm('এই শিক্ষাবর্ষটি মুছে ফেলতে চান?')) return; saveAcademicYearState(deleteAcademicYear(academicYearState,Number(btn.getAttribute('data-year-del')))); }); });
+}
+function saveAcademicYearState(result){
+  p4Error('academicYearError','');
+  if(!result.ok){ p4Error('academicYearError','❌ '+result.error); return; }
+  academicYearState=result.state;
+  savePhase4Setting('academicYear',academicYearState).then(function(){
+    renderAcademicYears(); p4Msg('academicYearMsg','✓ শিক্ষাবর্ষ সংরক্ষণ হয়েছে!');
+    var y=$('idYear'); if(y) y.value=bnNum(String(academicYearState.current));
+  }).catch(function(){ p4Error('academicYearError','❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'); });
+}
+/* ----- বিষয় বাছাই UI ----- */
+function renderSubjectRows(){
+  var box=$('subjectRows'); if(!box) return;
+  var className=p4Val('subjectClass');
+  if(!className){ box.innerHTML='<p style="color:var(--ink2)">শ্রেণি বাছুন।</p>'; return; }
+  var students=clsAttStudents(className);
+  if(!students.length){ box.innerHTML='<p style="color:var(--ink2)">এই শ্রেণিতে কোনো অধ্যয়নরত শিক্ষার্থী নেই।</p>'; return; }
+  box.innerHTML='<div class="reg-wrap"><table class="reg-table"><thead><tr><th>শিক্ষার্থী</th><th>রোল</th><th>৪র্থ/ঐচ্ছিক বিষয়</th></tr></thead><tbody>'
+    +students.map(function(s){ return '<tr><td>'+esc(s.name||'—')+'</td><td>'+esc(bnNum(String(s.roll||'—')))+'</td><td><input data-subject-student="'+esc(s.id)+'" list="optionalSubjectList" value="'+esc(s.optionalSubject||'')+'" placeholder="ঐচ্ছিক বিষয়" style="width:100%;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:inherit;background:var(--bg);color:var(--ink)"></td></tr>'; }).join('')
+    +'</tbody></table></div>';
+}
+/* ----- বোর্ড পরীক্ষা UI ----- */
+function boardRowStudents(){
+  var className=p4Val('boardClass'),students=clsAttStudents(className),editId=p4Val('boardEditId'),exam=null;
+  boardExams.forEach(function(e){ if(e.id===editId) exam=e; });
+  if(exam){ (exam.entries||[]).forEach(function(entry){
+    if(!students.some(function(s){ return s.studentId===entry.studentId; })) students.push({id:'',studentId:entry.studentId,name:entry.name,roll:entry.roll,className:className,status:'অধ্যয়নরত'});
+  }); }
+  return {students:students,exam:exam};
+}
+function renderBoardRows(){
+  var box=$('boardRows'); if(!box) return;
+  var className=p4Val('boardClass');
+  if(!className){ box.innerHTML='<p style="color:var(--ink2)">শ্রেণি বাছলে শিক্ষার্থীদের তালিকা আসবে।</p>'; return; }
+  var data=boardRowStudents(),entryMap={};
+  if(data.exam) (data.exam.entries||[]).forEach(function(e){ entryMap[e.studentId]=e; });
+  if(!data.students.length){ box.innerHTML='<p style="color:var(--ink2)">এই শ্রেণিতে কোনো অধ্যয়নরত শিক্ষার্থী নেই।</p>'; return; }
+  box.innerHTML='<div class="reg-wrap"><table class="reg-table"><thead><tr><th>নেবেন?</th><th>শিক্ষার্থী</th><th>রোল</th><th>রেজিস্ট্রেশন নং</th><th>ফলাফল</th></tr></thead><tbody>'
+    +data.students.map(function(s){
+      var entry=entryMap[s.studentId],checked=data.exam?!!entry:true;
+      return '<tr><td><input type="checkbox" class="board-include" data-board-include="'+esc(s.studentId)+'"'+(checked?' checked':'')+'></td><td>'+esc(s.name||'—')+'</td><td>'+esc(bnNum(String(s.roll||'—')))+'</td>'
+        +'<td><input data-board-reg="'+esc(s.studentId)+'" value="'+esc(bnNum((entry&&entry.regNo)||''))+'" placeholder="রেজিস্ট্রেশন নং" style="width:150px;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:inherit;background:var(--bg);color:var(--ink)"></td>'
+        +'<td><input data-board-result="'+esc(s.studentId)+'" value="'+esc((entry&&entry.result)||'')+'" placeholder="ফলাফল" style="width:130px;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:inherit;background:var(--bg);color:var(--ink)"></td></tr>';
+    }).join('')+'</tbody></table></div>';
+}
+function resetBoardForm(){
+  var f=$('boardForm'); if(f) f.reset();
+  if($('boardEditId')) $('boardEditId').value='';
+  if($('boardSubmitBtn')) $('boardSubmitBtn').textContent='💾 বোর্ড পরীক্ষা সংরক্ষণ করুন';
+  if($('boardCancelEdit')) $('boardCancelEdit').style.display='none';
+  if($('boardYear')&&academicYearState) $('boardYear').value=bnNum(String(academicYearState.current));
+  renderBoardRows();
+}
+function renderBoardList(){
+  var box=$('boardList'); if(!box) return;
+  if(!boardExams.length){ box.innerHTML='<p style="color:var(--ink2)">এখনো কোনো বোর্ড পরীক্ষা যোগ হয়নি।</p>'; return; }
+  box.innerHTML=boardExams.map(function(e){
+    return '<div class="stu-row"><div class="stu-info"><b>'+esc(e.name||'—')+'</b><br><span class="stu-sub">'+esc(bnNum(String(e.year||'')))+' • '+esc(e.className||'')+' • '+bnNum(String((e.entries||[]).length))+' জন শিক্ষার্থী'+(e.note?' • '+esc(e.note):'')+'</span></div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-ghost btn-sm" data-board-view="'+esc(e.id)+'">তালিকা</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-board-print="'+esc(e.id)+'">🖨️ প্রিন্ট</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-board-edit="'+esc(e.id)+'">✏️</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-board-del="'+esc(e.id)+'">🗑️</button></div></div>';
+  }).join('');
+  function findBoard(id){ var found=null; boardExams.forEach(function(e){ if(e.id===id) found=e; }); return found; }
+  Array.prototype.forEach.call(box.querySelectorAll('[data-board-view]'),function(btn){ btn.addEventListener('click',function(){ var e=findBoard(btn.getAttribute('data-board-view')); var view=$('boardView'); if(view&&e) view.innerHTML=boardPrintHtml(e).replace('print-sheet report-print','report-print'); }); });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-board-print]'),function(btn){ btn.addEventListener('click',function(){ var e=findBoard(btn.getAttribute('data-board-print')); if(e) printHtml(boardPrintHtml(e)); }); });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-board-edit]'),function(btn){ btn.addEventListener('click',function(){
+    var e=findBoard(btn.getAttribute('data-board-edit')); if(!e) return;
+    if($('boardEditId')) $('boardEditId').value=e.id;
+    if($('boardName')) $('boardName').value=e.name||'';
+    if($('boardYear')) $('boardYear').value=bnNum(String(e.year||''));
+    if($('boardClass')) $('boardClass').value=e.className||'';
+    if($('boardNote')) $('boardNote').value=e.note||'';
+    if($('boardSubmitBtn')) $('boardSubmitBtn').textContent='💾 বোর্ড পরীক্ষা আপডেট করুন';
+    if($('boardCancelEdit')) $('boardCancelEdit').style.display='inline-block';
+    renderBoardRows();
+    var form=$('boardForm'); if(form) form.scrollIntoView({behavior:'smooth',block:'start'});
+  }); });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-board-del]'),function(btn){ btn.addEventListener('click',function(){ if(!confirm('এই বোর্ড পরীক্ষাটি মুছে ফেলতে চান?')||!fbReady) return; fbDb.collection('board_exams').doc(btn.getAttribute('data-board-del')).delete().then(loadBoardExams); }); });
+}
+
+/* ----- ধাপ ৪ ইভেন্ট ও শুরু ----- */
+Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'),function(btn){
+  btn.addEventListener('click',function(){ var el=$(btn.getAttribute('data-jump')); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); });
+});
+p4On('routineClass','change',function(){ loadRoutineEditor(); renderRoutineWeek(); });
+p4On('routineAddPeriod','click',function(){ var rows=collectRoutinePeriods(true); rows.push({time:'',subject:'',teacher:''}); renderRoutinePeriods(rows); });
+p4On('routineSave','click',function(){
+  p4Error('routineError','');
+  var className=p4Val('routineClass'),periods=collectRoutinePeriods(false);
+  if(!className){ p4Error('routineError','❌ শ্রেণি বাছুন।'); return; }
+  if(!periods.length||periods.some(function(p){ return !p.time||!p.subject||!p.teacher; })){ p4Error('routineError','❌ প্রতিটি পিরিয়ডের সময়, বিষয় ও শিক্ষক লিখুন।'); return; }
+  if(!fbReady){ p4Error('routineError','❌ সংরক্ষণ করা যাচ্ছে না — আবার চেষ্টা করুন।'); return; }
+  var decision=routineUpsertDecision(routines,className,routineDay);
+  var data={className:className,day:routineDay,periods:periods,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  var op;
+  if(decision.action==='update') op=fbDb.collection('routines').doc(decision.id).update(data);
+  else { data.createdAt=firebase.firestore.FieldValue.serverTimestamp(); op=fbDb.collection('routines').add(data); }
+  op.then(function(){ delete routineDrafts[className+'|'+routineDay]; p4Msg('routineMsg','✓ রুটিন সংরক্ষণ হয়েছে!'); loadRoutines(); })
+    .catch(function(){ p4Error('routineError','❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'); });
+});
+p4On('routinePrint','click',function(){ var className=p4Val('routineClass'); if(!className){ p4Error('routineError','❌ শ্রেণি বাছুন।'); return; } printHtml(routineWeekHtml(className,routines)); });
+p4On('routineTeacher','change',renderRoutineTeacherView);
+p4On('routineTeacherPrint','click',function(){ var teacher=p4Val('routineTeacher'); if(!teacher){ p4Error('routineError','❌ শিক্ষক বাছুন।'); return; } printHtml(teacherRoutineHtml(teacher,routines)); });
+var homeworkFormEl=$('homeworkForm');
+if(homeworkFormEl) homeworkFormEl.addEventListener('submit',function(ev){
+  ev.preventDefault(); p4Error('hwError','');
+  var data={className:p4Val('hwClass'),subject:p4Val('hwSubject'),details:p4Val('hwDetails'),givenDate:p4Val('hwGiven')||todayIso(),dueDate:p4Val('hwDue'),status:'চলছে'};
+  if(!data.className||!data.subject||!data.details){ p4Error('hwError','❌ শ্রেণি, বিষয় ও বাড়ির কাজের বিবরণ দিন।'); return; }
+  if(!data.dueDate||data.dueDate<data.givenDate){ p4Error('hwError','❌ জমা দেওয়ার সঠিক তারিখ দিন।'); return; }
+  if(!fbReady){ p4Error('hwError','❌ সংরক্ষণ করা যাচ্ছে না — আবার চেষ্টা করুন।'); return; }
+  data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+  fbDb.collection('homework').add(data).then(function(){
+    homeworkFormEl.reset(); if($('hwGiven')) $('hwGiven').value=todayIso();
+    p4Msg('hwAddedMsg','✓ বাড়ির কাজ যোগ হয়েছে!'); loadHomework();
+  }).catch(function(){ p4Error('hwError','❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'); });
+});
+p4On('hwFilterClass','change',renderHomeworkList);
+p4On('hwFilterStatus','change',renderHomeworkList);
+p4On('syllabusClass','change',function(){ syllabusLoadedKey=''; p4FillDatalist('syllabusSubjectList',p4SubjectNames(p4Val('syllabusClass'))); maybeLoadSyllabusEditor(); renderSyllabusOverview(); });
+p4On('syllabusSubject','input',function(){ maybeLoadSyllabusEditor(); });
+p4On('syllabusSubject','change',function(){ maybeLoadSyllabusEditor(); });
+p4On('syllabusAddChapter','click',function(){ var rows=collectSyllabusChapters(true); rows.push({name:'',done:false}); renderSyllabusChapters(rows); });
+p4On('syllabusSave','click',function(){
+  p4Error('syllabusError','');
+  var className=p4Val('syllabusClass'),subject=p4Val('syllabusSubject'),chapters=collectSyllabusChapters(false);
+  if(!className||!subject){ p4Error('syllabusError','❌ শ্রেণি ও বিষয় দিন।'); return; }
+  if(!chapters.length){ p4Error('syllabusError','❌ অন্তত একটি অধ্যায় লিখুন।'); return; }
+  if(!fbReady){ p4Error('syllabusError','❌ সংরক্ষণ করা যাচ্ছে না — আবার চেষ্টা করুন।'); return; }
+  var existing=null; syllabusDocs.forEach(function(d){ if(d.className===className&&d.subject===subject) existing=d; });
+  var data={className:className,subject:subject,chapters:chapters,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  var op;
+  if(existing) op=fbDb.collection('syllabus').doc(existing.id).update(data);
+  else { data.createdAt=firebase.firestore.FieldValue.serverTimestamp(); op=fbDb.collection('syllabus').add(data); }
+  op.then(function(){ p4Msg('syllabusMsg','✓ সিলেবাস সংরক্ষণ হয়েছে!'); loadSyllabus(); })
+    .catch(function(){ p4Error('syllabusError','❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'); });
+});
+p4On('quizAddQuestion','click',function(){ var rows=collectQuizQuestions(); rows.push({q:'',options:['','','',''],answer:null}); renderQuizQuestions(rows); });
+p4On('quizCancelEdit','click',resetQuizForm);
+var quizFormEl=$('quizForm');
+if(quizFormEl) quizFormEl.addEventListener('submit',function(ev){
+  ev.preventDefault(); p4Error('quizError','');
+  var quiz={title:p4Val('quizTitle'),className:p4Val('quizClass'),questions:collectQuizQuestions()};
+  var err=validateQuiz(quiz);
+  if(err){ p4Error('quizError','❌ '+err); return; }
+  if(!fbReady){ p4Error('quizError','❌ সংরক্ষণ করা যাচ্ছে না — আবার চেষ্টা করুন।'); return; }
+  var editId=p4Val('quizEditId'),data={title:quiz.title,className:quiz.className,questions:quiz.questions,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},op;
+  if(editId) op=fbDb.collection('quizzes').doc(editId).update(data);
+  else { data.createdAt=firebase.firestore.FieldValue.serverTimestamp(); op=fbDb.collection('quizzes').add(data); }
+  op.then(function(){ resetQuizForm(); p4Msg('quizAddedMsg','✓ কুইজ সংরক্ষণ হয়েছে!'); loadQuizzes(); })
+    .catch(function(){ p4Error('quizError','❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'); });
+});
+p4On('quizPlaySelect','change',updateQuizStudentList);
+p4On('quizStart','click',startQuizPlay);
+p4On('quizSubmit','click',submitQuizPlay);
+p4On('paperType','change',renderPaperPanels);
+p4On('idPrintClass','click',function(){
+  p4Error('paperError','');
+  var className=p4Val('designClass'),students=clsAttStudents(className);
+  if(!className){ p4Error('paperError','❌ শ্রেণি বাছুন।'); return; }
+  if(!students.length){ p4Error('paperError','❌ এই শ্রেণিতে কোনো অধ্যয়নরত শিক্ষার্থী নেই।'); return; }
+  printHtml(idCardsHtml(students,p4Val('idDesign')||'green-gold',bnDigitsToNum(p4Val('idYear'))));
+});
+p4On('idPrintSingle','click',function(){
+  p4Error('paperError','');
+  var student=p4StudentByDocId(p4Val('idStudent'));
+  if(!student){ p4Error('paperError','❌ একজন শিক্ষার্থী বাছুন।'); return; }
+  printHtml(idCardsHtml([student],p4Val('idDesign')||'green-gold',bnDigitsToNum(p4Val('idYear'))));
+});
+p4On('admitPrint','click',function(){
+  p4Error('paperError','');
+  var exam=null; exams.forEach(function(e){ if(e.id===p4Val('admitExam')) exam=e; });
+  var className=p4Val('admitCardClass'),students=clsAttStudents(className);
+  if(!exam){ p4Error('paperError','❌ পরীক্ষা বাছুন।'); return; }
+  if(!className||!students.length){ p4Error('paperError','❌ শ্রেণি বাছুন এবং শিক্ষার্থী থাকতে হবে।'); return; }
+  printHtml(admitCardsHtml(exam,students));
+});
+p4On('certType','change',function(){ var body=$('certBody'); if(body) body.value=certBodyTemplate(p4Val('certType')); });
+p4On('certPrint','click',function(){
+  p4Error('paperError','');
+  var student=p4StudentByDocId(p4Val('certStudent'));
+  if(!student){ p4Error('paperError','❌ শিক্ষার্থী বাছুন।'); return; }
+  if(!p4Val('certBody')){ p4Error('paperError','❌ সনদের লেখা দিন।'); return; }
+  printHtml(certificateHtml(student,p4Val('certType'),p4Val('certBody'),p4Val('certDate')||todayIso()));
+});
+p4On('weeklyOffSave','click',function(){
+  var days=[];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-weekly-off]:checked'),function(inp){ days.push(inp.value); });
+  weeklyOffDays=days;
+  savePhase4Setting('weeklyOff',days).then(function(){ p4Msg('weeklyOffMsg','✓ সাপ্তাহিক ছুটি সংরক্ষণ হয়েছে!'); })
+    .catch(function(){ alert('❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'); });
+});
+p4On('holidayFrom','change',updateHolidayDays);
+p4On('holidayTo','change',updateHolidayDays);
+var holidayFormEl=$('holidayForm');
+if(holidayFormEl) holidayFormEl.addEventListener('submit',function(ev){
+  ev.preventDefault(); p4Error('holidayError','');
+  var data={name:p4Val('holidayName'),fromDate:p4Val('holidayFrom'),toDate:p4Val('holidayTo'),type:p4Val('holidayType')||'অন্যান্য'};
+  data.days=holidayDays(data.fromDate,data.toDate);
+  if(!data.name){ p4Error('holidayError','❌ ছুটির নাম দিন।'); return; }
+  if(!data.days){ p4Error('holidayError','❌ সঠিক শুরুর ও শেষের তারিখ দিন।'); return; }
+  if(!fbReady){ p4Error('holidayError','❌ সংরক্ষণ করা যাচ্ছে না — আবার চেষ্টা করুন।'); return; }
+  data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+  fbDb.collection('holidays').add(data).then(function(){ holidayFormEl.reset(); updateHolidayDays(); p4Msg('holidayAddedMsg','✓ ছুটি যোগ হয়েছে!'); loadHolidays(); })
+    .catch(function(){ p4Error('holidayError','❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'); });
+});
+p4On('academicYearAdd','click',function(){
+  var year=Number(bnDigitsToNum(p4Val('academicYearInput')).replace(/[^0-9]/g,''));
+  saveAcademicYearState(addAcademicYear(academicYearState,year));
+  if($('academicYearInput')) $('academicYearInput').value='';
+});
+p4On('subjectClass','change',renderSubjectRows);
+p4On('subjectSave','click',function(){
+  p4Error('subjectError','');
+  var className=p4Val('subjectClass');
+  if(!className){ p4Error('subjectError','❌ শ্রেণি বাছুন।'); return; }
+  var values={};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-subject-student]'),function(inp){ values[inp.getAttribute('data-subject-student')]=inp.value; });
+  var changed=changedSubjectRows(clsAttStudents(className),values);
+  if(!changed.length){ p4Msg('subjectMsg','কোনো পরিবর্তন নেই।'); return; }
+  if(!fbReady){ p4Error('subjectError','❌ সংরক্ষণ করা যাচ্ছে না — আবার চেষ্টা করুন।'); return; }
+  Promise.all(changed.map(function(row){
+    return fbDb.collection('students').doc(row.id).update({optionalSubject:row.optionalSubject,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  })).then(function(){
+    changed.forEach(function(row){ adminStudents.forEach(function(s){ if(s.id===row.id) s.optionalSubject=row.optionalSubject; }); });
+    p4Msg('subjectMsg','✓ '+bnNum(String(changed.length))+' জনের ঐচ্ছিক বিষয় সংরক্ষণ হয়েছে!');
+  }).catch(function(){ p4Error('subjectError','❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'); });
+});
+p4On('boardClass','change',renderBoardRows);
+p4On('boardCancelEdit','click',resetBoardForm);
+var boardFormEl=$('boardForm');
+if(boardFormEl) boardFormEl.addEventListener('submit',function(ev){
+  ev.preventDefault(); p4Error('boardError','');
+  var className=p4Val('boardClass'),year=Number(bnDigitsToNum(p4Val('boardYear')).replace(/[^0-9]/g,''));
+  var data=boardRowStudents();
+  var selections=data.students.map(function(s){
+    var inc=document.querySelector('[data-board-include="'+s.studentId+'"]');
+    var reg=document.querySelector('[data-board-reg="'+s.studentId+'"]');
+    var res=document.querySelector('[data-board-result="'+s.studentId+'"]');
+    return {studentId:s.studentId,include:!!(inc&&inc.checked),regNo:reg?reg.value:'',result:res?res.value:''};
+  });
+  var entries=buildBoardEntries(data.students,selections);
+  var exam={name:p4Val('boardName'),year:year,className:className,entries:entries,note:p4Val('boardNote')};
+  if(!exam.name){ p4Error('boardError','❌ পরীক্ষার নাম দিন।'); return; }
+  if(!year){ p4Error('boardError','❌ বছর দিন।'); return; }
+  if(!className){ p4Error('boardError','❌ শ্রেণি বাছুন।'); return; }
+  if(!entries.length){ p4Error('boardError','❌ অন্তত একজন শিক্ষার্থী বাছুন।'); return; }
+  if(!fbReady){ p4Error('boardError','❌ সংরক্ষণ করা যাচ্ছে না — আবার চেষ্টা করুন।'); return; }
+  var editId=p4Val('boardEditId'),op;
+  exam.updatedAt=firebase.firestore.FieldValue.serverTimestamp();
+  if(editId) op=fbDb.collection('board_exams').doc(editId).update(exam);
+  else { exam.createdAt=firebase.firestore.FieldValue.serverTimestamp(); op=fbDb.collection('board_exams').add(exam); }
+  op.then(function(){ resetBoardForm(); p4Msg('boardAddedMsg','✓ বোর্ড পরীক্ষা সংরক্ষণ হয়েছে!'); loadBoardExams(); })
+    .catch(function(){ p4Error('boardError','❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'); });
+});
+academicYearState=normalizeAcademicYear(null,new Date().getFullYear());
+renderRoutineDayTabs(); renderRoutinePeriods([{time:'',subject:'',teacher:''}]); renderSyllabusChapters([{name:'',done:false}]);
+renderQuizQuestions([{q:'',options:['','','',''],answer:null}]); renderPaperPanels(); renderWeeklyOff(); renderAcademicYears();
+renderHomeworkList(); renderQuizList(); renderHolidayList(); renderBoardList(); renderSubjectRows(); renderBoardRows();
+if($('hwGiven')&&!$('hwGiven').value) $('hwGiven').value=todayIso();
+if($('certDate')&&!$('certDate').value) $('certDate').value=todayIso();
+if($('certBody')&&!$('certBody').value) $('certBody').value=certBodyTemplate('কৃতিত্বের সনদ');
+if($('idYear')&&!$('idYear').value) $('idYear').value=bnNum(String(academicYearState.current));
+if($('boardYear')&&!$('boardYear').value) $('boardYear').value=bnNum(String(academicYearState.current));
+updateHolidayDays(); refreshPhase4Controls(true);
+setInterval(function(){ refreshPhase4Controls(false); },1000);
+var p4OrigLoadAdminData=loadAdminData;
+loadAdminData=function(){ p4OrigLoadAdminData(); loadPhase4(); };
 
 /* ===== ব্যবহারকারীর ড্যাশবোর্ড — আমার আবেদনের অবস্থা ===== */
 function loadMyApps(){
