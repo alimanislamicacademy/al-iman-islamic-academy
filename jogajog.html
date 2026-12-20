@@ -400,6 +400,26 @@ footer ul a:hover{color:#fff}
 .jump-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 2px}
 .jump-chip{border:1px solid var(--gold-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
 .jump-chip:hover{background:var(--emerald-soft);color:var(--emerald)}
+.jump-chip.active{background:#C49A35;color:#1e1800;border-color:#b8912f}
+.dash-view-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 2px}
+.dash-view-tools label{display:inline-flex;gap:8px;align-items:center;font-weight:800;cursor:pointer;background:var(--surface);border:1px solid var(--gold-line);border-radius:999px;padding:8px 14px}
+.dash-view-tools input{width:20px;height:20px}
+#dashSectionHint{color:var(--ink2);font-weight:700;margin:0}
+.dash-section-hidden{display:none!important}
+.print-page{page-break-after:always;break-after:page}
+.print-page:last-child{page-break-after:auto;break-after:auto}
+.admission-paper-tools{display:grid;gap:16px;margin-bottom:22px}
+.admission-paper-card{background:var(--surface);border:1px solid var(--gold-line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(6,51,36,.08)}
+.admission-paper-card h3{margin-top:0;color:var(--emerald-deep)}
+.admission-upload-form{display:grid;gap:12px;margin-top:14px}
+.app-form-thumb{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.app-form-tag{display:inline-block;background:var(--emerald-soft);border:1px solid var(--gold-line);color:var(--emerald);font-weight:800;font-size:12.5px;padding:2px 9px;border-radius:999px;margin:6px 0}
+@page admission-form{size:A4 portrait;margin:6mm}
+.admission-form-preview{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:14px}
+.admission-form-preview img{width:150px;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(6,51,36,.12);display:block}
+.admission-form-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.admission-form-print{page:admission-form;margin:0;padding:0}
+.admission-form-print img{display:block;width:100%;height:auto}
 .p4-grid{display:grid;gap:12px;max-width:860px;margin-top:12px}
 .p4-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .p4-msg{color:var(--emerald);font-weight:700;display:none}
@@ -714,6 +734,10 @@ main section:nth-of-type(5){animation-delay:.24s}
         <div class="bar-list" id="dashFeeBars"></div>
       </div>
       <div class="jump-chips" id="dashJumpChips" aria-label="ড্যাশবোর্ডের অংশে যান"><button type="button" class="jump-chip" data-jump="dashSummary">ড্যাশবোর্ড</button><button type="button" class="jump-chip" data-jump="secApps">ভর্তি আবেদন</button><button type="button" class="jump-chip" data-jump="secStudents">শিক্ষার্থী</button><button type="button" class="jump-chip" data-jump="secClassAttendance">শ্রেণি হাজিরা</button><button type="button" class="jump-chip" data-jump="secExams">পরীক্ষা</button><button type="button" class="jump-chip" data-jump="secNoticeAdd">নোটিশ</button><button type="button" class="jump-chip" data-jump="secGalleryAdd">গ্যালারি</button><button type="button" class="jump-chip" data-jump="secTeacherSalary">শিক্ষক বেতন</button><button type="button" class="jump-chip" data-jump="secAttendance">হাজিরা</button><button type="button" class="jump-chip" data-jump="secMessages">মেসেজ</button><button type="button" class="jump-chip" data-jump="secFees">ফি হিসাব</button><button type="button" class="jump-chip" data-jump="secFeeStructure">ফির কাঠামো</button><button type="button" class="jump-chip" data-jump="secDues">বকেয়া</button><button type="button" class="jump-chip" data-jump="secStaff">শিক্ষক-কর্মচারী</button><button type="button" class="jump-chip" data-jump="secPayroll">বেতন হিসাব</button><button type="button" class="jump-chip" data-jump="secLeave">ছুটি</button><button type="button" class="jump-chip" data-jump="secAccounts">আয়-ব্যয়</button><button type="button" class="jump-chip" data-jump="secReports">প্রতিবেদন</button><button type="button" class="jump-chip" data-jump="secRoutine">রুটিন</button><button type="button" class="jump-chip" data-jump="secHomework">বাড়ির কাজ</button><button type="button" class="jump-chip" data-jump="secSyllabus">সিলেবাস</button><button type="button" class="jump-chip" data-jump="secQuiz">কুইজ</button><button type="button" class="jump-chip" data-jump="secPaperDesigns">কাগজের ডিজাইন</button><button type="button" class="jump-chip" data-jump="secHolidays">ছুটির তালিকা</button><button type="button" class="jump-chip" data-jump="secAcademicYear">শিক্ষাবর্ষ</button><button type="button" class="jump-chip" data-jump="secSubjectSelection">বিষয় বাছাই</button><button type="button" class="jump-chip" data-jump="secBoardExam">বোর্ড পরীক্ষা</button><button type="button" class="jump-chip" data-jump="secSitePhotos">সাইটের ছবি</button></div>
+      <div class="dash-view-tools">
+        <label for="dashShowAllSections"><input type="checkbox" id="dashShowAllSections"> সব বিভাগ একসাথে দেখুন</label>
+        <p id="dashSectionHint">উপরের বোতাম থেকে যেকোনো বিভাগ বেছে নিন।</p>
+      </div>
       <div class="admin-stats">
         <div class="stat"><b id="statApps">০</b><span>মোট ভর্তি আবেদন</span></div>
         <div class="stat"><b id="statNotices">৪</b><span>মোট নোটিশ</span></div>
@@ -723,7 +747,7 @@ main section:nth-of-type(5){animation-delay:.24s}
       <div class="dash-card" id="secApps">
         <h3>📥 ভর্তি আবেদনসমূহ</h3>
         <p id="adminAppsEmpty">এখনো কোনো আবেদন জমা পড়েনি।</p>
-        <div style="overflow-x:auto"><table class="admin-table hidden" id="adminAppsTable"><thead><tr><th>শিক্ষার্থীর নাম</th><th>বিভাগ</th><th>অভিভাবক</th><th>মোবাইল</th><th>অবস্থা</th></tr></thead><tbody id="adminAppsBody"></tbody></table></div>
+        <div style="overflow-x:auto"><table class="admin-table hidden" id="adminAppsTable"><thead><tr><th>শিক্ষার্থীর নাম</th><th>বিভাগ</th><th>অভিভাবক</th><th>মোবাইল</th><th>পূরণ করা ফরম</th><th>অবস্থা</th></tr></thead><tbody id="adminAppsBody"></tbody></table></div>
       </div>
       <div class="dash-card" id="secStudents">
         <h3>🎓 শিক্ষার্থীর তালিকা</h3>
@@ -918,6 +942,7 @@ main section:nth-of-type(5){animation-delay:.24s}
         <div style="margin-top:20px">
           <h3 style="font-size:18px">জমার তালিকা</h3>
           <p id="feeTotals" style="font-weight:700">এই মাসে মোট জমা: ৳০ | সর্বমোট: ৳০</p>
+          <div style="margin-top:10px"><button type="button" class="btn btn-ghost btn-sm" id="feeBulkPrintBtn">🖨️ তালিকার সব রসিদ প্রিন্ট</button></div>
           <p id="feeEmpty" style="color:var(--ink2)">এখনো কোনো ফি জমা হয়নি।</p>
           <div id="feeList" style="display:grid;gap:10px;margin-top:10px"></div>
         </div>
@@ -988,6 +1013,7 @@ main section:nth-of-type(5){animation-delay:.24s}
         <p id="payrollError" style="display:none;color:#b91c1c;font-weight:700;margin-top:10px"></p>
         <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
           <button type="button" class="btn btn-primary" id="payrollSave">💾 সব সেভ করুন</button>
+          <button type="button" class="btn btn-ghost" id="payrollBulkPrintBtn">🖨️ সবার বেতনের রসিদ প্রিন্ট</button>
           <span id="payrollMsg" style="color:var(--emerald);font-weight:700;display:none"></span>
         </div>
       </div>
@@ -1395,6 +1421,7 @@ function showAdminDashboard(){
   if(userDashboard) userDashboard.classList.add('hidden');
   var wn=$('adminWelcomeName'); if(wn) wn.textContent=DESIGNATED_ADMIN_NAME;
   var we=$('adminWelcomeEmail'); if(we) we.textContent=currentUser.email;
+  resetAdminSectionView();
   loadAdminData();
 }
 function showUserDashboard(){
@@ -1438,8 +1465,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.admin-menu-link[data-ta
     closeMenu();
     if(!isAdminUser(currentUser)) return;
     showDashboardView();
-    var el=$(link.getAttribute('data-target'));
-    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    showAdminSection(link.getAttribute('data-target'),true);
   });
 });
 [['backToSiteTop',''],['backToSiteAdmin',''],['backToSiteUser','']].forEach(function(pair){
@@ -1628,7 +1654,10 @@ function renderAdminApps(){
   if(adminApps.length===0){ if(empty) empty.style.display='block'; table.classList.add('hidden'); return; }
   if(empty) empty.style.display='none'; table.classList.remove('hidden');
   body.innerHTML=adminApps.map(function(a){
-    return '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.cls)+'</td><td>'+esc(a.guardian)+'</td><td>'+esc(a.mobile)+'</td><td><select data-app-id="'+esc(a.id)+'" class="app-status"><option'+(a.status==='নতুন'?' selected':'')+'>নতুন</option><option'+(a.status==='যোগাযোগ করা হয়েছে'?' selected':'')+'>যোগাযোগ করা হয়েছে</option><option'+(a.status==='ভর্তি নিশ্চিত'?' selected':'')+'>ভর্তি নিশ্চিত</option></select></td></tr>';
+    var formCell=a.formImageUrl
+      ? '<a href="'+esc(a.formImageUrl)+'" target="_blank" rel="noopener"><img class="app-form-thumb" src="'+esc(a.formDisplayUrl||a.formImageUrl)+'" alt="পূরণ করা ভর্তি ফরম"></a><span class="app-form-tag">ফরম আপলোড</span><br><a class="btn btn-ghost btn-sm" href="'+esc(a.formImageUrl)+'" target="_blank" rel="noopener">🖼️ পূরণ করা ফরম দেখুন</a>'
+      : '—';
+    return '<tr><td>'+esc(a.name)+'</td><td>'+esc(a.cls)+'</td><td>'+esc(a.guardian)+'</td><td>'+esc(a.mobile)+'</td><td>'+formCell+'</td><td><select data-app-id="'+esc(a.id)+'" class="app-status"><option'+(a.status==='নতুন'?' selected':'')+'>নতুন</option><option'+(a.status==='যোগাযোগ করা হয়েছে'?' selected':'')+'>যোগাযোগ করা হয়েছে</option><option'+(a.status==='ভর্তি নিশ্চিত'?' selected':'')+'>ভর্তি নিশ্চিত</option></select></td></tr>';
   }).join('');
   Array.prototype.forEach.call(body.querySelectorAll('.app-status'),function(sel){
     sel.addEventListener('change',function(){ if(fbReady) fbDb.collection('admission_applications').doc(sel.getAttribute('data-app-id')).update({status: sel.value}); });
@@ -1637,7 +1666,7 @@ function renderAdminApps(){
 function loadAdminData(){
   if(!fbReady) return;
   fbDb.collection('admission_applications').orderBy('createdAt','desc').limit(200).get().then(function(snap){
-    adminApps=[]; snap.forEach(function(doc){ var d=doc.data()||{}; adminApps.push({id:doc.id, name:d.studentNameBn||'', cls:d.division||'—', guardian:d.guardianName||d.fatherName||'—', mobile:d.guardianMobile||'—', status:d.status||'নতুন'}); });
+    adminApps=[]; snap.forEach(function(doc){ var d=doc.data()||{}; adminApps.push({id:doc.id, name:d.studentNameBn||'', cls:d.division||'—', guardian:d.guardianName||d.fatherName||'—', mobile:d.guardianMobile||'—', status:d.status||'নতুন', formImageUrl:d.formImageUrl||'', formDisplayUrl:d.formDisplayUrl||'', submissionType:d.submissionType||''}); });
     renderAdminApps();
   }).catch(function(){ renderAdminApps(); });
   fbDb.collection('teachers_private').orderBy('createdAt','desc').limit(100).get().then(function(snap){
@@ -2620,7 +2649,7 @@ if(clsAttMonthBtn) clsAttMonthBtn.addEventListener('click',renderClsAttRegister)
 
 /* ===== ফির কাঠামো, বকেয়া, রসিদ, পরীক্ষা ও ফলাফল (ধাপ ২) ===== */
 var feeStructures=[], exams=[], examResults=[], feeListRecs=[], feePickedStudentId='';
-var feeStructDirty=false, marksLoadedKey='', dueFeeRecs=null, dueFeeYear=0;
+var feeStructDirty=false, marksLoadedKey='', dueFeeRecs=null, dueFeeYear=0, lastDueRows=[];
 var BN_ONES=['শূন্য','এক','দুই','তিন','চার','পাঁচ','ছয়','সাত','আট','নয়','দশ','এগারো','বারো','তেরো','চৌদ্দ','পনেরো','ষোলো','সতেরো','আঠারো','উনিশ','বিশ','একুশ','বাইশ','তেইশ','চব্বিশ','পঁচিশ','ছাব্বিশ','সাতাশ','আটাশ','ঊনত্রিশ','ত্রিশ','একত্রিশ','বত্রিশ','তেত্রিশ','চৌত্রিশ','পঁয়ত্রিশ','ছত্রিশ','সাঁইত্রিশ','আটত্রিশ','ঊনচল্লিশ','চল্লিশ','একচল্লিশ','বিয়াল্লিশ','তেতাল্লিশ','চুয়াল্লিশ','পঁয়তাল্লিশ','ছেচল্লিশ','সাতচল্লিশ','আটচল্লিশ','ঊনপঞ্চাশ','পঞ্চাশ','একান্ন','বাহান্ন','তিপ্পান্ন','চুয়ান্ন','পঞ্চান্ন','ছাপ্পান্ন','সাতান্ন','আটান্ন','ঊনষাট','ষাট','একষট্টি','বাষট্টি','তেষট্টি','চৌষট্টি','পঁয়ষট্টি','ছেষট্টি','সাতষট্টি','আটষট্টি','ঊনসত্তর','সত্তর','একাত্তর','বাহাত্তর','তিয়াত্তর','চুয়াত্তর','পঁচাত্তর','ছিয়াত্তর','সাতাত্তর','আটাত্তর','ঊনআশি','আশি','একাশি','বিরাশি','তিরাশি','চুরাশি','পঁচাশি','ছিয়াশি','সাতাশি','আটাশি','ঊননব্বই','নব্বই','একানব্বই','বিরানব্বই','তিরানব্বই','চুরানব্বই','পঁচানব্বই','ছিয়ানব্বই','সাতানব্বই','আটানব্বই','নিরানব্বই'];
 function bnAmountWords(n){
   n=Math.round(Number(n)||0);
@@ -2951,10 +2980,11 @@ function renderDues(){
   } else if(!dueRows.length&&!res.noStruct.length){
     html='<p style="color:var(--ink2)">কারো কোনো বকেয়া নেই, আলহামদুলিল্লাহ।</p>';
   }
-  html+=dueRows.map(function(r){
+  lastDueRows=dueRows;
+  html+=dueRows.map(function(r,i){
     var s=r.student, wa=buildDueWhatsUrl(r);
     return '<div class="stu-row"><div class="stu-info"><b>'+esc(s.name||'—')+'</b> <span style="color:var(--muted);font-size:13.5px;font-weight:700">'+esc(s.studentId||'')+'</span><br><span class="stu-sub">'+esc(s.className||'শ্রেণি নেই')+(s.roll?' • রোল '+esc(bnNum(String(s.roll))):'')+'<br>মোট ফি ৳'+bnNum(String(r.expected))+' • জমা ৳'+bnNum(String(r.paid))+' • <b>বকেয়া ৳'+bnNum(String(r.due))+'</b></span></div>'
-      +'<div>'+(wa?'<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+wa+'">💬 মনে করিয়ে দিন</a>':'<span style="color:var(--muted);font-size:14px">মোবাইল নম্বর নেই</span>')+'</div></div>';
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" data-due-fee="'+i+'">💰 ফি নিন</button>'+(wa?'<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+wa+'">💬 মনে করিয়ে দিন</a>':'<span style="color:var(--muted);font-size:14px">মোবাইল নম্বর নেই</span>')+'</div></div>';
   }).join('');
   if(paidCount>0) html+='<p style="color:var(--ink2)">'+bnNum(String(paidCount))+' জনের কোনো বকেয়া নেই।</p>';
   if(res.noStruct.length){
@@ -2965,6 +2995,11 @@ function renderDues(){
     }).join('');
   }
   list.innerHTML=html;
+  Array.prototype.forEach.call(list.querySelectorAll('[data-due-fee]'),function(btn){
+    btn.addEventListener('click',function(){
+      prefillFeeFromDue(lastDueRows[parseInt(btn.getAttribute('data-due-fee'),10)]);
+    });
+  });
 }
 /* ----- পরীক্ষা ও ফলাফল ----- */
 function defaultExamSubjects(){
@@ -3985,9 +4020,16 @@ function renderAccounts(){
         return '<div class="stu-row"><div class="stu-info"><b>'+esc(v.label)+'</b><br><span class="stu-sub">'
           +esc(bnDateStr(v.date))+(v.sub?' • '+esc(v.sub):'')+'</span></div>'
           +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b>'+sign+'৳'+bnNum(String(Math.abs(v.amount)))+'</b>'
-          +(v.kind==='manual'?'<button type="button" class="btn btn-ghost btn-sm" data-acc-del="'+esc(v.id)+'">🗑️</button>':'')
+          +(v.kind==='manual'?'<button type="button" class="btn btn-ghost btn-sm" data-acc-receipt="'+esc(v.id)+'">🧾 রসিদ</button><button type="button" class="btn btn-ghost btn-sm" data-acc-del="'+esc(v.id)+'">🗑️</button>':'')
           +'</div></div>';
       }).join('');
+      Array.prototype.forEach.call(list.querySelectorAll('[data-acc-receipt]'),function(btn){
+        btn.addEventListener('click',function(){
+          var entry=null;
+          accountEntries.forEach(function(e){ if(e.id===btn.getAttribute('data-acc-receipt')) entry=e; });
+          if(entry) printHtml(voucherReceiptHtml(entry));
+        });
+      });
       Array.prototype.forEach.call(list.querySelectorAll('[data-acc-del]'),function(btn){
         btn.addEventListener('click',function(){
           if(!confirm('এই হিসাবটি মুছে ফেলতে চান?')) return;
@@ -4869,7 +4911,7 @@ function renderBoardList(){
 
 /* ----- ধাপ ৪ ইভেন্ট ও শুরু ----- */
 Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'),function(btn){
-  btn.addEventListener('click',function(){ var el=$(btn.getAttribute('data-jump')); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); });
+  btn.addEventListener('click',function(){ showAdminSection(btn.getAttribute('data-jump'),true); });
 });
 p4On('routineClass','change',function(){ loadRoutineEditor(); renderRoutineWeek(); });
 p4On('routineAddPeriod','click',function(){ var rows=collectRoutinePeriods(true); rows.push({time:'',subject:'',teacher:''}); renderRoutinePeriods(rows); });
@@ -5054,6 +5096,191 @@ updateHolidayDays(); refreshPhase4Controls(true);
 setInterval(function(){ refreshPhase4Controls(false); },1000);
 var p4OrigLoadAdminData=loadAdminData;
 loadAdminData=function(){ p4OrigLoadAdminData(); loadPhase4(); };
+
+
+/* ===== ড্যাশবোর্ড: একবারে একটি বিভাগ, ভর্তি ফরম ও সব রসিদ ===== */
+var adminSelectedSection='dashSummary';
+var adminShowAllSections=false;
+try{ adminShowAllSections=localStorage.getItem('alImanDashShowAll')==='1'; }catch(e){}
+function adminSectionIds(){
+  return DASH_SECTIONS.map(function(x){ return x[0]; }).filter(function(id){ return id!=='dashSummary'; });
+}
+function applyAdminSectionView(){
+  var showAll=!!adminShowAllSections;
+  var selected=adminSelectedSection||'dashSummary';
+  adminSectionIds().forEach(function(id){
+    var el=$(id);
+    if(el) el.classList.toggle('dash-section-hidden',!showAll&&id!==selected);
+  });
+  var stats=document.querySelector('.admin-stats');
+  if(stats) stats.classList.toggle('dash-section-hidden',!showAll);
+  var hint=$('dashSectionHint');
+  if(hint) hint.style.display=(!showAll&&selected==='dashSummary')?'':'none';
+  var toggle=$('dashShowAllSections');
+  if(toggle) toggle.checked=showAll;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-jump]'),function(btn){
+    var active=btn.getAttribute('data-jump')===selected;
+    btn.classList.toggle('active',active);
+    if(active) btn.setAttribute('aria-current','true'); else btn.removeAttribute('aria-current');
+  });
+}
+function showAdminSection(id,scroll){
+  var valid=id==='dashSummary'||adminSectionIds().indexOf(id)!==-1;
+  adminSelectedSection=valid?id:'dashSummary';
+  applyAdminSectionView();
+  if(scroll){
+    var el=$(adminSelectedSection);
+    if(el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  return adminSelectedSection;
+}
+function resetAdminSectionView(){
+  adminSelectedSection='dashSummary';
+  applyAdminSectionView();
+}
+var dashShowAllEl=$('dashShowAllSections');
+if(dashShowAllEl) dashShowAllEl.addEventListener('change',function(){
+  adminShowAllSections=!!dashShowAllEl.checked;
+  try{ localStorage.setItem('alImanDashShowAll',adminShowAllSections?'1':'0'); }catch(e){}
+  applyAdminSectionView();
+});
+applyAdminSectionView();
+
+function admissionFormPrintHtml(){
+  return '<div class="admission-form-print"><img src="assets/vorti-form.jpg" alt="আল-ঈমান ইসলামিক একাডেমি ভর্তি আবেদন ফরম"></div>';
+}
+function validateAdmissionUpload(input){
+  input=input||{};
+  if(!(input.name||'').trim()) return 'শিক্ষার্থীর নাম দিন।';
+  if(!normaliseBdMobile(input.mobile||'')) return 'সঠিক অভিভাবকের মোবাইল নম্বর (১১ সংখ্যার, 01 দিয়ে শুরু) দিন।';
+  if(!(input.division||'').trim()) return 'শ্রেণি/বিভাগ বাছুন।';
+  if(!input.file) return 'পূরণ করা ফরমের ছবি বাছুন।';
+  if(input.file.type&&input.file.type.indexOf('image/')!==0) return 'শুধু ছবির ফাইল জমা দেওয়া যাবে।';
+  if(input.file.size>5*1024*1024) return 'ছবি ৫ MB-এর বেশি হলে জমা দেওয়া যাবে না — ছোট ছবি বেছে নিন।';
+  return '';
+}
+function buildAdmissionUploadDoc(input,img){
+  return {
+    studentNameBn:(input.name||'').trim(),
+    guardianMobile:(input.mobile||'').trim(),
+    division:(input.division||'').trim(),
+    formImageUrl:(img&&img.url)||'',
+    formDisplayUrl:(img&&(img.displayUrl||img.url))||'',
+    submissionType:'ফরম আপলোড',
+    status:'নতুন'
+  };
+}
+var admissionPaperDownloadBtn=$('admissionPaperDownloadBtn');
+if(admissionPaperDownloadBtn) admissionPaperDownloadBtn.addEventListener('click',function(){
+  printHtml(admissionFormPrintHtml());
+});
+var admissionUploadForm=$('admissionUploadForm');
+if(admissionUploadForm) admissionUploadForm.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var errEl=$('uploadAdmissionError'), msgEl=$('uploadAdmissionMsg'), btn=$('uploadAdmissionSubmitBtn');
+  if(errEl) errEl.style.display='none';
+  if(msgEl) msgEl.style.display='none';
+  var photoEl=$('uploadFormPhoto');
+  var input={
+    name:$('uploadStudentName')?$('uploadStudentName').value:'',
+    mobile:$('uploadGuardianMobile')?$('uploadGuardianMobile').value:'',
+    division:$('uploadDivision')?$('uploadDivision').value:'',
+    file:photoEl&&photoEl.files?photoEl.files[0]:null
+  };
+  var err=validateAdmissionUpload(input);
+  if(err){ if(errEl){ errEl.textContent='❌ '+err; errEl.style.display='block'; } return; }
+  if(!fbReady){ if(errEl){ errEl.textContent='❌ এখন জমা দেওয়া যাচ্ছে না — আবার চেষ্টা করুন অথবা অফিসে যোগাযোগ করুন: ০১৫৪০-৬৫৩২০৬'; errEl.style.display='block'; } return; }
+  if(btn){ btn.disabled=true; btn.textContent='⏳ জমা হচ্ছে…'; }
+  uploadToImgbb(input.file).then(function(img){
+    var data=buildAdmissionUploadDoc(input,img);
+    data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    return fbDb.collection('admission_applications').add(data);
+  }).then(function(){
+    admissionUploadForm.reset();
+    if(msgEl){ msgEl.textContent='✅ পূরণ করা ফরমটি জমা হয়েছে। যাচাই শেষে অফিস থেকে ফোনে জানিয়ে দেওয়া হবে।'; msgEl.style.display='block'; }
+  }).catch(function(e){
+    if(errEl){
+      errEl.textContent='❌ '+(e&&e.message==='no-key'
+        ?'এখন অনলাইনে ফরম জমা দেওয়া যাচ্ছে না — অফিসে যোগাযোগ করুন: ০১৫৪০-৬৫৩২০৬'
+        :'ফরম জমা হয়নি — আবার চেষ্টা করুন অথবা অফিসে যোগাযোগ করুন: ০১৫৪০-৬৫৩২০৬');
+      errEl.style.display='block';
+    }
+  }).then(function(){
+    if(btn){ btn.disabled=false; btn.textContent='📤 পূরণ করা ফরম জমা দিন'; }
+  });
+});
+
+function voucherReceiptHtml(entry){
+  entry=entry||{};
+  var amt=Math.abs(Number(entry.amount)||0);
+  var isIncome=entry.type==='আয়';
+  return '<div class="receipt">'
+    +'<h2>আল-ঈমান ইসলামিক একাডেমি</h2>'
+    +'<p class="r-sub">মাটিরাঙ্গা, খাগড়াছড়ি</p>'
+    +'<p class="r-title">'+(isIncome?'আয়ের রসিদ':'ব্যয়ের রসিদ')+'</p>'
+    +'<table>'
+    +'<tr><td>ভাউচার নং</td><td>'+esc(bnNum(entry.voucherNo||'—'))+'</td></tr>'
+    +'<tr><td>তারিখ</td><td>'+esc(bnDateStr(entry.date||''))+'</td></tr>'
+    +'<tr><td>খাত</td><td>'+esc(entry.category||'—')+'</td></tr>'
+    +'<tr><td>বিবরণ</td><td>'+esc(entry.note||'—')+'</td></tr>'
+    +'<tr><td>পরিমাণ</td><td><b>৳'+bnNum(String(amt))+'</b></td></tr>'
+    +'<tr><td>কথায়</td><td>'+esc(bnAmountWords(amt))+' টাকা মাত্র</td></tr>'
+    +'</table>'
+    +'<div class="r-sign"><div>গ্রহণকারীর স্বাক্ষর</div><div>প্রদানকারীর স্বাক্ষর</div></div>'
+    +'</div>';
+}
+function feeBulkReceiptsHtml(records){
+  return (records||[]).map(function(rec){ return '<div class="print-page">'+receiptHtml(rec)+'</div>'; }).join('');
+}
+function payrollBulkSlipsHtml(rows,staffList,month){
+  return (rows||[]).map(function(row){
+    var staff=null;
+    (staffList||[]).forEach(function(s){ if(s.staffId===row.staffId) staff=s; });
+    return '<div class="print-page">'+salarySlipHtml(staff,row,month)+'</div>';
+  }).join('');
+}
+function prefillFeeFromDue(row){
+  if(!row||!row.student) return false;
+  var s=row.student;
+  showAdminSection('secFees',true);
+  feePickedStudentId=s.studentId||'';
+  var pick=$('feeStudentPick');
+  if(pick&&s.studentId) pick.value='stu:'+s.studentId;
+  if($('feeStudentName')) $('feeStudentName').value=s.name||'';
+  if($('feeGuardianMobile')) $('feeGuardianMobile').value=s.guardianMobile||'';
+  if($('feeType')) $('feeType').value='fee-monthly';
+  refreshFeeDetailLabel();
+  if($('feeDetail')&&!$('feeDetail').value) $('feeDetail').value='বকেয়া';
+  if($('feeAmount')) $('feeAmount').value=bnNum(String(Number(row.due)||0));
+  if($('feeDate')) $('feeDate').value=todayIso();
+  var err=$('feeError'); if(err) err.style.display='none';
+  var msg=$('feeAddedMsg'); if(msg) msg.style.display='none';
+  var wb=$('feeWhatsBtn'); if(wb){ wb.style.display='none'; wb.removeAttribute('href'); }
+  return true;
+}
+var feeBulkPrintBtn=$('feeBulkPrintBtn');
+if(feeBulkPrintBtn) feeBulkPrintBtn.addEventListener('click',function(){
+  var err=$('feeError');
+  if(!feeListRecs.length){
+    if(err){ err.textContent='❌ প্রিন্ট করার মতো কোনো ফি জমার রসিদ নেই।'; err.style.display='block'; }
+    return;
+  }
+  if(err) err.style.display='none';
+  printHtml(feeBulkReceiptsHtml(feeListRecs));
+});
+var payrollBulkPrintBtn=$('payrollBulkPrintBtn');
+if(payrollBulkPrintBtn) payrollBulkPrintBtn.addEventListener('click',function(){
+  var month=$('payrollMonth')?$('payrollMonth').value:todayIso().slice(0,7);
+  var rows=readPayrollDomRows();
+  var err=$('payrollError');
+  if(!rows.length){
+    if(err){ err.textContent='❌ প্রিন্ট করার মতো কোনো কর্মরত শিক্ষক-কর্মচারী নেই।'; err.style.display='block'; }
+    return;
+  }
+  if(err) err.style.display='none';
+  printHtml(payrollBulkSlipsHtml(rows,adminStaff,month));
+});
+
 
 /* ===== ব্যবহারকারীর ড্যাশবোর্ড — আমার আবেদনের অবস্থা ===== */
 function loadMyApps(){
