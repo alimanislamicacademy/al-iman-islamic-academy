@@ -47,6 +47,19 @@ p{margin:0}
 .nav-links a.login-btn{background:#C49A35;color:#1e1800;font-weight:700}
 .nav-links a.login-btn:hover{background:#d4ab45;color:#1e1800}
 .menu-btn{display:none;border:1px solid #064E3B;background:#064E3B;color:#fff;border-radius:10px;padding:10px 16px;font-family:inherit;font-weight:700;font-size:15px;min-height:44px;cursor:pointer;box-shadow:0 6px 16px rgba(6,78,59,.22)}
+
+/* এডমিন ম্যানেজমেন্ট মেনু — শুধু এডমিন লগইন থাকলেই দেখা যায় */
+.admin-menu{position:relative;display:inline-flex;align-items:center}
+.admin-menu-toggle{border:none;background:transparent;color:var(--ink2);font-family:inherit;font-weight:700;font-size:14.5px;padding:8px 10px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;transition:background .25s ease,color .25s ease}
+.admin-menu-toggle:hover,.admin-menu.open .admin-menu-toggle{background:#064E3B;color:#fff}
+.admin-menu-panel{display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:70;min-width:252px;max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#064E3B;border:1px solid rgba(196,154,53,.45);border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(6,51,36,.38)}
+.admin-menu.open .admin-menu-panel{display:grid;gap:2px}
+.admin-menu-heading{display:none}
+.nav-links .admin-menu-link{color:#fff;font-size:15px;padding:10px 14px;border-radius:10px;min-height:44px}
+.nav-links .admin-menu-link::before{content:"◆";color:#C49A35;font-size:10px}
+.nav-links .admin-menu-link:hover{background:#C49A35;color:#1e1800}
+.nav-links .admin-menu-link:hover::before{color:#1e1800}
+@media (prefers-reduced-motion: reduce){.admin-menu-toggle{transition:none!important}}
 @keyframes navMenuIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes navMenuOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-8px) scale(.985)}}
 @keyframes navLinkIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -65,6 +78,13 @@ p{margin:0}
   .nav-links a.login-btn:hover{background:#d4ab45;color:#1e1800}
   /* ফুটারের নিচে ২১০px ফাঁকা জায়গা — ভাসমান বোতামগুলোর স্তূপ (viewport-এর নিচ থেকে ১৬–১৯৬px) যাতে ফুটারের লেখা না ঢাকে; 'body' যোগ করা হয়েছে কারণ নিচের footer .wrap নিয়ম (২৬px) একই specificity-তে পরে এসে ১১০px-কে হারিয়ে দিচ্ছিল */
   body footer .wrap{padding-bottom:210px}
+}
+@media(max-width:980px){
+  .admin-menu{display:block}
+  .admin-menu-toggle{display:none}
+  .admin-menu-panel,.admin-menu.open .admin-menu-panel{display:grid;gap:2px;position:static;min-width:0;max-height:none;overflow:visible;background:transparent;border:none;border-radius:0;padding:0;box-shadow:none}
+  .admin-menu-heading{display:block;color:#e9d48a;font-size:13.5px;font-weight:800;letter-spacing:.08em;padding:14px 14px 6px;margin-top:8px;border-top:1px solid rgba(196,154,53,.45)}
+  .nav-links .admin-menu-link{font-size:15px;min-height:46px;padding:10px 14px 10px 22px}
 }
 @media (prefers-reduced-motion: reduce){.nav-links,.nav-links a,.menu-btn{transition:none!important;animation:none!important}}
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
@@ -542,6 +562,40 @@ main section:nth-of-type(5){animation-delay:.24s}
       <a href="notice.html" data-nav="notice">নোটিশ</a>
       <a href="vorti.html" data-nav="vorti">ভর্তি</a>
       <a href="jogajog.html" data-nav="jogajog" class="active" aria-current="page">যোগাযোগ</a>
+      <div class="admin-menu hidden" id="adminMenu">
+        <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-haspopup="true" aria-expanded="false" aria-controls="adminMenuPanel">ম্যানেজমেন্ট <span aria-hidden="true">▾</span></button>
+        <div class="admin-menu-panel" id="adminMenuPanel" role="menu" aria-label="ম্যানেজমেন্ট">
+          <div class="admin-menu-heading" aria-hidden="true">ম্যানেজমেন্ট</div>
+          <a href="#" class="admin-menu-link" data-target="dashSummary" role="menuitem">ড্যাশবোর্ড</a>
+          <a href="#" class="admin-menu-link" data-target="secApps" role="menuitem">ভর্তি আবেদন</a>
+          <a href="#" class="admin-menu-link" data-target="secStudents" role="menuitem">শিক্ষার্থী</a>
+          <a href="#" class="admin-menu-link" data-target="secClassAttendance" role="menuitem">শ্রেণি হাজিরা</a>
+          <a href="#" class="admin-menu-link" data-target="secExams" role="menuitem">পরীক্ষা</a>
+          <a href="#" class="admin-menu-link" data-target="secNoticeAdd" role="menuitem">নোটিশ</a>
+          <a href="#" class="admin-menu-link" data-target="secGalleryAdd" role="menuitem">গ্যালারি</a>
+          <a href="#" class="admin-menu-link" data-target="secTeacherSalary" role="menuitem">শিক্ষক বেতন</a>
+          <a href="#" class="admin-menu-link" data-target="secAttendance" role="menuitem">হাজিরা</a>
+          <a href="#" class="admin-menu-link" data-target="secMessages" role="menuitem">মেসেজ</a>
+          <a href="#" class="admin-menu-link" data-target="secFees" role="menuitem">ফি হিসাব</a>
+          <a href="#" class="admin-menu-link" data-target="secFeeStructure" role="menuitem">ফির কাঠামো</a>
+          <a href="#" class="admin-menu-link" data-target="secDues" role="menuitem">বকেয়া</a>
+          <a href="#" class="admin-menu-link" data-target="secStaff" role="menuitem">শিক্ষক-কর্মচারী</a>
+          <a href="#" class="admin-menu-link" data-target="secPayroll" role="menuitem">বেতন হিসাব</a>
+          <a href="#" class="admin-menu-link" data-target="secLeave" role="menuitem">ছুটি</a>
+          <a href="#" class="admin-menu-link" data-target="secAccounts" role="menuitem">আয়-ব্যয়</a>
+          <a href="#" class="admin-menu-link" data-target="secReports" role="menuitem">প্রতিবেদন</a>
+          <a href="#" class="admin-menu-link" data-target="secRoutine" role="menuitem">রুটিন</a>
+          <a href="#" class="admin-menu-link" data-target="secHomework" role="menuitem">বাড়ির কাজ</a>
+          <a href="#" class="admin-menu-link" data-target="secSyllabus" role="menuitem">সিলেবাস</a>
+          <a href="#" class="admin-menu-link" data-target="secQuiz" role="menuitem">কুইজ</a>
+          <a href="#" class="admin-menu-link" data-target="secPaperDesigns" role="menuitem">কাগজের ডিজাইন</a>
+          <a href="#" class="admin-menu-link" data-target="secHolidays" role="menuitem">ছুটির তালিকা</a>
+          <a href="#" class="admin-menu-link" data-target="secAcademicYear" role="menuitem">শিক্ষাবর্ষ</a>
+          <a href="#" class="admin-menu-link" data-target="secSubjectSelection" role="menuitem">বিষয় বাছাই</a>
+          <a href="#" class="admin-menu-link" data-target="secBoardExam" role="menuitem">বোর্ড পরীক্ষা</a>
+          <a href="#" class="admin-menu-link" data-target="secSitePhotos" role="menuitem">সাইটের ছবি</a>
+        </div>
+      </div>
       <a href="#" class="login-btn" id="loginNavBtn">🔓 লগইন</a>
     </nav>
   </div>
@@ -1349,12 +1403,51 @@ function showUserDashboard(){
   var we=$('userWelcomeEmail'); if(we) we.textContent=currentUser.email;
   loadMyApps();
 }
+
+/* ===== এডমিন ম্যানেজমেন্ট মেনু ===== */
+var adminMenu=$('adminMenu'), adminMenuToggle=$('adminMenuToggle');
+function isAdminUser(user){ return !!(user && user.email===DESIGNATED_ADMIN_EMAIL); }
+function closeAdminMenuDropdown(){
+  if(adminMenu) adminMenu.classList.remove('open');
+  if(adminMenuToggle) adminMenuToggle.setAttribute('aria-expanded','false');
+}
+function updateAdminMenuVisibility(user){
+  if(!adminMenu) return;
+  var show=isAdminUser(user);
+  adminMenu.classList.toggle('hidden',!show);
+  if(!show) closeAdminMenuDropdown();
+}
+if(adminMenuToggle) adminMenuToggle.addEventListener('click',function(ev){
+  ev.stopPropagation();
+  if(!adminMenu) return;
+  var willOpen=!adminMenu.classList.contains('open');
+  adminMenu.classList.toggle('open',willOpen);
+  adminMenuToggle.setAttribute('aria-expanded',willOpen?'true':'false');
+});
+document.addEventListener('click',function(ev){
+  if(adminMenu && adminMenu.classList.contains('open') && !adminMenu.contains(ev.target)) closeAdminMenuDropdown();
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape') closeAdminMenuDropdown();
+});
+Array.prototype.forEach.call(document.querySelectorAll('.admin-menu-link[data-target]'),function(link){
+  link.addEventListener('click',function(ev){
+    ev.preventDefault();
+    closeAdminMenuDropdown();
+    closeMenu();
+    if(!isAdminUser(currentUser)) return;
+    showDashboardView();
+    var el=$(link.getAttribute('data-target'));
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
 [['backToSiteTop',''],['backToSiteAdmin',''],['backToSiteUser','']].forEach(function(pair){
   var b=$(pair[0]); if(b) b.addEventListener('click',function(ev){ ev.preventDefault(); showPublicView(); });
 });
 function doLogout(){
   if(fbReady && fbAuth) fbAuth.signOut();
   currentUser=null;
+  updateAdminMenuVisibility(null);
   if(loginNavBtn) loginNavBtn.textContent='🔓 লগইন';
   showPublicView();
 }
@@ -1427,6 +1520,7 @@ if(forgotBtn) forgotBtn.addEventListener('click',function(){
 });
 if(fbReady) fbAuth.onAuthStateChanged(function(user){
   currentUser=user;
+  updateAdminMenuVisibility(user);
   if(loginNavBtn) loginNavBtn.textContent=user?'🔓 ড্যাশবোর্ড':'🔓 লগইন';
 });
 
