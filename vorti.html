@@ -368,6 +368,20 @@ footer ul a:hover{color:#fff}
 .marks-input{width:76px;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--ink);text-align:center}
 .pub-badge{display:inline-block;background:var(--emerald-soft);border:1px solid var(--gold-line);color:var(--emerald);font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
 .unpub-badge{display:inline-block;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+
+/* ===== শিক্ষক-কর্মচারী, বেতন, ছুটি, আয়-ব্যয়, প্রতিবেদন (ধাপ ৩) ===== */
+.pay-input{width:92px;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--ink);text-align:center}
+.pay-note{width:130px}
+.pend-badge{display:inline-block;background:#fef3c7;border:1px solid var(--gold-line);color:#92400e;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+.rej-badge{display:inline-block;background:#fee2e2;border:1px solid #fecaca;color:#b91c1c;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+.report-print{border:2px solid #064E3B;border-radius:14px;padding:26px 28px;max-width:900px;margin:0 auto;color:#111;background:#fff;font-family:"Noto Sans Bengali",sans-serif}
+.report-print h2{text-align:center;color:#064E3B;font-size:26px;margin:0}
+.report-print .r-sub{text-align:center;color:#444;margin:2px 0 0}
+.report-print .r-title{text-align:center;font-weight:800;font-size:19px;margin:14px 0 4px;text-decoration:underline}
+.report-print table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.report-print th,.report-print td{border:1px solid #999;padding:7px 9px;text-align:center}
+.report-print th{background:#eef5ef}
+.report-print td:first-child,.report-print th:first-child{text-align:left}
 #printArea{display:none}
 .receipt,.marksheet{border:2px solid #064E3B;border-radius:14px;padding:26px 28px;max-width:640px;margin:0 auto;color:#111;background:#fff;font-family:"Noto Sans Bengali",sans-serif}
 .receipt h2,.marksheet h2{text-align:center;color:#064E3B;font-size:26px;margin:0}
@@ -914,6 +928,132 @@ main section:nth-of-type(5){animation-delay:.24s}
         <div id="dueList" style="display:grid;gap:10px;margin-top:10px"></div>
       </div>
       <div class="dash-card">
+        <h3>👥 শিক্ষক-কর্মচারী</h3>
+        <p>শিক্ষক ও কর্মচারীদের তথ্য, পদবি ও মূল বেতন রাখুন। শুধু এডমিনের জন্য।</p>
+        <form id="staffForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <input type="hidden" id="staffEditId" value="">
+          <div class="field"><label for="staffName">নাম <span class="req">*</span></label><input id="staffName" required placeholder="শিক্ষক/কর্মচারীর নাম"></div>
+          <div class="field"><label for="staffRole">পদবি</label><input id="staffRole" list="staffRoleList" placeholder="যেমন: শিক্ষক"><datalist id="staffRoleList"><option value="পরিচালক"></option><option value="সহকারী পরিচালক"></option><option value="শিক্ষক"></option><option value="শিক্ষিকা"></option><option value="হাফেজ"></option><option value="মাওলানা"></option><option value="অফিস সহকারী"></option><option value="দপ্তরি"></option></datalist></div>
+          <div class="field"><label for="staffMobile">মোবাইল নম্বর (ঐচ্ছিক)</label><input id="staffMobile" type="tel" placeholder="যেমন: 01540653206"></div>
+          <div class="field"><label for="staffJoinDate">যোগদানের তারিখ (ঐচ্ছিক)</label><input id="staffJoinDate" type="date"></div>
+          <div class="field"><label for="staffSalary">মূল বেতন (টাকা)</label><input id="staffSalary" inputmode="numeric" placeholder="যেমন: ১২০০০"></div>
+          <div class="field"><label for="staffStatus">অবস্থা</label><select id="staffStatus"><option value="কর্মরত">কর্মরত</option><option value="চলে গেছেন">চলে গেছেন</option></select></div>
+          <p id="staffError" style="display:none;color:#b91c1c;font-weight:700"></p>
+          <div><button type="submit" class="btn btn-primary" id="staffSubmitBtn">➕ শিক্ষক-কর্মচারী যোগ করুন</button> <button type="button" class="btn btn-ghost" id="staffCancelEdit" style="display:none">বাতিল করুন</button> <span id="staffAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ সংরক্ষণ হয়েছে!</span></div>
+        </form>
+        <div style="margin-top:20px">
+          <h3 style="font-size:18px">শিক্ষক-কর্মচারীরা</h3>
+          <div style="display:grid;gap:12px;max-width:720px;margin-top:10px">
+            <div class="field"><label for="staffSearch">খুঁজুন (নাম / মোবাইল / আইডি)</label><input id="staffSearch" placeholder="নাম, মোবাইল বা আইডি লিখুন"></div>
+            <div class="field"><label for="staffStatusFilter">অবস্থা</label><select id="staffStatusFilter"><option value="কর্মরত">কর্মরত</option><option value="চলে গেছেন">চলে গেছেন</option><option value="">সব</option></select></div>
+          </div>
+          <p id="staffCount" style="font-weight:700;margin-top:12px">মোট ০ জন</p>
+          <p id="staffEmpty" style="color:var(--ink2)">এখনো কোনো শিক্ষক-কর্মচারী যোগ হয়নি।</p>
+          <div id="staffList" style="display:grid;gap:10px;margin-top:10px"></div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h3>💼 বেতন হিসাব</h3>
+        <p>মাস বেছে সবার বেতন হিসাব করুন — মূল বেতন, বোনাস, কর্তন ও অগ্রিম কর্তন। শুধু এডমিনের জন্য।</p>
+        <div style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="payrollMonth">মাস</label><input id="payrollMonth" type="month"></div>
+        </div>
+        <p id="payrollEmpty" style="color:var(--ink2);margin-top:12px">আগে শিক্ষক-কর্মচারীর তালিকায় কর্মরত শিক্ষক-কর্মচারী যোগ করুন।</p>
+        <div id="payrollTable"></div>
+        <p id="payrollTotals" style="font-weight:800;font-size:17px;margin-top:14px"></p>
+        <p id="payrollError" style="display:none;color:#b91c1c;font-weight:700;margin-top:10px"></p>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn-primary" id="payrollSave">💾 সব সেভ করুন</button>
+          <span id="payrollMsg" style="color:var(--emerald);font-weight:700;display:none"></span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h3>🌴 ছুটি</h3>
+        <p>শিক্ষক-কর্মচারীদের ছুটির আবেদন, অনুমোদন ও বাকি ছুটির হিসাব। শুধু এডমিনের জন্য।</p>
+        <form id="leaveForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="leaveStaff">শিক্ষক-কর্মচারী</label><select id="leaveStaff"><option value="">— শিক্ষক-কর্মচারী বাছুন —</option></select></div>
+          <div class="field"><label for="leaveType">ছুটির ধরন</label><select id="leaveType"><option value="নৈমিত্তিক">নৈমিত্তিক</option><option value="অসুস্থতা">অসুস্থতা</option><option value="মাতৃত্বকালীন">মাতৃত্বকালীন</option><option value="বিনা বেতনে">বিনা বেতনে</option><option value="অন্যান্য">অন্যান্য</option></select></div>
+          <div class="field"><label for="leaveFrom">শুরুর তারিখ</label><input id="leaveFrom" type="date" required></div>
+          <div class="field"><label for="leaveTo">শেষের তারিখ</label><input id="leaveTo" type="date" required></div>
+          <p id="leaveDays" style="font-weight:700;margin:0">মোট: ০ দিন</p>
+          <div class="field"><label for="leaveReason">কারণ (ঐচ্ছিক)</label><input id="leaveReason" placeholder="ছুটির কারণ"></div>
+          <p id="leaveError" style="display:none;color:#b91c1c;font-weight:700"></p>
+          <div><button type="submit" class="btn btn-primary">➕ ছুটির আবেদন যোগ করুন</button> <span id="leaveAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ আবেদন যোগ হয়েছে!</span></div>
+        </form>
+        <div style="margin-top:20px">
+          <h3 style="font-size:18px">ছুটির আবেদনসমূহ</h3>
+          <p id="leaveEmpty" style="color:var(--ink2)">এখনো কোনো ছুটির আবেদন নেই।</p>
+          <div id="leaveList" style="display:grid;gap:10px;margin-top:10px"></div>
+        </div>
+        <div style="margin-top:24px">
+          <h3 style="font-size:18px">বাকি ছুটির হিসাব (চলতি বছর)</h3>
+          <div id="leaveBalance" style="display:grid;gap:10px;margin-top:10px"></div>
+          <div style="display:grid;gap:12px;max-width:720px;margin-top:16px">
+            <p style="font-weight:700;margin:0">বছরে ছুটির সীমা (দিন)</p>
+            <div class="field"><label for="leaveLimitCasual">নৈমিত্তিক</label><input id="leaveLimitCasual" inputmode="numeric"></div>
+            <div class="field"><label for="leaveLimitSick">অসুস্থতা</label><input id="leaveLimitSick" inputmode="numeric"></div>
+            <div class="field"><label for="leaveLimitMaternity">মাতৃত্বকালীন</label><input id="leaveLimitMaternity" inputmode="numeric"></div>
+            <p style="color:var(--ink2);font-size:13.5px;margin:0">বিনা বেতনে ও অন্যান্য ছুটির কোনো সীমা নেই।</p>
+            <div><button type="button" class="btn btn-primary" id="leaveLimitsSave">💾 সীমা সংরক্ষণ করুন</button> <span id="leaveLimitsMsg" style="color:var(--emerald);font-weight:700;display:none">✓ সীমা সংরক্ষণ হয়েছে!</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h3>💵 আয়-ব্যয়</h3>
+        <p>মাদ্রাসার আয়-ব্যয়ের পূর্ণ হিসাব এক জায়গায়। শুধু এডমিনের জন্য।</p>
+        <div style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="accMonth">মাস</label><input id="accMonth" type="month"></div>
+        </div>
+        <div class="sum-grid">
+          <div class="sum-card"><b id="accIncome">৳০</b><span>এই মাসের আয়</span></div>
+          <div class="sum-card"><b id="accExpense">৳০</b><span>এই মাসের ব্যয়</span></div>
+          <div class="sum-card"><b id="accBalance">৳০</b><span>এই মাসের অবশিষ্ট</span></div>
+          <div class="sum-card"><b id="accTotalBalance">৳০</b><span>সর্বমোট ব্যালান্স</span></div>
+        </div>
+        <p id="accCapNote" style="display:none;color:#b91c1c;font-weight:700;margin-top:10px"></p>
+        <div id="accBreakdown" style="margin-top:16px"></div>
+        <form id="accForm" style="display:grid;gap:12px;max-width:720px;margin-top:20px">
+          <input type="hidden" id="accType" value="আয়">
+          <div>
+            <p style="font-weight:700;margin:0 0 8px">ধরন</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary" id="accTypeIncome">+ আয়</button>
+              <button type="button" class="btn btn-ghost" id="accTypeExpense">− ব্যয়</button>
+            </div>
+          </div>
+          <div class="field"><label for="accCategory">খাত</label><input id="accCategory" list="accCatList" placeholder="যেমন: অনুদান/দান"><datalist id="accCatList"></datalist></div>
+          <div class="field"><label for="accAmount">পরিমাণ (টাকা)</label><input id="accAmount" inputmode="numeric" placeholder="যেমন: ৫০০০"></div>
+          <div class="field"><label for="accDate">তারিখ</label><input id="accDate" type="date" required></div>
+          <div class="field"><label for="accNote">মন্তব্য (ঐচ্ছিক)</label><input id="accNote" placeholder="ঐচ্ছিক"></div>
+          <p style="color:var(--ink2);font-size:14px;margin:0">ফি আদায় ও বেতন স্বয়ংক্রিয়ভাবে হিসাব হয় — এখানে শুধু অন্য আয়-ব্যয় লিখুন।</p>
+          <p id="accError" style="display:none;color:#b91c1c;font-weight:700"></p>
+          <div><button type="submit" class="btn btn-primary">➕ হিসাব যোগ করুন</button> <span id="accAddedMsg" style="color:var(--emerald);font-weight:700;display:none">✓ হিসাব যোগ হয়েছে!</span></div>
+        </form>
+        <div style="margin-top:20px">
+          <h3 style="font-size:18px">এই মাসের ভাউচার</h3>
+          <p id="accVoucherEmpty" style="color:var(--ink2)">এই মাসে কোনো হিসাব নেই।</p>
+          <div id="accVoucherList" style="display:grid;gap:10px;margin-top:10px"></div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h3>📈 প্রতিবেদন</h3>
+        <p>শিক্ষার্থী, ফলাফল, বকেয়া, ফি, আয়-ব্যয় ও বেতনের প্রতিবেদন — প্রিন্ট বা Excel (CSV) ডাউনলোড করুন। শুধু এডমিনের জন্য।</p>
+        <div style="display:grid;gap:12px;max-width:720px;margin-top:12px">
+          <div class="field"><label for="reportType">প্রতিবেদনের ধরন</label><select id="reportType"><option value="students">শিক্ষার্থী তালিকা</option><option value="classCount">শ্রেণি অনুযায়ী শিক্ষার্থী সংখ্যা</option><option value="merit">মেধা তালিকা</option><option value="dues">বকেয়া শিক্ষার্থী</option><option value="feeCollection">ফি আদায়</option><option value="accounts">আয়-ব্যয়</option><option value="staffList">শিক্ষক-কর্মচারী তালিকা</option><option value="payroll">মাসের বেতন</option></select></div>
+          <div class="field" id="reportClassWrap"><label for="reportClass">শ্রেণি</label><select id="reportClass"><option value="">সব শ্রেণি</option></select></div>
+          <div class="field" id="reportExamWrap" style="display:none"><label for="reportExam">পরীক্ষা</label><select id="reportExam"><option value="">— পরীক্ষা বাছুন —</option></select></div>
+          <div class="field" id="reportMonthWrap" style="display:none"><label for="reportMonth">মাস</label><input id="reportMonth" type="month"></div>
+          <div class="field" id="reportYearWrap" style="display:none"><label for="reportYear">বছর</label><select id="reportYear"></select></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="reportBtn">প্রতিবেদন দেখুন</button>
+            <button type="button" class="btn btn-ghost" id="reportPrintBtn">🖨️ প্রিন্ট</button>
+            <button type="button" class="btn btn-ghost" id="reportCsvBtn">⬇️ Excel (CSV)</button>
+          </div>
+        </div>
+        <p id="reportMeta" style="font-weight:800;font-size:17px;margin-top:16px"></p>
+        <div id="reportTable"></div>
+      </div>
+      <div class="dash-card">
         <h3>🖼️ সাইটের ছবি বদলান</h3>
         <p>logo / banner / building / classroom / class-1 / class-2 / slate-1 / slate-2 — যেকোনো ছবি বদলাতে পারেন।</p>
         <form id="sitePhotoForm" style="display:grid;gap:12px;max-width:720px;margin-top:12px">
@@ -1288,7 +1428,7 @@ function loadAdminData(){
     body.innerHTML=''; snap.forEach(function(doc){ var d=doc.data()||{}; var tr=document.createElement('tr'); var waUrl=(d.status==='উপস্থিত')?buildAttWhatsUrl(d.personName||'', d.date||'', d.guardianMobile||''):''; tr.innerHTML='<td>'+esc(d.personName||'')+'</td><td>'+esc(d.personType||'')+'</td><td>'+esc(d.date||'')+'</td><td>'+esc(d.status||'')+'</td><td>'+esc(d.note||'')+'</td><td>'+(waUrl?'<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+waUrl+'">💬</a>':'—')+'</td>'; body.appendChild(tr); });
   }).catch(function(){});
   loadNotices(); loadGalleryPhotos(); loadAdminNotices(); loadFeeRecords();
-  loadStudents(); loadDashSummary(); initClsAtt(); loadFeeStructures(); loadExams();
+  loadStudents(); loadDashSummary(); initClsAtt(); loadFeeStructures(); loadExams(); loadPhase3();
 }
 var noticeForm=$('adminNoticeForm');
 if(noticeForm) noticeForm.addEventListener('submit',function(ev){
@@ -2922,6 +3062,941 @@ renderExamSubjects(defaultExamSubjects());
 renderFeeStructItems(defaultFeeStructItems());
 feeStructDirty=false;
 
+
+/* ===== শিক্ষক-কর্মচারী, বেতন, ছুটি, আয়-ব্যয়, প্রতিবেদন (ধাপ ৩) ===== */
+var adminStaff=[], payrollDocs=[], leaveRecords=[], accountEntries=[], allFeeRecs=[];
+var leaveLimits={ 'নৈমিত্তিক':10, 'অসুস্থতা':14, 'মাতৃত্বকালীন':180 };
+var p3Caps={fee:false,payroll:false,accounts:false};
+var lastReport=null;
+var LEAVE_TYPES=['নৈমিত্তিক','অসুস্থতা','মাতৃত্বকালীন','বিনা বেতনে','অন্যান্য'];
+var ACC_INCOME_CATS=['অনুদান/দান','ভর্তি ফি','অন্যান্য আয়'];
+var ACC_EXPENSE_CATS=['বিদ্যুৎ ও পানি','কাগজ ও ছাপা','মেরামত','যাতায়াত','অন্যান্য ব্যয়'];
+function parseAmountInput(raw){
+  var s=bnDigitsToNum(String(raw==null?'':raw)).trim().replace(/−/g,'-');
+  if(s==='') return 0;
+  if(!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+  return Number(s);
+}
+function nextStaffId(staff){
+  var used={};
+  (staff||[]).forEach(function(s){ if(s.staffId) used[s.staffId]=1; });
+  var n=(staff||[]).length+1, id;
+  do{ id='T-'+('00'+n).slice(-3); n++; }while(used[id]);
+  return id;
+}
+function filterStaff(list,search,status){
+  var q=bnDigitsToNum(String(search||'').trim().toLowerCase());
+  return (list||[]).filter(function(s){
+    if(status && s.status!==status) return false;
+    if(q){
+      var hay=bnDigitsToNum(((s.name||'')+' '+(s.mobile||'')+' '+(s.staffId||'')).toLowerCase());
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+}
+function staffGreetWhatsUrl(s){
+  var num=normaliseBdMobile(s.mobile||'');
+  if(!num) return '';
+  var msg='আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ 🌸\n\n*আল-ঈমান ইসলামিক একাডেমি* 🕌\nমাটিরাঙ্গা, খাগড়াছড়ি\n\nসম্মানিত '+(s.name||'শিক্ষক')+',\n';
+  return 'https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+}
+function activeStaff(){
+  return adminStaff.filter(function(s){ return s.status==='কর্মরত'; });
+}
+function payrollNet(row){
+  row=row||{};
+  return (Number(row.base)||0)+(Number(row.bonus)||0)-(Number(row.deduction)||0)-(Number(row.advance)||0);
+}
+function payrollTotals(rows){
+  var net=0, paid=0;
+  (rows||[]).forEach(function(r){
+    var n=payrollNet(r);
+    net+=n;
+    if(r.paid) paid+=n;
+  });
+  return {net:net,paid:paid,balance:net-paid};
+}
+function findPayrollDoc(docs,month,staffId){
+  var found=null;
+  (docs||[]).forEach(function(d){ if(d.month===month&&d.staffId===staffId) found=d; });
+  return found;
+}
+function buildPayrollRows(staff,payroll,month){
+  return (staff||[]).filter(function(s){ return s.status==='কর্মরত'; }).map(function(s){
+    var saved=findPayrollDoc(payroll,month,s.staffId);
+    if(saved){
+      return {staffId:s.staffId,staffName:s.name||'',role:s.role||'',mobile:s.mobile||'',docId:saved.id||'',
+        base:Number(saved.base)||0,bonus:Number(saved.bonus)||0,deduction:Number(saved.deduction)||0,
+        advance:Number(saved.advance)||0,paid:!!saved.paid,paidDate:saved.paidDate||'',note:saved.note||''};
+    }
+    return {staffId:s.staffId,staffName:s.name||'',role:s.role||'',mobile:s.mobile||'',docId:'',
+      base:Number(s.baseSalary)||0,bonus:0,deduction:0,advance:0,paid:false,paidDate:'',note:''};
+  });
+}
+function salaryWhatsUrl(staff,row,month){
+  var num=normaliseBdMobile((staff&&staff.mobile)||'');
+  if(!num) return '';
+  var msg=buildGuardianMsg({name:(staff&&staff.name)||'শিক্ষক',rec:'teacher',type:'salary',detail:monthLabelBn(month),amt:bnNum(String(payrollNet(row)))});
+  if(!msg) return '';
+  return 'https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+}
+function salarySlipHtml(staff,row,month){
+  var net=payrollNet(row);
+  return '<div class="receipt">'
+    +'<h2>আল-ঈমান ইসলামিক একাডেমি</h2>'
+    +'<p class="r-sub">মাটিরাঙ্গা, খাগড়াছড়ি</p>'
+    +'<p class="r-title">বেতনের রসিদ</p>'
+    +'<table>'
+    +'<tr><td>নাম</td><td>'+esc((staff&&staff.name)||row.staffName||'—')+'</td></tr>'
+    +'<tr><td>পদবি</td><td>'+esc((staff&&staff.role)||row.role||'—')+'</td></tr>'
+    +'<tr><td>আইডি</td><td>'+esc(row.staffId||(staff&&staff.staffId)||'—')+'</td></tr>'
+    +'<tr><td>মাস</td><td>'+esc(monthLabelBn(month))+'</td></tr>'
+    +'<tr><td>মূল বেতন</td><td>৳'+bnNum(String(Number(row.base)||0))+'</td></tr>'
+    +'<tr><td>বোনাস</td><td>৳'+bnNum(String(Number(row.bonus)||0))+'</td></tr>'
+    +'<tr><td>কর্তন</td><td>৳'+bnNum(String(Number(row.deduction)||0))+'</td></tr>'
+    +'<tr><td>অগ্রিম কর্তন</td><td>৳'+bnNum(String(Number(row.advance)||0))+'</td></tr>'
+    +'<tr><td>নিট বেতন</td><td><b>৳'+bnNum(String(net))+'</b></td></tr>'
+    +'<tr><td>কথায়</td><td>'+esc(bnAmountWords(net))+' টাকা মাত্র</td></tr>'
+    +'</table>'
+    +'<div class="r-sign"><div>গ্রহণকারীর স্বাক্ষর</div><div>প্রদানকারীর স্বাক্ষর</div></div>'
+    +'</div>';
+}
+function leaveDays(fromDate,toDate){
+  var a=String(fromDate||'').split('-'), b=String(toDate||'').split('-');
+  if(a.length!==3||b.length!==3) return 0;
+  var d1=Date.UTC(+a[0],+a[1]-1,+a[2]), d2=Date.UTC(+b[0],+b[1]-1,+b[2]);
+  if(isNaN(d1)||isNaN(d2)||d2<d1) return 0;
+  return Math.round((d2-d1)/86400000)+1;
+}
+function leaveBalance(staff,records,limits,year){
+  limits=limits||{};
+  return (staff||[]).filter(function(s){ return s.status==='কর্মরত'; }).map(function(s){
+    var types={};
+    LEAVE_TYPES.forEach(function(t){
+      var used=0;
+      (records||[]).forEach(function(r){
+        if(r.staffId===s.staffId&&r.type===t&&r.status==='অনুমোদিত'&&+String(r.fromDate||'').slice(0,4)===year){
+          used+=Number(r.days)||leaveDays(r.fromDate,r.toDate);
+        }
+      });
+      var limit=(limits[t]!=null)?Number(limits[t]):null;
+      types[t]={used:used,limit:limit,remaining:(limit==null?null:limit-used)};
+    });
+    return {staffId:s.staffId,staffName:s.name||'',types:types};
+  });
+}
+function nextVoucherNo(entries){
+  var used={}, max=0;
+  (entries||[]).forEach(function(e){
+    if(e.voucherNo) used[e.voucherNo]=1;
+    var m=/^V-(\d+)$/.exec(String(e.voucherNo||''));
+    if(m) max=Math.max(max,+m[1]);
+  });
+  var n=Math.max(max,(entries||[]).length)+1, v;
+  do{ v='V-'+('000'+n).slice(-4); n++; }while(used[v]);
+  return v;
+}
+function calcAccounts(feeRecs,payroll,manual,month){
+  var monthFee=0,totalFee=0,monthSalary=0,totalSalary=0;
+  var incomeCats={}, expenseCats={};
+  function addCat(map,cat,amt){ cat=cat||'অন্যান্য'; map[cat]=(map[cat]||0)+amt; }
+  (feeRecs||[]).forEach(function(r){
+    var amt=Number(r.amount)||0;
+    totalFee+=amt;
+    if(monthKeyOf(r.date)===month){ monthFee+=amt; addCat(incomeCats,'ফি আদায়',amt); }
+  });
+  (payroll||[]).forEach(function(p){
+    if(!p.paid) return;
+    var net=(p.net!=null)?Number(p.net):payrollNet(p);
+    totalSalary+=net;
+    if(p.month===month){ monthSalary+=net; addCat(expenseCats,'বেতন',net); }
+  });
+  var monthManualIn=0,totalManualIn=0,monthManualOut=0,totalManualOut=0;
+  (manual||[]).forEach(function(e){
+    var amt=Number(e.amount)||0;
+    if(e.type==='আয়'){
+      totalManualIn+=amt;
+      if(monthKeyOf(e.date)===month){ monthManualIn+=amt; addCat(incomeCats,e.category,amt); }
+    } else if(e.type==='ব্যয়'){
+      totalManualOut+=amt;
+      if(monthKeyOf(e.date)===month){ monthManualOut+=amt; addCat(expenseCats,e.category,amt); }
+    }
+  });
+  var monthIncome=monthFee+monthManualIn;
+  var monthExpense=monthSalary+monthManualOut;
+  function catList(map){
+    return Object.keys(map).map(function(k){ return {category:k,amount:map[k]}; })
+      .sort(function(a,b){ return b.amount-a.amount; });
+  }
+  return {
+    monthIncome:monthIncome,monthExpense:monthExpense,monthBalance:monthIncome-monthExpense,
+    totalBalance:(totalFee+totalManualIn)-(totalSalary+totalManualOut),
+    monthFee:monthFee,monthSalary:monthSalary,
+    incomeCats:catList(incomeCats),expenseCats:catList(expenseCats)
+  };
+}
+function buildVoucherList(feeRecs,payroll,manual,month){
+  var out=[];
+  (manual||[]).forEach(function(e){
+    if(monthKeyOf(e.date)!==month) return;
+    out.push({date:e.date||'',kind:'manual',id:e.id||'',voucherNo:e.voucherNo||'',
+      label:e.category||'—',sub:(e.voucherNo?e.voucherNo+' • ':'')+(e.note||''),
+      amount:(e.type==='আয়'?1:-1)*(Number(e.amount)||0)});
+  });
+  (feeRecs||[]).forEach(function(r){
+    if(monthKeyOf(r.date)!==month) return;
+    out.push({date:r.date||'',kind:'fee',id:r.id||'',voucherNo:'',
+      label:'ফি আদায় · স্বয়ংক্রিয়',sub:(r.studentName||'')+(r.studentClass?' ('+r.studentClass+')':''),
+      amount:Number(r.amount)||0});
+  });
+  (payroll||[]).forEach(function(p){
+    if(!p.paid||p.month!==month) return;
+    var net=(p.net!=null)?Number(p.net):payrollNet(p);
+    out.push({date:p.paidDate||(month+'-01'),kind:'payroll',id:p.id||'',voucherNo:'',
+      label:'বেতন · স্বয়ংক্রিয়',sub:p.staffName||'',amount:-net});
+  });
+  out.sort(function(a,b){
+    if(a.date!==b.date) return a.date<b.date?1:-1;
+    return (a.label||'')<(b.label||'')?-1:1;
+  });
+  return out;
+}
+function reportStudents(ctx){
+  var rows=sortStudents((ctx.students||[]).filter(function(s){
+    return !ctx.className||s.className===ctx.className;
+  }));
+  return {title:'শিক্ষার্থী তালিকা'+(ctx.className?' — '+ctx.className:' (সব শ্রেণি)'),
+    headers:['আইডি','নাম','শ্রেণি','রোল','অভিভাবক','মোবাইল','অবস্থা'],
+    rows:rows.map(function(s){
+      return [s.studentId||'',s.name||'',s.className||'',bnNum(String(s.roll||'')),s.guardianName||'',bnNum(s.guardianMobile||''),s.status||''];
+    })};
+}
+function reportClassCount(ctx){
+  var byClass={};
+  (ctx.students||[]).forEach(function(s){
+    if(s.status!=='অধ্যয়নরত') return;
+    var c=s.className||'শ্রেণি নেই';
+    if(!byClass[c]) byClass[c]={className:c,boys:0,girls:0,total:0};
+    if(s.gender==='ছেলে') byClass[c].boys++;
+    if(s.gender==='মেয়ে') byClass[c].girls++;
+    byClass[c].total++;
+  });
+  var list=Object.keys(byClass).sort().map(function(k){ return byClass[k]; });
+  var tb=0,tg=0,tt=0;
+  var rows=list.map(function(c){
+    tb+=c.boys; tg+=c.girls; tt+=c.total;
+    return [c.className,bnNum(String(c.boys)),bnNum(String(c.girls)),bnNum(String(c.total))];
+  });
+  rows.push(['সর্বমোট',bnNum(String(tb)),bnNum(String(tg)),bnNum(String(tt))]);
+  return {title:'শ্রেণি অনুযায়ী শিক্ষার্থী সংখ্যা',headers:['শ্রেণি','ছেলে','মেয়ে','মোট'],rows:rows};
+}
+function reportMerit(ctx){
+  var ranked=rankExamRows((ctx.results||[]).map(function(r){ return Object.assign({},r); }));
+  return {title:'মেধা তালিকা — '+((ctx.exam&&ctx.exam.name)||'')+(ctx.className?' — '+ctx.className:''),
+    headers:['মেধাক্রম','নাম','রোল','মোট','শতকরা','গ্রেড'],
+    rows:ranked.map(function(r){
+      return [bnNum(String(r.position||'')),r.studentName||'',bnNum(String(r.roll||'')),
+        bnNum(String(r.total||0))+'/'+bnNum(String(r.fullTotal||0)),bnNum(String(r.percent||0))+'%',r.grade||''];
+    })};
+}
+function reportDues(ctx){
+  var res=ctx.dues||{rows:[]};
+  var rows=(res.rows||[]).filter(function(r){ return r.due>0; }).map(function(r){
+    return [r.student.name||'',r.student.className||'',bnNum(String(r.expected)),bnNum(String(r.paid)),bnNum(String(r.due))];
+  });
+  rows.push(['মোট','','','',bnNum(String(res.totalDue||0))]);
+  return {title:'বকেয়া শিক্ষার্থী — '+bnNum(String(ctx.year||'')),headers:['নাম','শ্রেণি','মোট ফি','জমা','বকেয়া'],rows:rows};
+}
+function reportFeeCollection(ctx){
+  var recs=(ctx.feeRecs||[]).filter(function(r){ return monthKeyOf(r.date)===ctx.month; })
+    .slice().sort(function(a,b){ return (a.date||'')<(b.date||'')?-1:1; });
+  var total=0;
+  var rows=recs.map(function(r){
+    total+=Number(r.amount)||0;
+    return [bnDateStr(r.date||''),r.studentName||'',r.studentClass||'',feeTypeLabel(r.type||'fee-monthly'),r.detail||'',bnNum(String(Number(r.amount)||0))];
+  });
+  rows.push(['মোট','','','','',bnNum(String(total))]);
+  return {title:'ফি আদায় — '+monthLabelBn(ctx.month),headers:['তারিখ','শিক্ষার্থী','শ্রেণি','ধরন','বিবরণ','পরিমাণ'],rows:rows};
+}
+function reportAccounts(ctx){
+  var acc=calcAccounts(ctx.feeRecs,ctx.payroll,ctx.manual,ctx.month);
+  var rows=[];
+  acc.incomeCats.forEach(function(c){ rows.push([c.category,bnNum(String(c.amount)),'']); });
+  acc.expenseCats.forEach(function(c){ rows.push([c.category,'',bnNum(String(c.amount))]); });
+  rows.push(['মোট',bnNum(String(acc.monthIncome)),bnNum(String(acc.monthExpense))]);
+  rows.push(['অবশিষ্ট',bnNum(String(acc.monthBalance)),'']);
+  return {title:'আয়-ব্যয় — '+monthLabelBn(ctx.month),headers:['খাত','আয়','ব্যয়'],rows:rows};
+}
+function reportStaffList(ctx){
+  var rows=(ctx.staff||[]).slice().sort(function(a,b){ return (a.staffId||'')<(b.staffId||'')?-1:1; }).map(function(s){
+    return [s.staffId||'',s.name||'',s.role||'',bnNum(s.mobile||''),
+      s.joinDate?bnDateStr(s.joinDate):'',bnNum(String(Number(s.baseSalary)||0)),s.status||''];
+  });
+  return {title:'শিক্ষক-কর্মচারী তালিকা',headers:['আইডি','নাম','পদবি','মোবাইল','যোগদান','মূল বেতন','অবস্থা'],rows:rows};
+}
+function reportPayroll(ctx){
+  var docs=(ctx.payroll||[]).filter(function(p){ return p.month===ctx.month; })
+    .slice().sort(function(a,b){ return (a.staffId||'')<(b.staffId||'')?-1:1; });
+  var roleOf={};
+  (ctx.staff||[]).forEach(function(s){ roleOf[s.staffId]=s.role||''; });
+  var totalNet=0;
+  var rows=docs.map(function(p){
+    var net=(p.net!=null)?Number(p.net):payrollNet(p);
+    totalNet+=net;
+    return [p.staffName||'',roleOf[p.staffId]||'',bnNum(String(Number(p.base)||0)),bnNum(String(Number(p.bonus)||0)),
+      bnNum(String(Number(p.deduction)||0)),bnNum(String(Number(p.advance)||0)),bnNum(String(net)),p.paid?'হ্যাঁ':'না'];
+  });
+  rows.push(['মোট','','','','','',bnNum(String(totalNet)),'']);
+  return {title:'মাসের বেতন — '+monthLabelBn(ctx.month),
+    headers:['নাম','পদবি','মূল বেতন','বোনাস','কর্তন','অগ্রিম','নিট','পরিশোধিত কিনা'],rows:rows};
+}
+function buildReport(type,ctx){
+  ctx=ctx||{};
+  if(type==='classCount') return reportClassCount(ctx);
+  if(type==='merit') return reportMerit(ctx);
+  if(type==='dues') return reportDues(ctx);
+  if(type==='feeCollection') return reportFeeCollection(ctx);
+  if(type==='accounts') return reportAccounts(ctx);
+  if(type==='staffList') return reportStaffList(ctx);
+  if(type==='payroll') return reportPayroll(ctx);
+  return reportStudents(ctx);
+}
+function csvEscape(v){
+  var s=String(v==null?'':v);
+  if(/[",\n\r]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function csvOfReport(report){
+  var lines=[report.headers.map(csvEscape).join(',')];
+  (report.rows||[]).forEach(function(r){ lines.push(r.map(csvEscape).join(',')); });
+  return lines.join('\r\n');
+}
+function reportTableHtml(report){
+  if(!report.rows.length) return '<p style="color:var(--ink2);margin-top:10px">এই প্রতিবেদনে কোনো তথ্য নেই।</p>';
+  return '<div class="reg-wrap"><table class="reg-table"><thead><tr>'
+    +report.headers.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')
+    +'</tr></thead><tbody>'
+    +report.rows.map(function(r){
+      return '<tr>'+r.map(function(c){ return '<td>'+esc(c)+'</td>'; }).join('')+'</tr>';
+    }).join('')
+    +'</tbody></table></div>';
+}
+function reportPrintHtml(report){
+  return '<div class="report-print">'
+    +'<h2>আল-ঈমান ইসলামিক একাডেমি</h2>'
+    +'<p class="r-sub">মাটিরাঙ্গা, খাগড়াছড়ি</p>'
+    +'<p class="r-title">'+esc(report.title)+'</p>'
+    +'<p class="r-sub">প্রতিবেদনের তারিখ: '+esc(bnDateStr(todayIso()))+'</p>'
+    +'<table><thead><tr>'+report.headers.map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr></thead><tbody>'
+    +report.rows.map(function(r){
+      return '<tr>'+r.map(function(c){ return '<td>'+esc(c)+'</td>'; }).join('')+'</tr>';
+    }).join('')
+    +'</tbody></table></div>';
+}
+/* ----- ধাপ ৩ ডেটা লোড ----- */
+function loadStaff(){
+  if(!fbReady) return Promise.resolve();
+  return fbDb.collection('staff').orderBy('createdAt','asc').limit(500).get().then(function(snap){
+    adminStaff=[];
+    snap.forEach(function(doc){ var d=doc.data()||{}; adminStaff.push({id:doc.id,staffId:d.staffId||'',name:d.name||'',role:d.role||'',mobile:d.mobile||'',joinDate:d.joinDate||'',baseSalary:Number(d.baseSalary)||0,status:d.status||'কর্মরত'}); });
+    renderStaffList(); fillLeaveStaff(); renderPayrollTable(); renderLeaveBalance();
+  }).catch(function(){ renderStaffList(); });
+}
+function loadPayrollAll(){
+  if(!fbReady) return Promise.resolve();
+  return fbDb.collection('payroll').limit(2000).get().then(function(snap){
+    payrollDocs=[];
+    snap.forEach(function(doc){ var d=doc.data()||{}; payrollDocs.push({id:doc.id,month:d.month||'',staffId:d.staffId||'',staffName:d.staffName||'',base:Number(d.base)||0,bonus:Number(d.bonus)||0,deduction:Number(d.deduction)||0,advance:Number(d.advance)||0,net:(d.net!=null?Number(d.net):null),paid:!!d.paid,paidDate:d.paidDate||'',note:d.note||''}); });
+    p3Caps.payroll=(snap.size>=2000);
+    renderPayrollTable(); renderAccounts();
+  }).catch(function(){});
+}
+function loadLeave(){
+  if(!fbReady) return Promise.resolve();
+  return fbDb.collection('leave_records').orderBy('createdAt','desc').limit(1000).get().then(function(snap){
+    leaveRecords=[];
+    snap.forEach(function(doc){ var d=doc.data()||{}; leaveRecords.push({id:doc.id,staffId:d.staffId||'',staffName:d.staffName||'',type:d.type||'',fromDate:d.fromDate||'',toDate:d.toDate||'',days:Number(d.days)||0,reason:d.reason||'',status:d.status||'অপেক্ষমাণ'}); });
+    renderLeaveList(); renderLeaveBalance();
+  }).catch(function(){ renderLeaveList(); });
+}
+function loadAppSettings(){
+  if(!fbReady) return Promise.resolve();
+  return fbDb.collection('app_settings').doc('leaveLimits').get().then(function(doc){
+    if(doc.exists){
+      var d=doc.data()||{};
+      if(d.value) leaveLimits=d.value;
+    }
+    fillLeaveLimitInputs(); renderLeaveBalance();
+  }).catch(function(){ fillLeaveLimitInputs(); });
+}
+function loadAccountEntries(){
+  if(!fbReady) return Promise.resolve();
+  return fbDb.collection('accounts').orderBy('date','desc').limit(2000).get().then(function(snap){
+    accountEntries=[];
+    snap.forEach(function(doc){ var d=doc.data()||{}; accountEntries.push({id:doc.id,type:d.type||'',category:d.category||'',amount:Number(d.amount)||0,date:d.date||'',note:d.note||'',voucherNo:d.voucherNo||''}); });
+    p3Caps.accounts=(snap.size>=2000);
+    renderAccounts();
+  }).catch(function(){});
+}
+function loadAllFeeRecs(){
+  if(!fbReady) return Promise.resolve();
+  return fbDb.collection('fee_records').orderBy('date','desc').limit(2000).get().then(function(snap){
+    allFeeRecs=[];
+    snap.forEach(function(doc){ var d=doc.data()||{}; allFeeRecs.push({id:doc.id,studentName:d.studentName||'',studentClass:d.studentClass||'',studentId:d.studentId||'',guardianMobile:d.guardianMobile||'',type:d.type||'fee-monthly',detail:d.detail||'',amount:Number(d.amount)||0,date:d.date||''}); });
+    p3Caps.fee=(snap.size>=2000);
+    renderAccounts();
+  }).catch(function(){});
+}
+function loadPhase3(){
+  loadStaff(); loadPayrollAll(); loadLeave(); loadAppSettings(); loadAccountEntries(); loadAllFeeRecs();
+  fillReportControls();
+}
+/* ----- শিক্ষক-কর্মচারী UI ----- */
+function renderStaffList(){
+  var list=$('staffList'); if(!list) return;
+  var search=$('staffSearch')?$('staffSearch').value:'';
+  var status=$('staffStatusFilter')?$('staffStatusFilter').value:'কর্মরত';
+  var rows=filterStaff(adminStaff,search,status).slice().sort(function(a,b){ return (a.staffId||'')<(b.staffId||'')?-1:1; });
+  var cnt=$('staffCount'); if(cnt) cnt.textContent='মোট '+bnNum(String(rows.length))+' জন';
+  var empty=$('staffEmpty');
+  if(!rows.length){
+    list.innerHTML='';
+    if(empty){ empty.style.display='block'; empty.textContent=adminStaff.length?'খোঁজার সঙ্গে মিলে এমন শিক্ষক-কর্মচারী নেই।':'এখনো কোনো শিক্ষক-কর্মচারী যোগ হয়নি।'; }
+    return;
+  }
+  if(empty) empty.style.display='none';
+  list.innerHTML=rows.map(function(s){
+    var wa=staffGreetWhatsUrl(s);
+    var mob=s.mobile?('<a href="tel:+88'+esc(String(s.mobile).replace(/\D/g,'').slice(-11))+'">'+esc(bnNum(s.mobile))+'</a>'):'—';
+    return '<div class="stu-row"><div class="stu-info"><b>'+esc(s.name||'—')+'</b> <span style="color:var(--muted);font-size:13.5px;font-weight:700">'+esc(s.staffId||'')+'</span><br><span class="stu-sub">'
+      +esc(s.role||'পদবি নেই')+(s.status==='চলে গেছেন'?' • চলে গেছেন':'')+(s.joinDate?' • যোগদান: '+esc(bnDateStr(s.joinDate)):'')
+      +'<br>মোবাইল: '+mob+' • মূল বেতন ৳'+bnNum(String(Number(s.baseSalary)||0))+'</span></div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap">'+(wa?'<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+wa+'">💬</a>':'')
+      +'<button type="button" class="btn btn-ghost btn-sm" data-staff-edit="'+esc(s.id)+'">✏️</button>'
+      +'<button type="button" class="btn btn-ghost btn-sm" data-staff-del="'+esc(s.id)+'">🗑️</button></div></div>';
+  }).join('');
+  Array.prototype.forEach.call(list.querySelectorAll('[data-staff-edit]'),function(btn){
+    btn.addEventListener('click',function(){ startEditStaff(btn.getAttribute('data-staff-edit')); });
+  });
+  Array.prototype.forEach.call(list.querySelectorAll('[data-staff-del]'),function(btn){
+    btn.addEventListener('click',function(){
+      if(!confirm('এই শিক্ষক-কর্মচারীর তথ্য মুছে ফেলতে চান?')) return;
+      if(!fbReady) return;
+      fbDb.collection('staff').doc(btn.getAttribute('data-staff-del')).delete().then(function(){ loadStaff(); });
+    });
+  });
+}
+function resetStaffForm(){
+  var f=$('staffForm'); if(f) f.reset();
+  var eid=$('staffEditId'); if(eid) eid.value='';
+  var btn=$('staffSubmitBtn'); if(btn) btn.textContent='➕ শিক্ষক-কর্মচারী যোগ করুন';
+  var cancel=$('staffCancelEdit'); if(cancel) cancel.style.display='none';
+}
+function startEditStaff(id){
+  var s=null;
+  adminStaff.forEach(function(x){ if(x.id===id) s=x; });
+  if(!s) return;
+  if($('staffEditId')) $('staffEditId').value=s.id;
+  if($('staffName')) $('staffName').value=s.name||'';
+  if($('staffRole')) $('staffRole').value=s.role||'';
+  if($('staffMobile')) $('staffMobile').value=s.mobile||'';
+  if($('staffJoinDate')) $('staffJoinDate').value=s.joinDate||'';
+  if($('staffSalary')) $('staffSalary').value=s.baseSalary?bnNum(String(s.baseSalary)):'';
+  if($('staffStatus')) $('staffStatus').value=s.status||'কর্মরত';
+  var btn=$('staffSubmitBtn'); if(btn) btn.textContent='💾 আপডেট করুন';
+  var cancel=$('staffCancelEdit'); if(cancel) cancel.style.display='inline-block';
+  var form=$('staffForm'); if(form&&form.scrollIntoView) form.scrollIntoView({behavior:'smooth',block:'start'});
+}
+/* ----- বেতন হিসাব UI ----- */
+function readPayrollDomRows(){
+  var box=$('payrollTable');
+  var month=$('payrollMonth')?$('payrollMonth').value:'';
+  var rows=buildPayrollRows(adminStaff,payrollDocs,month);
+  if(!box) return rows;
+  rows.forEach(function(r){
+    ['base','bonus','deduction','advance'].forEach(function(f){
+      var inp=box.querySelector('[data-pay-staff="'+r.staffId+'"][data-pay-field="'+f+'"]');
+      if(inp) r[f]=parseAmountInput(inp.value);
+    });
+    var paidInp=box.querySelector('[data-pay-staff="'+r.staffId+'"][data-pay-field="paid"]');
+    if(paidInp) r.paid=paidInp.checked;
+    var noteInp=box.querySelector('[data-pay-staff="'+r.staffId+'"][data-pay-field="note"]');
+    if(noteInp) r.note=noteInp.value.trim();
+  });
+  return rows;
+}
+function updatePayrollTotals(){
+  var rows=readPayrollDomRows();
+  rows.forEach(function(r){
+    var cell=document.querySelector('[data-pay-net="'+r.staffId+'"]');
+    if(cell) cell.textContent='৳'+bnNum(String(payrollNet(r)));
+  });
+  var t=payrollTotals(rows);
+  var el=$('payrollTotals');
+  if(el) el.textContent=rows.length?('মোট নিট বেতন: ৳'+bnNum(String(t.net))+' • পরিশোধিত: ৳'+bnNum(String(t.paid))+' • বাকি: ৳'+bnNum(String(t.balance))):'';
+}
+function renderPayrollTable(){
+  var box=$('payrollTable'); if(!box) return;
+  var month=$('payrollMonth')?$('payrollMonth').value:todayIso().slice(0,7);
+  var rows=buildPayrollRows(adminStaff,payrollDocs,month);
+  var empty=$('payrollEmpty');
+  if(!rows.length){
+    box.innerHTML='';
+    if(empty) empty.style.display='block';
+    var tot=$('payrollTotals'); if(tot) tot.textContent='';
+    return;
+  }
+  if(empty) empty.style.display='none';
+  function amtInput(r,f){
+    return '<input class="pay-input" inputmode="numeric" data-pay-staff="'+esc(r.staffId)+'" data-pay-field="'+f+'" value="'+esc(r[f]?bnNum(String(r[f])):'')+'" placeholder="০">';
+  }
+  var html='<div class="reg-wrap"><table class="reg-table"><thead><tr><th>নাম</th><th>মূল বেতন</th><th>বোনাস</th><th>কর্তন</th><th>অগ্রিম কর্তন</th><th>নিট বেতন</th><th>পরিশোধিত</th><th>মন্তব্য</th><th>মেসেজ / রসিদ</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    var staff=null;
+    adminStaff.forEach(function(s){ if(s.staffId===r.staffId) staff=s; });
+    var wa=salaryWhatsUrl(staff,r,month);
+    html+='<tr><td style="text-align:left"><b>'+esc(r.staffName||'—')+'</b>'+(r.role?'<br><span style="color:var(--ink2)">'+esc(r.role)+'</span>':'')+'</td>'
+      +'<td>'+amtInput(r,'base')+'</td><td>'+amtInput(r,'bonus')+'</td><td>'+amtInput(r,'deduction')+'</td><td>'+amtInput(r,'advance')+'</td>'
+      +'<td><b data-pay-net="'+esc(r.staffId)+'">৳'+bnNum(String(payrollNet(r)))+'</b></td>'
+      +'<td><input type="checkbox" data-pay-staff="'+esc(r.staffId)+'" data-pay-field="paid"'+(r.paid?' checked':'')+' style="width:22px;height:22px"></td>'
+      +'<td><input class="pay-input pay-note" data-pay-staff="'+esc(r.staffId)+'" data-pay-field="note" value="'+esc(r.note||'')+'" placeholder="ঐচ্ছিক"></td>'
+      +'<td>'+(wa?'<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="'+wa+'" data-pay-wa="'+esc(r.staffId)+'">💬 বেতন জানান</a> ':'')
+      +'<button type="button" class="btn btn-ghost btn-sm" data-pay-slip="'+esc(r.staffId)+'">🧾 বেতনের রসিদ</button></td></tr>';
+  });
+  html+='</tbody></table></div><p style="color:var(--ink2);font-size:13.5px;margin-top:8px">'+esc(monthLabelBn(month))+' — পরিমাণ বদলালে নিট বেতন নিজে থেকে হিসাব হবে। সেভ না করা পর্যন্ত হিসাব সংরক্ষণ হবে না।</p>';
+  box.innerHTML=html;
+  Array.prototype.forEach.call(box.querySelectorAll('[data-pay-slip]'),function(btn){
+    btn.addEventListener('click',function(){
+      var sid=btn.getAttribute('data-pay-slip');
+      var row=null, staff=null;
+      readPayrollDomRows().forEach(function(r){ if(r.staffId===sid) row=r; });
+      adminStaff.forEach(function(s){ if(s.staffId===sid) staff=s; });
+      if(row) printHtml(salarySlipHtml(staff,row,month));
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-pay-wa]'),function(a){
+    a.addEventListener('click',function(){
+      var sid=a.getAttribute('data-pay-wa');
+      var row=null, staff=null;
+      readPayrollDomRows().forEach(function(r){ if(r.staffId===sid) row=r; });
+      adminStaff.forEach(function(s){ if(s.staffId===sid) staff=s; });
+      if(row){ var url=salaryWhatsUrl(staff,row,month); if(url) a.href=url; }
+    });
+  });
+  updatePayrollTotals();
+}
+function savePayroll(){
+  var errEl=$('payrollError'); if(errEl) errEl.style.display='none';
+  var month=$('payrollMonth')?$('payrollMonth').value:'';
+  if(!month){ if(errEl){ errEl.textContent='❌ মাস বাছুন।'; errEl.style.display='block'; } return; }
+  if(!fbReady) return;
+  var rows=readPayrollDomRows();
+  var errors=[];
+  rows.forEach(function(r){
+    ['base','bonus','deduction','advance'].forEach(function(f){
+      if(isNaN(r[f])||r[f]<0) errors.push(r.staffName+': সঠিক পরিমাণ দিন।');
+    });
+  });
+  if(errors.length){ if(errEl){ errEl.textContent='❌ '+errors.join(' '); errEl.style.display='block'; } return; }
+  var toSave=rows.filter(function(r){
+    return r.base||r.bonus||r.deduction||r.advance||r.paid||r.note;
+  });
+  if(!toSave.length){ if(errEl){ errEl.textContent='❌ সেভ করার মতো কোনো হিসাব নেই।'; errEl.style.display='block'; } return; }
+  var negative=toSave.filter(function(r){ return payrollNet(r)<0; });
+  if(negative.length&&!confirm('কয়েকজনের নিট বেতন ঋণাত্মক (কর্তন/অগ্রিম বেশি) হয়েছে। তবু সেভ করবেন?')) return;
+  var btn=$('payrollSave'); if(btn) btn.disabled=true;
+  var ops=toSave.map(function(r){
+    var existing=findPayrollDoc(payrollDocs,month,r.staffId);
+    var paidDate=r.paid?((existing&&existing.paid&&existing.paidDate)?existing.paidDate:todayIso()):'';
+    var payload={month:month,staffId:r.staffId,staffName:r.staffName,base:r.base,bonus:r.bonus,
+      deduction:r.deduction,advance:r.advance,net:payrollNet(r),paid:!!r.paid,paidDate:paidDate,note:r.note||'',
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    if(existing&&existing.id) return fbDb.collection('payroll').doc(existing.id).update(payload);
+    payload.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    return fbDb.collection('payroll').add(payload);
+  });
+  Promise.all(ops).then(function(){
+    if(btn) btn.disabled=false;
+    var m=$('payrollMsg');
+    if(m){ m.textContent='✓ '+monthLabelBn(month)+' মাসের বেতন হিসাব সেভ হয়েছে ('+bnNum(String(toSave.length))+' জন)!'; m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },5000); }
+    loadPayrollAll();
+  }).catch(function(){
+    if(btn) btn.disabled=false;
+    if(errEl){ errEl.textContent='❌ সেভ হয়নি — আবার চেষ্টা করুন।'; errEl.style.display='block'; }
+  });
+}
+/* ----- ছুটি UI ----- */
+function fillLeaveStaff(){
+  var sel=$('leaveStaff'); if(!sel) return;
+  var cur=sel.value;
+  sel.innerHTML='<option value="">— শিক্ষক-কর্মচারী বাছুন —</option>'+activeStaff().map(function(s){
+    return '<option value="'+esc(s.staffId)+'">'+esc(s.name||'—')+(s.role?' ('+esc(s.role)+')':'')+'</option>';
+  }).join('');
+  sel.value=cur;
+}
+function updateLeaveDays(){
+  var el=$('leaveDays'); if(!el) return;
+  var from=$('leaveFrom')?$('leaveFrom').value:'';
+  var to=$('leaveTo')?$('leaveTo').value:'';
+  el.textContent='মোট: '+bnNum(String(leaveDays(from,to)))+' দিন';
+}
+function renderLeaveList(){
+  var list=$('leaveList'), empty=$('leaveEmpty');
+  if(!list) return;
+  if(!leaveRecords.length){
+    list.innerHTML='';
+    if(empty) empty.style.display='block';
+    return;
+  }
+  if(empty) empty.style.display='none';
+  list.innerHTML=leaveRecords.map(function(r){
+    var badge=r.status==='অনুমোদিত'?'<span class="pub-badge">অনুমোদিত</span>'
+      :(r.status==='নাকচ'?'<span class="rej-badge">নাকচ</span>':'<span class="pend-badge">অপেক্ষমাণ</span>');
+    return '<div class="stu-row"><div class="stu-info"><b>'+esc(r.staffName||'—')+'</b> '+badge+'<br><span class="stu-sub">'
+      +esc(r.type||'')+' ছুটি • '+esc(bnDateStr(r.fromDate||''))+' — '+esc(bnDateStr(r.toDate||''))+' • '+bnNum(String(r.days||leaveDays(r.fromDate,r.toDate)))+' দিন'
+      +(r.reason?'<br>কারণ: '+esc(r.reason):'')+'</span></div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+      +(r.status==='অপেক্ষমাণ'?'<button type="button" class="btn btn-primary btn-sm" data-leave-ok="'+esc(r.id)+'">অনুমোদন</button><button type="button" class="btn btn-ghost btn-sm" data-leave-no="'+esc(r.id)+'">নাকচ</button>':'')
+      +'<button type="button" class="btn btn-ghost btn-sm" data-leave-del="'+esc(r.id)+'">🗑️</button></div></div>';
+  }).join('');
+  function setStatus(id,status){
+    if(!fbReady) return;
+    fbDb.collection('leave_records').doc(id).update({status:status}).then(function(){ loadLeave(); });
+  }
+  Array.prototype.forEach.call(list.querySelectorAll('[data-leave-ok]'),function(btn){
+    btn.addEventListener('click',function(){ setStatus(btn.getAttribute('data-leave-ok'),'অনুমোদিত'); });
+  });
+  Array.prototype.forEach.call(list.querySelectorAll('[data-leave-no]'),function(btn){
+    btn.addEventListener('click',function(){ setStatus(btn.getAttribute('data-leave-no'),'নাকচ'); });
+  });
+  Array.prototype.forEach.call(list.querySelectorAll('[data-leave-del]'),function(btn){
+    btn.addEventListener('click',function(){
+      if(!confirm('এই ছুটির আবেদনটি মুছে ফেলতে চান?')) return;
+      if(!fbReady) return;
+      fbDb.collection('leave_records').doc(btn.getAttribute('data-leave-del')).delete().then(function(){ loadLeave(); });
+    });
+  });
+}
+function fillLeaveLimitInputs(){
+  var map={leaveLimitCasual:'নৈমিত্তিক',leaveLimitSick:'অসুস্থতা',leaveLimitMaternity:'মাতৃত্বকালীন'};
+  Object.keys(map).forEach(function(id){
+    var el=$(id);
+    if(el) el.value=bnNum(String(leaveLimits[map[id]]!=null?leaveLimits[map[id]]:''));
+  });
+}
+function renderLeaveBalance(){
+  var box=$('leaveBalance'); if(!box) return;
+  var year=new Date().getFullYear();
+  var rows=leaveBalance(adminStaff,leaveRecords,leaveLimits,year);
+  if(!rows.length){ box.innerHTML='<p style="color:var(--ink2)">আগে কর্মরত শিক্ষক-কর্মচারী যোগ করুন।</p>'; return; }
+  box.innerHTML=rows.map(function(r){
+    var parts=LEAVE_TYPES.map(function(t){
+      var b=r.types[t];
+      if(b.limit==null) return t+': '+bnNum(String(b.used))+' দিন (সীমা নেই)';
+      return t+': '+bnNum(String(b.used))+'/'+bnNum(String(b.limit))+', বাকি '+bnNum(String(b.remaining));
+    });
+    return '<div class="stu-row"><div class="stu-info"><b>'+esc(r.staffName||'—')+'</b><br><span class="stu-sub">'+esc(parts.join(' • '))+'</span></div></div>';
+  }).join('');
+}
+/* ----- আয়-ব্যয় UI ----- */
+function setAccType(type){
+  var inp=$('accType'); if(inp) inp.value=type;
+  var bi=$('accTypeIncome'), be=$('accTypeExpense');
+  if(bi) bi.className='btn '+(type==='আয়'?'btn-primary':'btn-ghost');
+  if(be) be.className='btn '+(type==='ব্যয়'?'btn-primary':'btn-ghost');
+  var dl=$('accCatList');
+  if(dl){
+    var cats=(type==='আয়')?ACC_INCOME_CATS:ACC_EXPENSE_CATS;
+    dl.innerHTML=cats.map(function(c){ return '<option value="'+esc(c)+'"></option>'; }).join('');
+  }
+  var cat=$('accCategory');
+  if(cat) cat.placeholder=(type==='আয়')?'যেমন: অনুদান/দান':'যেমন: বিদ্যুৎ ও পানি';
+}
+function renderAccounts(){
+  var month=$('accMonth')?$('accMonth').value:todayIso().slice(0,7);
+  var acc=calcAccounts(allFeeRecs,payrollDocs,accountEntries,month);
+  var inc=$('accIncome'); if(inc) inc.textContent='৳'+bnNum(String(acc.monthIncome));
+  var exp=$('accExpense'); if(exp) exp.textContent='৳'+bnNum(String(acc.monthExpense));
+  var bal=$('accBalance'); if(bal) bal.textContent='৳'+bnNum(String(acc.monthBalance));
+  var tot=$('accTotalBalance'); if(tot) tot.textContent='৳'+bnNum(String(acc.totalBalance));
+  var cap=$('accCapNote');
+  if(cap){
+    var capped=[];
+    if(p3Caps.fee) capped.push('ফি জমা');
+    if(p3Caps.payroll) capped.push('বেতন');
+    if(p3Caps.accounts) capped.push('আয়-ব্যয়');
+    if(capped.length){
+      cap.textContent='সতর্কতা: '+capped.join(', ')+' রেকর্ড ২০০০-এর বেশি — সর্বমোট ব্যালান্সে শুধু সাম্প্রতিক ২০০০টি ধরা হয়েছে।';
+      cap.style.display='block';
+    } else cap.style.display='none';
+  }
+  var bd=$('accBreakdown');
+  if(bd){
+    function barRows(list){
+      var max=0; list.forEach(function(c){ if(c.amount>max) max=c.amount; });
+      return list.map(function(c){
+        var w=max?Math.round((c.amount/max)*100):0;
+        return '<div class="bar-row"><span class="bar-label">'+esc(c.category)+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+w+'%"></span></span><span class="bar-val">৳'+bnNum(String(c.amount))+'</span></div>';
+      }).join('');
+    }
+    bd.innerHTML='<h3 style="font-size:17px">আয়ের খাত</h3><div class="bar-list">'
+      +(acc.incomeCats.length?barRows(acc.incomeCats):'<p style="color:var(--ink2)">এই মাসে আয় নেই।</p>')
+      +'</div><h3 style="font-size:17px;margin-top:16px">ব্যয়ের খাত</h3><div class="bar-list">'
+      +(acc.expenseCats.length?barRows(acc.expenseCats):'<p style="color:var(--ink2)">এই মাসে ব্যয় নেই।</p>')
+      +'</div>';
+  }
+  var list=$('accVoucherList'), empty=$('accVoucherEmpty');
+  if(list){
+    var vouchers=buildVoucherList(allFeeRecs,payrollDocs,accountEntries,month);
+    if(!vouchers.length){
+      list.innerHTML='';
+      if(empty) empty.style.display='block';
+    } else {
+      if(empty) empty.style.display='none';
+      list.innerHTML=vouchers.map(function(v){
+        var sign=v.amount>=0?'+':'−';
+        return '<div class="stu-row"><div class="stu-info"><b>'+esc(v.label)+'</b><br><span class="stu-sub">'
+          +esc(bnDateStr(v.date))+(v.sub?' • '+esc(v.sub):'')+'</span></div>'
+          +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b>'+sign+'৳'+bnNum(String(Math.abs(v.amount)))+'</b>'
+          +(v.kind==='manual'?'<button type="button" class="btn btn-ghost btn-sm" data-acc-del="'+esc(v.id)+'">🗑️</button>':'')
+          +'</div></div>';
+      }).join('');
+      Array.prototype.forEach.call(list.querySelectorAll('[data-acc-del]'),function(btn){
+        btn.addEventListener('click',function(){
+          if(!confirm('এই হিসাবটি মুছে ফেলতে চান?')) return;
+          if(!fbReady) return;
+          fbDb.collection('accounts').doc(btn.getAttribute('data-acc-del')).delete().then(function(){ loadAccountEntries(); });
+        });
+      });
+    }
+  }
+}
+/* ----- প্রতিবেদন UI ----- */
+function fillReportControls(){
+  var clsSel=$('reportClass');
+  if(clsSel){
+    var cur=clsSel.value;
+    var seen={}, opts=[];
+    adminStudents.forEach(function(s){ if(s.className&&!seen[s.className]){ seen[s.className]=1; opts.push(s.className); } });
+    opts.sort();
+    clsSel.innerHTML='<option value="">সব শ্রেণি</option>'+opts.map(function(c){ return '<option value="'+esc(c)+'">'+esc(c)+'</option>'; }).join('');
+    clsSel.value=seen[cur]?cur:'';
+  }
+  var examSel=$('reportExam');
+  if(examSel){
+    var curE=examSel.value;
+    examSel.innerHTML='<option value="">— পরীক্ষা বাছুন —</option>'+exams.map(function(e){ return '<option value="'+esc(e.id)+'">'+esc(e.name||'—')+'</option>'; }).join('');
+    var ok=false; exams.forEach(function(e){ if(e.id===curE) ok=true; });
+    examSel.value=ok?curE:'';
+  }
+  var yearSel=$('reportYear');
+  if(yearSel&&!yearSel.options.length){
+    var curY=new Date().getFullYear(), html='';
+    for(var y=curY;y>=curY-4;y--) html+='<option value="'+y+'">'+bnNum(String(y))+'</option>';
+    yearSel.innerHTML=html; yearSel.value=String(curY);
+  }
+  var rm=$('reportMonth'); if(rm&&!rm.value) rm.value=todayIso().slice(0,7);
+  updateReportControls();
+}
+function updateReportControls(){
+  var type=$('reportType')?$('reportType').value:'students';
+  function show(id,on){ var el=$(id); if(el) el.style.display=on?'':'none'; }
+  show('reportClassWrap',type==='students'||type==='merit');
+  show('reportExamWrap',type==='merit');
+  show('reportMonthWrap',type==='feeCollection'||type==='accounts'||type==='payroll');
+  show('reportYearWrap',type==='dues');
+}
+function generateReport(){
+  var type=$('reportType')?$('reportType').value:'students';
+  var meta=$('reportMeta'), box=$('reportTable');
+  if(meta) meta.textContent='প্রতিবেদন তৈরি হচ্ছে…';
+  if(box) box.innerHTML='';
+  fillReportControls();
+  var className=$('reportClass')?$('reportClass').value:'';
+  var month=$('reportMonth')?$('reportMonth').value:todayIso().slice(0,7);
+  var year=$('reportYear')?+$('reportYear').value:new Date().getFullYear();
+  var examId=$('reportExam')?$('reportExam').value:'';
+  var exam=null;
+  exams.forEach(function(e){ if(e.id===examId) exam=e; });
+  var jobs=[loadStaff(),loadPayrollAll(),loadAccountEntries(),loadAllFeeRecs()];
+  Promise.all(jobs).then(function(){
+    var ctx={students:adminStudents,staff:adminStaff,payroll:payrollDocs,manual:accountEntries,
+      feeRecs:allFeeRecs,className:className,month:month,year:year,exam:exam,results:[]};
+    function finish(){
+      lastReport=buildReport(type,ctx);
+      if(meta) meta.textContent=lastReport.title+' • '+bnDateStr(todayIso());
+      if(box) box.innerHTML=reportTableHtml(lastReport);
+    }
+    if(type==='dues'){
+      ctx.dues=calcDues(adminStudents,feeStructures,allFeeRecs,year,todayIso());
+      finish();
+    } else if(type==='merit'){
+      if(!exam||!className){
+        lastReport=null;
+        if(meta) meta.textContent='পরীক্ষা ও শ্রেণি বাছুন।';
+        return;
+      }
+      if(!fbReady){ finish(); return; }
+      fbDb.collection('exam_results').where('examId','==',exam.id).limit(1000).get().then(function(snap){
+        ctx.results=[];
+        snap.forEach(function(doc){
+          var d=doc.data()||{};
+          if(d.className!==className) return;
+          ctx.results.push({studentId:d.studentId||'',studentName:d.studentName||'',roll:d.roll||'',marks:d.marks||{},total:d.total||0,fullTotal:d.fullTotal||0,percent:d.percent||0,grade:d.grade||'',position:d.position||0});
+        });
+        finish();
+      }).catch(function(){ finish(); });
+    } else finish();
+  });
+}
+/* ----- ধাপ ৩ ইভেন্ট ও শুরু ----- */
+var staffFormEl=$('staffForm');
+if(staffFormEl) staffFormEl.addEventListener('submit',function(ev){
+  ev.preventDefault(); if(!fbReady) return;
+  var errEl=$('staffError'); if(errEl) errEl.style.display='none';
+  var name=($('staffName').value||'').trim();
+  var mobile=($('staffMobile').value||'').trim();
+  var salary=parseAmountInput($('staffSalary').value);
+  if(!name){ if(errEl){ errEl.textContent='❌ নাম দিন।'; errEl.style.display='block'; } return; }
+  if(mobile&&!normaliseBdMobile(mobile)){ if(errEl){ errEl.textContent='❌ সঠিক মোবাইল নম্বর (১১ সংখ্যার, 01 দিয়ে শুরু) দিন।'; errEl.style.display='block'; } return; }
+  if(isNaN(salary)||salary<0){ if(errEl){ errEl.textContent='❌ সঠিক মূল বেতন দিন।'; errEl.style.display='block'; } return; }
+  var editId=$('staffEditId')?$('staffEditId').value:'';
+  var data={name:name,role:($('staffRole').value||'').trim(),mobile:mobile,
+    joinDate:$('staffJoinDate')?$('staffJoinDate').value:'',baseSalary:salary,
+    status:$('staffStatus')?$('staffStatus').value:'কর্মরত',
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  var op;
+  if(editId) op=fbDb.collection('staff').doc(editId).update(data);
+  else { data.staffId=nextStaffId(adminStaff); data.createdAt=firebase.firestore.FieldValue.serverTimestamp(); op=fbDb.collection('staff').add(data); }
+  op.then(function(){
+    var m=$('staffAddedMsg');
+    if(m){ m.textContent=editId?'✓ তথ্য আপডেট হয়েছে!':'✓ শিক্ষক-কর্মচারী যোগ হয়েছে!'; m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },4000); }
+    resetStaffForm();
+    loadStaff();
+  }).catch(function(){
+    if(errEl){ errEl.textContent='❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'; errEl.style.display='block'; }
+  });
+});
+var staffCancel=$('staffCancelEdit');
+if(staffCancel) staffCancel.addEventListener('click',resetStaffForm);
+var staffSearchEl=$('staffSearch');
+if(staffSearchEl) staffSearchEl.addEventListener('input',renderStaffList);
+var staffStatusFilterEl=$('staffStatusFilter');
+if(staffStatusFilterEl) staffStatusFilterEl.addEventListener('change',renderStaffList);
+var payrollMonthEl=$('payrollMonth');
+if(payrollMonthEl){
+  if(!payrollMonthEl.value) payrollMonthEl.value=todayIso().slice(0,7);
+  payrollMonthEl.addEventListener('change',renderPayrollTable);
+}
+var payrollTableEl=$('payrollTable');
+if(payrollTableEl){
+  payrollTableEl.addEventListener('input',updatePayrollTotals);
+  payrollTableEl.addEventListener('change',updatePayrollTotals);
+}
+var payrollSaveBtn=$('payrollSave');
+if(payrollSaveBtn) payrollSaveBtn.addEventListener('click',savePayroll);
+['leaveFrom','leaveTo'].forEach(function(id){
+  var el=$(id); if(el) el.addEventListener('change',updateLeaveDays);
+});
+var leaveFormEl=$('leaveForm');
+if(leaveFormEl) leaveFormEl.addEventListener('submit',function(ev){
+  ev.preventDefault(); if(!fbReady) return;
+  var errEl=$('leaveError'); if(errEl) errEl.style.display='none';
+  var staffId=$('leaveStaff')?$('leaveStaff').value:'';
+  var staff=null;
+  adminStaff.forEach(function(s){ if(s.staffId===staffId) staff=s; });
+  var from=$('leaveFrom')?$('leaveFrom').value:'';
+  var to=$('leaveTo')?$('leaveTo').value:'';
+  var days=leaveDays(from,to);
+  if(!staff){ if(errEl){ errEl.textContent='❌ শিক্ষক-কর্মচারী বাছুন।'; errEl.style.display='block'; } return; }
+  if(!from||!to||!days){ if(errEl){ errEl.textContent='❌ সঠিক শুরুর ও শেষের তারিখ দিন (শেষের তারিখ শুরুর আগে হতে পারবে না)।'; errEl.style.display='block'; } return; }
+  fbDb.collection('leave_records').add({staffId:staff.staffId,staffName:staff.name||'',
+    type:$('leaveType')?$('leaveType').value:'নৈমিত্তিক',fromDate:from,toDate:to,days:days,
+    reason:($('leaveReason').value||'').trim(),status:'অপেক্ষমাণ',
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
+    var m=$('leaveAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },4000); }
+    leaveFormEl.reset(); updateLeaveDays();
+    loadLeave();
+  }).catch(function(){
+    if(errEl){ errEl.textContent='❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'; errEl.style.display='block'; }
+  });
+});
+var leaveLimitsSaveBtn=$('leaveLimitsSave');
+if(leaveLimitsSaveBtn) leaveLimitsSaveBtn.addEventListener('click',function(){
+  if(!fbReady) return;
+  var casual=parseAmountInput($('leaveLimitCasual').value);
+  var sick=parseAmountInput($('leaveLimitSick').value);
+  var maternity=parseAmountInput($('leaveLimitMaternity').value);
+  if([casual,sick,maternity].some(function(v){ return isNaN(v)||v<0; })){
+    alert('❌ সঠিক ছুটির সীমা (দিন) দিন।');
+    return;
+  }
+  var value={ 'নৈমিত্তিক':casual, 'অসুস্থতা':sick, 'মাতৃত্বকালীন':maternity };
+  fbDb.collection('app_settings').doc('leaveLimits').set({key:'leaveLimits',value:value,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
+    leaveLimits=value;
+    var m=$('leaveLimitsMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },4000); }
+    renderLeaveBalance();
+  });
+});
+var accMonthEl=$('accMonth');
+if(accMonthEl){
+  if(!accMonthEl.value) accMonthEl.value=todayIso().slice(0,7);
+  accMonthEl.addEventListener('change',function(){ loadAllFeeRecs(); loadPayrollAll(); loadAccountEntries(); renderAccounts(); });
+}
+var accTypeIncomeBtn=$('accTypeIncome');
+if(accTypeIncomeBtn) accTypeIncomeBtn.addEventListener('click',function(){ setAccType('আয়'); });
+var accTypeExpenseBtn=$('accTypeExpense');
+if(accTypeExpenseBtn) accTypeExpenseBtn.addEventListener('click',function(){ setAccType('ব্যয়'); });
+var accFormEl=$('accForm');
+if(accFormEl) accFormEl.addEventListener('submit',function(ev){
+  ev.preventDefault(); if(!fbReady) return;
+  var errEl=$('accError'); if(errEl) errEl.style.display='none';
+  var type=$('accType')?$('accType').value:'আয়';
+  var category=($('accCategory').value||'').trim();
+  var amount=parseAmountInput($('accAmount').value);
+  var date=$('accDate')?$('accDate').value:'';
+  if(!category){ if(errEl){ errEl.textContent='❌ খাত লিখুন।'; errEl.style.display='block'; } return; }
+  if(isNaN(amount)||amount<=0){ if(errEl){ errEl.textContent='❌ সঠিক পরিমাণ (টাকা) দিন।'; errEl.style.display='block'; } return; }
+  if(!date){ if(errEl){ errEl.textContent='❌ তারিখ দিন।'; errEl.style.display='block'; } return; }
+  fbDb.collection('accounts').add({type:type,category:category,amount:amount,date:date,
+    note:($('accNote').value||'').trim(),voucherNo:nextVoucherNo(accountEntries),
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){
+    var m=$('accAddedMsg'); if(m){ m.style.display='inline'; setTimeout(function(){ m.style.display='none'; },4000); }
+    var keepType=type;
+    accFormEl.reset();
+    setAccType(keepType);
+    var d=$('accDate'); if(d) d.value=todayIso();
+    loadAccountEntries();
+  }).catch(function(){
+    if(errEl){ errEl.textContent='❌ সংরক্ষণ হয়নি — আবার চেষ্টা করুন।'; errEl.style.display='block'; }
+  });
+});
+var reportTypeEl=$('reportType');
+if(reportTypeEl) reportTypeEl.addEventListener('change',function(){ fillReportControls(); });
+var reportBtnEl=$('reportBtn');
+if(reportBtnEl) reportBtnEl.addEventListener('click',generateReport);
+var reportPrintBtnEl=$('reportPrintBtn');
+if(reportPrintBtnEl) reportPrintBtnEl.addEventListener('click',function(){
+  if(!lastReport){ generateReport(); return; }
+  printHtml(reportPrintHtml(lastReport));
+});
+var reportCsvBtnEl=$('reportCsvBtn');
+if(reportCsvBtnEl) reportCsvBtnEl.addEventListener('click',function(){
+  if(!lastReport){ generateReport(); return; }
+  var blob=new Blob(['\ufeff'+csvOfReport(lastReport)],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='report-'+todayIso()+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+setAccType('আয়');
+var accDateInit=$('accDate'); if(accDateInit&&!accDateInit.value) accDateInit.value=todayIso();
+updateLeaveDays();
+fillLeaveLimitInputs();
+fillReportControls();
+renderAccounts();
 
 /* ===== ব্যবহারকারীর ড্যাশবোর্ড — আমার আবেদনের অবস্থা ===== */
 function loadMyApps(){
