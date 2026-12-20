@@ -582,10 +582,17 @@ main section:nth-of-type(5){animation-delay:.24s}
   .lang-toggle button{font-size:12.5px;padding:7px 8px;min-height:34px}
 }
 @media print{.lang-toggle{display:none!important}}
+
+/* আরবি ক্যালিগ্রাফি নাম — হেডারের উপরে */
+.arabic-name-strip{background:#0c4121;text-align:center;padding:12px 16px 8px}
+.arabic-name-strip img{height:clamp(76px,12vw,118px);width:auto;max-width:96vw;margin:0 auto;object-fit:contain}
+@media(max-width:560px){.arabic-name-strip{padding:10px 8px 6px}}
+@media print{.arabic-name-strip{display:none!important}}
 </style>
 </head>
 <body>
 <div id="publicSite">
+<div class="arabic-name-strip" data-no-i18n><img src="assets/arabic-name.jpg" alt="أكاديمية الإيمان الإسلامية"></div>
 <div class="topbar">আল-ঈমান ইসলামিক একাডেমি <span class="sep">|</span> পলাশপুর ৪নং ওয়ার্ড, মাটিরাঙ্গা, খাগড়াছড়ি <span class="sep">|</span> <a href="tel:+8801540653206">০১৫৪০-৬৫৩২০৬</a></div>
 <header class="nav">
   <div class="wrap nav-in">
