@@ -7922,14 +7922,14 @@ function pcSchoolInfoNormalize(v){
   out.establishedYear=bnDigitsToNum(String(v.establishedYear||'')).replace(/[^0-9]/g,'')||SCHOOL_INFO_DEFAULTS.establishedYear;
   return out;
 }
-function schoolNameBn(){ return schoolInfoState.nameBn||SCHOOL_INFO_DEFAULTS.nameBn; }
-function schoolNameEn(){ return schoolInfoState.nameEn||SCHOOL_INFO_DEFAULTS.nameEn; }
+function schoolNameBn(){ return (typeof schoolInfoState!=='undefined'&&schoolInfoState&&schoolInfoState.nameBn)||'আল-ঈমান ইসলামিক একাডেমি'; }
+function schoolNameEn(){ return (typeof schoolInfoState!=='undefined'&&schoolInfoState&&schoolInfoState.nameEn)||'AL-IMAN ISLAMIC ACADEMY'; }
 function schoolAddressLine(shortLine){
-  if(schoolInfoState.address) return schoolInfoState.address;
+  if(typeof schoolInfoState!=='undefined'&&schoolInfoState&&schoolInfoState.address) return schoolInfoState.address;
   return shortLine?'মাটিরাঙ্গা, খাগড়াছড়ি':'পলাশপুর, মাটিরাঙ্গা, খাগড়াছড়ি';
 }
-function schoolMobileBn(){ return bnNum(schoolInfoState.mobile||SCHOOL_INFO_DEFAULTS.mobile); }
-function schoolEstablishedYear(){ return schoolInfoState.establishedYear||SCHOOL_INFO_DEFAULTS.establishedYear; }
+function schoolMobileBn(){ return bnNum((typeof schoolInfoState!=='undefined'&&schoolInfoState&&schoolInfoState.mobile)||'01540-653206'); }
+function schoolEstablishedYear(){ return (typeof schoolInfoState!=='undefined'&&schoolInfoState&&schoolInfoState.establishedYear)||'2026'; }
 function pcPrintHeaderHtml(){
   return '<h2>'+esc(schoolNameBn())+'</h2><p class="r-sub">'+esc(schoolAddressLine(false))+' • মোবাইল: '+esc(schoolMobileBn())+' • স্থাপিত: '+esc(bnNum(schoolEstablishedYear()))+'</p>';
 }
